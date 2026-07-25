@@ -86,13 +86,72 @@ h1 {
 }</code></pre>
         </div>
 
-        <p>วิธีเชื่อม CSS เข้า HTML ที่ดีที่สุดคือ<strong>ไฟล์แยก</strong> (เหมือนที่เว็บนี้ใช้):</p>
+        <h3>ชิ้นส่วนของกฎ CSS — "อะไรคืออะไร"</h3>
+        <p>ดูกฎหนึ่งข้อแบบแยกทุกชิ้นส่วนให้ชัด — เข้าใจคำศัพท์พวกนี้แล้ว อ่าน CSS ของใครก็ไม่งง</p>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">css</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="css">h1 {                  /* ← selector: ส่วนที่บอกว่า "เลือก element ไหน" */
+  color: #e44d26;     /* ← declaration หนึ่งคู่ = property + value */
+  /*  ↑property  ↑value  ↑semicolon (ห้ามลืม!) */
+  font-size: 24px;    /*   declaration อีกคู่ (คั่นแต่ละคู่ด้วย ;) */
+}                     /* ← ปิด "declaration block" ด้วย } */</code></pre>
+        </div>
+
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th>คำศัพท์</th><th>คืออะไร</th><th>ตัวอย่าง</th></tr></thead>
+          <tbody>
+            <tr><td><strong>selector</strong></td><td>ส่วนที่บอกว่า "เลือก element ไหน" มาแต่ง</td><td><code>h1</code>, <code>.card</code>, <code>#hero</code></td></tr>
+            <tr><td><strong>property</strong></td><td>"คุณสมบัติ" ที่จะสั่ง เช่น สี, ขนาด, ระยะ</td><td><code>color</code>, <code>font-size</code>, <code>margin</code></td></tr>
+            <tr><td><strong>value</strong></td><td>"ค่า" ของคุณสมบัตินั้น</td><td><code>#e44d26</code>, <code>24px</code>, <code>center</code></td></tr>
+            <tr><td><strong>declaration</strong></td><td>คู่ <code>property: value;</code> หนึ่งคู่ (ลงท้ายด้วย <code>;</code>)</td><td><code>color: red;</code></td></tr>
+            <tr><td><strong>declaration block</strong></td><td>กลุ่ม declaration คร่อมด้วยปีกกา <code>{ }</code></td><td><code>{ color: red; font-size: 24px; }</code></td></tr>
+            <tr><td><strong>rule / rule-set</strong></td><td>selector + declaration block รวมกัน = กฎ 1 ข้อ</td><td><code>h1 { color: red; }</code></td></tr>
+            <tr><td><strong>at-rule</strong></td><td>กฎพิเศษขึ้นต้นด้วย <code>@</code> ควบคุมพฤติกรรมระดับสูง</td><td><code>@media</code>, <code>@import</code>, <code>@keyframes</code></td></tr>
+            <tr><td><strong>comment</strong></td><td>หมายเหตุที่เบราว์เซอร์ข้ามไป ไม่แสดงผล</td><td><code>/* ... */</code></td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="callout info"><span class="c-icon">📌</span><p><strong>value มีได้หลายชนิด:</strong> ① <em>keyword</em> เช่น <code>center</code>, <code>bold</code> ② <em>ตัวเลข+หน่วย</em> เช่น <code>24px</code>, <code>1.5rem</code>, <code>50%</code> ③ <em>สี</em> เช่น <code>#e44d26</code>, <code>rgb(228,77,38)</code> ④ <em>ฟังก์ชัน</em> เช่น <code>url("img.png")</code>, <code>calc(100% - 20px)</code> — property เดียวกันอาจรับ value คนละชนิดได้</p></div>
+
+        <h3>เขียน CSS ได้ 3 ที่ — inline / internal / external</h3>
+        <p>ก่อนจะเลือก selector ต้องรู้ก่อนว่า <strong>"จะเขียน CSS ไว้ตรงไหน"</strong> — มีได้ 3 แบบ เรียงจากครอบคลุมแคบไปกว้าง:</p>
+
+        <p><strong>1) inline</strong> — เขียนในแท็กโดยตรง ผ่าน attribute <code>style</code> ครอบแค่ element เดียว</p>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">html</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="html">&lt;h1 style="color: #e44d26; font-size: 32px;"&gt;หัวข้อสีแดง&lt;/h1&gt;
+&lt;p style="margin-top: 8px;"&gt;ย่อหน้าที่เว้นระยะบนเอง&lt;/p&gt;</code></pre>
+        </div>
+
+        <p><strong>2) internal</strong> — เขียนในแท็ก <code>&lt;style&gt;</code> ภายใน <code>&lt;head&gt;</code> ใช้ได้ทั้งหน้า แต่เฉพาะหน้านี้</p>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">html</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="html">&lt;head&gt;
+  &lt;style&gt;
+    h1 { color: #e44d26; }
+    .note { background: #fff3a3; }
+  &lt;/style&gt;
+&lt;/head&gt;</code></pre>
+        </div>
+
+        <p><strong>3) external</strong> — เขียนใน<strong>ไฟล์ <code>.css</code> แยก</strong> แล้วเชื่อมด้วย <code>&lt;link&gt;</code> ใช้ซ้ำได้หลายหน้า (เว็บนี้ใช้แบบนี้อยู่)</p>
         <div class="code-block">
           <div class="code-bar"><span class="code-lang">html</span><button class="copy-btn">คัดลอก</button></div>
 <pre><code data-lang="html">&lt;head&gt;
   &lt;link rel="stylesheet" href="style.css"&gt;
 &lt;/head&gt;</code></pre>
         </div>
+
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th>แบบ</th><th>เขียนที่ไหน</th><th>ครอบคลุม</th><th>ข้อดี</th><th>ข้อเสีย</th><th>เหมาะกับ</th></tr></thead>
+          <tbody>
+            <tr><td><code>inline</code></td><td>attribute <code>style</code></td><td>element เดียว</td><td>เร็ว / เฉพาะจุด</td><td>สกปรก, ซ้ำไม่ได้, specificity สูงสุดจน override ยาก</td><td>แก้ฉุกเฉิน / ทดสอบ</td></tr>
+            <tr><td><code>internal</code></td><td><code>&lt;style&gt;</code> ใน head</td><td>หน้านั้น</td><td>ไม่ต้องสร้างไฟล์เพิ่ม</td><td>ใช้ซ้ำข้ามหน้าไม่ได้, HTML บวม</td><td>หน้าเดียว / ทดลอง</td></tr>
+            <tr><td><code>external</code></td><td>ไฟล์ <code>.css</code> + <code>&lt;link&gt;</code></td><td>ทุกหน้าที่ลิงก์</td><td>แยกส่วน, ใช้ซ้ำ, เบราว์เซอร์แคชได้, ดูแลง่าย</td><td>ขอไฟล์เพิ่ม 1 ครั้ง</td><td><strong>งานจริงแทบทั้งหมด</strong></td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="callout info"><span class="c-icon">📌</span><p><strong>งานจริงใช้ external เกือบเสมอ</strong> — เพราะแยก "โครง (HTML)" ออกจาก "หน้าตา (CSS)" ได้ชัดเจน และไฟล์ CSS เดียวกันใช้ได้ทุกหน้า (เบราว์เซอร์โหลดครั้งเดียวแล้วแคชไว้) ส่วน <code>inline</code> มี specificity <strong>สูงสุด</strong> — ฟังดูดีแต่จริง ๆ คือกับดัก: มันชนะทุก selector จน override แทบไม่ได้ และกระจายสไตล์ไปซุกใน HTML แก้ทีหลังปวดหัวมาก เก็บ inline ไว้เฉพาะกรณีจำเป็นจริง ๆ เท่านั้น</p></div>
 
         <h3>Selector แบบต่าง ๆ</h3>
         <div class="code-block">
@@ -106,9 +165,61 @@ nav > a { }    /* a ที่เป็น "ลูกโดยตรง" ขอ�
 a:hover { }    /* เลือกตามสถานะ (pseudo-class) เช่น ตอนชี้เมาส์ */</code></pre>
         </div>
 
+        <h3>ความสัมพันธ์ระหว่าง element — 4 combinators</h3>
+        <p>selector ไม่ได้เลือกได้แค่ "ตัวเดียว" — คุณบอก<strong>ความสัมพันธ์</strong>ระหว่าง element ได้ด้วยเครื่องหมายที่เรียกว่า <strong>combinator</strong> ก่อนอื่นดูต้นไม้ของ HTML นี้ก่อน (สำคัญมาก — combinator ทุกตัวอ้างอิงความสัมพันธ์ในต้นไม้นี้):</p>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">html</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="html">&lt;section&gt;
+  &lt;h2&gt;หัวข้อ&lt;/h2&gt;
+  &lt;p&gt;ย่อหน้า A&lt;/p&gt;
+  &lt;div&gt;&lt;p&gt;ย่อหน้า B (ซ้อนใน div)&lt;/p&gt;&lt;/div&gt;
+  &lt;p&gt;ย่อหน้า C&lt;/p&gt;
+  &lt;span&gt;ท้าย 1&lt;/span&gt;
+  &lt;span&gt;ท้าย 2&lt;/span&gt;
+&lt;/section&gt;</code></pre>
+        </div>
+        <div class="callout tip"><span class="c-icon">🌳</span><p><strong>ศัพท์ความสัมพันธ์:</strong> <code>section</code> เป็น <strong>parent (พ่อ)</strong> ของ <code>h2, p(A), div, p(C), span, span</code> ซึ่งทั้งหมดนี้เป็น <strong>child (ลูกโดยตรง)</strong> ของมัน • <code>div</code> เป็นพ่อของ <code>p(B)</code> ดังนั้น <code>p(B)</code> เป็น <strong>หลาน</strong> ของ section • element ที่เป็นลูกของพ่อเดียวกันเรียกว่า <strong>sibling (พี่น้อง)</strong> — ดังนั้น <code>h2, p(A), div, p(C), span, span</code> เป็นพี่น้องกัน (แต่ <code>p(B)</code> <em>ไม่</em>ใช่น้องของ <code>p(A)</code> เพราะคนละพ่อ)</p></div>
+
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th>combinator</th><th>เขียน</th><th>เลือกอะไร (ภาษาคน)</th><th>ในตัวอย่างได้</th></tr></thead>
+          <tbody>
+            <tr><td>descendant</td><td><code>A B</code> (เว้นวรรค)</td><td>B <strong>ทุกตัว</strong>ที่อยู่ข้างใน A (ลูก + หลาน ทุกระดับ)</td><td><code>section p</code> → A, B, C</td></tr>
+            <tr><td>child</td><td><code>A &gt; B</code></td><td>B ที่เป็น<strong>ลูกโดยตรง</strong>ของ A เท่านั้น (ไม่รวมหลาน)</td><td><code>section &gt; p</code> → A, C</td></tr>
+            <tr><td>adjacent sibling</td><td><code>A + B</code></td><td>B ตัวแรกที่<strong>ติด A ทันที</strong> (น้องคนถัดไป)</td><td><code>h2 + p</code> → A</td></tr>
+            <tr><td>general sibling</td><td><code>A ~ B</code></td><td>B <strong>ทุกตัวที่เป็นน้อง</strong>และอยู่ตามหลัง A</td><td><code>h2 ~ p</code> → A, C</td></tr>
+          </tbody>
+        </table></div>
+        <p>สังเกตความต่างที่คนสับสนบ่อย: <code>section p</code> (เว้นวรรค) ได้ <strong>B ด้วย</strong> เพราะมันมองทุกระดับชั้น แต่ <code>section &gt; p</code> ไม่ได้ B เพราะ B เป็นหลาน ไม่ใช่ลูกโดยตรง • และ <code>h2 ~ p</code> ไม่ได้ B เช่นกัน เพราะ B ไม่ใช่น้องของ h2 (B ซุกอยู่ใน div)</p>
+
+        <div class="comb-lab"></div>
+        <div class="callout tip"><span class="c-icon">🎯</span><p><strong>จำสั้น ๆ:</strong> เว้นวรรค = ทุกระดับชั้น · <code>&gt;</code> = ชั้นเดียว · <code>+</code> = น้องคนถัดไป · <code>~</code> = น้องทุกคนตามหลัง — ลองกด selector ในกล่องด้านบนแล้วดูว่า element ไหนถูกไฮไลต์ (มันใช้ <code>querySelectorAll</code> จริง ๆ จึงตรงกับที่เบราว์เซอร์ทำ)</p></div>
+
         <p><strong>Specificity (สิทธิ์ในการชนะ):</strong> เมื่อกฎหลายข้อชนกัน ตัวที่ "เฉพาะเจาะจงกว่า" จะชนะ เรียงจากน้อยไปมาก: <code>*</code> → tag → class → id → inline style</p>
 
-        <div class="callout warn"><span class="c-icon">⚠️</span><p><strong>ข้อผิดพลาดยอดฮิต:</strong> ① ลืม <code>;</code> ปิดท้าย property แต่ละบรรทัด ② เขียน selector ผิดประเภท — class ต้องมีจุด <code>.card</code> ไม่ใช่ <code>card</code> ③ สี hex ต้องมี <code>#</code> นำหน้า</p></div>
+        <h3>at-rule — กฎพิเศษที่ขึ้นต้นด้วย <code>@</code></h3>
+        <p>นอกจาก rule ธรรมดา CSS ยังมี "กฎระดับสูง" ที่ขึ้นต้นด้วย <code>@</code> ไว้ควบคุมพฤติกรรมพิเศษ — คุณเจอ <code>@import</code> ในไฟล์ CSS ของเว็บนี้แล้ว และจะเจอ <code>@media</code> ในบท responsive</p>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">css</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="css">@import url("reset.css");          /* ดึงไฟล์ CSS อื่นมารวม (ต้องอยู่บรรทัดบนสุด) */
+
+@media (max-width: 600px) {        /* ใช้กฎข้างในเฉพาะเมื่อจอแคบกว่า 600px */
+  h1 { font-size: 20px; }
+}
+
+@keyframes fade {                  /* กำหนดแอนิเมชันชื่อ fade */
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@font-face {                       /* โหลดฟอนต์ของตัวเอง */
+  font-family: "MyFont";
+  src: url("myfont.woff2");
+}</code></pre>
+        </div>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p><strong>at-rule ที่เจอบ่อย:</strong> <code>@media</code> (responsive), <code>@import</code> (รวมไฟล์), <code>@keyframes</code> (แอนิเมชัน), <code>@font-face</code> (ฟอนต์เอง), <code>@supports</code> (เช็คว่าเบราว์เซอร์รองรับ property ไหม) — จำไว้ว่า "ขึ้นต้น <code>@</code> = กฎพิเศษ" ก็พอ แล้วค่อยย้อนมาอ่านรายละเอียดเมื่อถึงบทนั้น</p></div>
+
+        <div class="callout warn"><span class="c-icon">⚠️</span><p><strong>ข้อผิดพลาดยอดฮิต:</strong> ① ลืม <code>;</code> ปิดท้าย property แต่ละบรรทัด ② เขียน selector ผิดประเภท — class ต้องมีจุด <code>.card</code> ไม่ใช่ <code>card</code> ③ สี hex ต้องมี <code>#</code> นำหน้า ④ ลืม <code>}</code> ปิด block ⑤ ใส่ <code>@import</code> ไม่อยู่บรรทัดบนสุด (จะถูกเมิน)</p></div>
 
         <div class="lab" data-mode="css">
           <div class="lab-bar">
@@ -169,6 +280,12 @@ a:hover {
               "options": ["tag selector", "class selector", "id selector", "universal (*)"],
               "answer": 2,
               "explain": "เรียงจากต่ำไปสูง: * → tag → class → id (inline style ยิ่งสูงกว่านั้นอีก)"
+            },
+            {
+              "q": "ในกฎ <code>h1 { color: red; }</code> คำว่า <code>color</code> เรียกว่าอะไร?",
+              "options": ["selector", "value", "property", "at-rule"],
+              "answer": 2,
+              "explain": "color คือ property (คุณสมบัติที่สั่ง) ส่วน red คือ value, h1 คือ selector, และทั้งบรรทัดรวมกันคือ rule หนึ่งข้อ"
             }
           ]
           </script>
@@ -314,6 +431,11 @@ a:hover {
         </div>
 
         <div class="callout info"><span class="c-icon">📌</span><p>ถ้าไม่ตั้ง <code>box-sizing: border-box</code> กล่องกว้าง 250px + padding 20px จะกว้างจริง 290px! ตั้ง border-box แล้ว width จะคือความกว้างสุดท้ายที่เห็น — เว็บสมัยใหม่แทบทุกเว็บตั้งบรรทัดนี้ไว้บนสุด</p></div>
+
+        <h3>เห็นภาพด้วย diagram — ลองขยับค่าดู</h3>
+        <p>แผนภาพด้านล่างเลียนแบบกล่อง Box Model ของ DevTools (กด F12 แล้วดูแท็บ Computed) — ลองแก้ตัวเลข <strong>margin / border / padding</strong> แต่ละด้าน แล้วดูชั้นสีขยับตาม จากนั้น<strong>สลับ <code>box-sizing</code></strong> ดูว่ากล่อง content (สีฟ้า) หด/ขยายอย่างไร และ "ความกว้างรวม" เปลี่ยนไปเท่าไร</p>
+        <div class="boxmodel-lab"></div>
+        <div class="callout tip"><span class="c-icon">💡</span><p>สังเกตแผงตัวเลขด้านล่าง: <strong>content จริง</strong> คือขนาดพื้นที่สีฟ้า, <strong>ขนาดกล่องรวม border</strong> คือความกว้างที่มองเห็น, <strong>พื้นที่รวมรวม margin</strong> คือพื้นที่ที่กล่องนี้ "จอง" ไว้ทั้งหมด — พอเปิด <code>border-box</code> ค่า "width ที่ตั้ง" จะหมายถึงขนาดรวม border ทำให้ content หดลงแทน</p></div>
 
         <div class="lab" data-mode="css">
           <div class="lab-bar">
@@ -633,6 +755,11 @@ img { display: inline-block; } /* เข้าแถวเหมือน inline
         </div>
 
         <div class="callout info"><span class="c-icon">🎯</span><p><strong>กฎทอง 2 ข้อ:</strong> ① <code>justify-content</code> จัดตามแกนหลัก ② <code>align-items</code> จัดตามแกนขวาง — ถ้าสลับ <code>flex-direction: column</code> สองตัวนี้ก็สลับหน้าที่กัน</p></div>
+
+        <h3>ลองเล่นจริง — บิดค่าแล้วดูกล่องขยับ</h3>
+        <p>แทนที่จะจำว่าแต่ละค่าทำอะไร ให้<strong>ลองกดดู</strong>: เลือก <code>flex-direction</code>, <code>justify-content</code>, <code>align-items</code>, <code>flex-wrap</code> แล้วดูกล่องไหลไปตำแหน่งใหม่ทันที เพิ่ม/ลดจำนวนกล่องและลาก <code>gap</code> ได้ด้วย — โค้ด CSS ด้านล่างจะเปลี่ยนตามทุกครั้ง (กดคัดลอกไปลองต่อได้)</p>
+        <div class="flex-lab"></div>
+        <div class="callout tip"><span class="c-icon">💡</span><p>ลองชุดนี้ดูความต่างชัด: <code>justify-content: space-between</code> + <code>align-items: center</code> = เมนู navbar, <code>flex-direction: column</code> + <code>align-items: center</code> + <code>justify-content: center</code> = จัดกึ่งกลางทั้ง 2 แกน, <code>flex-wrap: wrap</code> + <code>gap</code> = แกลเลอรีที่ไหลขึ้นแถวใหม่เอง</p></div>
 
         <div class="lab" data-mode="css">
           <div class="lab-bar">
@@ -1437,6 +1564,7 @@ h1 {
 
   <script src="js/main.js"></script>
   <script src="js/playground.js"></script>
+  <script src="js/css-lab.js"></script>
   <script src="js/quiz.js"></script>
 </body>
 </html>

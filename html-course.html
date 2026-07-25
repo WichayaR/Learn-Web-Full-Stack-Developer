@@ -205,7 +205,52 @@
           <li><code>class</code> — ป้ายชื่อที่ใช้ซ้ำได้หลาย element (เหมือนยี่ห้อเสื้อ)</li>
         </ul>
 
-        <div class="callout warn"><span class="c-icon">⚠️</span><p><strong>ข้อผิดพลาดยอดฮิต:</strong> ① ลืมแท็กปิด ② ปิดแท็กคร่อมกันผิดลำดับ เช่น <code>&lt;p&gt;&lt;strong&gt;...&lt;/p&gt;&lt;/strong&gt;</code> ที่ถูกคือ <code>&lt;p&gt;&lt;strong&gt;...&lt;/strong&gt;&lt;/p&gt;</code> ③ พิมพ์ชื่อแอตทริบิวต์ผิด เช่น <code>targer</code> แทน <code>target</code></p></div>
+        <h3>กายวิภาคของแอตทริบิวต์ — แต่ละชิ้นคืออะไร</h3>
+        <p>ดูให้ชัดว่า "อะไรอยู่ตรงไหน" ในแท็กเปิดหนึ่งแท็ก — แอตทริบิวต์ใส่ได้<strong>หลายตัว</strong> คั่นด้วยเว้นวรรค และค่าควรคร่อมด้วยเครื่องหมายคำพูดเสมอ</p>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">html</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="html">&lt;a  href="https://example.com"  target="_blank"  title="ไปที่ตัวอย่าง"&gt;คลิก&lt;/a&gt;
+&lt;!-- ↑แท็ก  ↑ชื่อ="ค่า" ตัวที่1   ↑ชื่อ="ค่า" ตัวที่2   ↑ชื่อ="ค่า" ตัวที่3   --&gt;
+&lt;!--        └──────────── แอตทริบิวต์ (attribute) ────────────                 --&gt;
+&lt;!--  โครงสร้างแต่ละตัว:  ชื่อattribute = "ค่า"  (คั่นแต่ละตัวด้วยเว้นวรรค)      --&gt;</code></pre>
+        </div>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p><strong>จำไว้:</strong> แอตทริบิวต์เขียนใน<strong>แท็กเปิด</strong>เท่านั้น (ไม่ใส่ในแท็กปิด) ค่าควรคร่อมด้วย <code>"</code> เสมอ และถ้าค่ามี <code>"</code> อยู่ข้างในให้ใช้ <code>'</code> คร่อมแทน เช่น <code>title='เขากล่าวว่า "สวัสดี"'</code> ลำดับของแอตทริบิวต์ไม่สำคัญ — <code>&lt;a href="x" target="_blank"&gt;</code> กับ <code>&lt;a target="_blank" href="x"&gt;</code> ให้ผลเหมือนกัน</p></div>
+
+        <h3>แอตทริบิวต์ยอดฮิตที่เจอตลอด</h3>
+        <p>บางตัวใช้ได้กับ<strong>ทุกแท็ก</strong> (global) บางตัวใช้ได้<strong>เฉพาะแท็ก</strong>ของมัน — ตารางนี้คือชุดที่มือใหม่ต้องจำ</p>
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th>แอตทริบิวต์</th><th>ใช้กับ</th><th>ทำหน้าที่</th><th>ตัวอย่าง</th></tr></thead>
+          <tbody>
+            <tr><td><code>id</code></td><td>ทุกแท็ก</td><td>ชื่อเฉพาะตัว (ห้ามซ้ำในหน้า)</td><td><code>&lt;h1 id="top"&gt;</code></td></tr>
+            <tr><td><code>class</code></td><td>ทุกแท็ก</td><td>ป้ายหมวดหมู่ (ซ้ำได้, หลายค่าคั่นด้วยเว้นวรรค)</td><td><code>&lt;p class="note big"&gt;</code></td></tr>
+            <tr><td><code>title</code></td><td>ทุกแท็ก</td><td>ข้อความลอยเมื่อชี้เมาส์</td><td><code>&lt;abbr title="..."&gt;</code></td></tr>
+            <tr><td><code>lang</code></td><td>ทุกแท็ก</td><td>ระบุภาษาของเนื้อหา (สำคัญต่อ a11y/SEO)</td><td><code>&lt;html lang="th"&gt;</code></td></tr>
+            <tr><td><code>href</code></td><td><code>&lt;a&gt;</code></td><td>ปลายทางของลิงก์</td><td><code>&lt;a href="about.html"&gt;</code></td></tr>
+            <tr><td><code>target</code></td><td><code>&lt;a&gt;</code></td><td><code>_blank</code> = เปิดลิงก์ในแท็บใหม่</td><td><code>&lt;a target="_blank"&gt;</code></td></tr>
+            <tr><td><code>src</code></td><td><code>&lt;img&gt;</code> <code>&lt;script&gt;</code></td><td>ที่อยู่ของไฟล์/รูปที่จะโหลด</td><td><code>&lt;img src="cat.png"&gt;</code></td></tr>
+            <tr><td><code>alt</code></td><td><code>&lt;img&gt;</code></td><td>คำอธิบายรูป (จำเป็นต่อ a11y/SEO)</td><td><code>&lt;img alt="แมวนอน"&gt;</code></td></tr>
+            <tr><td><code>width / height</code></td><td><code>&lt;img&gt;</code></td><td>ขนาดรูป (กันหน้ากระโดดตอนโหลด)</td><td><code>width="300"</code></td></tr>
+            <tr><td><code>type</code></td><td><code>&lt;input&gt;</code> <code>&lt;button&gt;</code></td><td>ชนิดของอินพุตหรือปุ่ม</td><td><code>&lt;input type="email"&gt;</code></td></tr>
+            <tr><td><code>placeholder</code></td><td><code>&lt;input&gt;</code> <code>&lt;textarea&gt;</code></td><td>ข้อความตัวอย่างจาง ๆ ในช่องกรอก</td><td><code>placeholder="อีเมล"</code></td></tr>
+            <tr><td><code>name / value</code></td><td>ฟอร์ม</td><td>ชื่อฟิลด์ / ค่าที่ส่งไปเซิร์ฟเวอร์</td><td><code>name="email"</code></td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>Boolean attribute — "มี หรือ ไม่มี" ไม่ต้องใส่ค่า</h3>
+        <p>แอตทริบิวต์บางตัวเป็นแบบ<strong>สวิตช์</strong>: แค่ "เขียนชื่อมันลงไป" = เปิด, "ไม่เขียน" = ปิด — ไม่ต้องมี <code>=ค่า</code> (จะใส่ค่าก็ได้แต่ไม่จำเป็น)</p>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">html</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="html">&lt;input type="text" disabled&gt;        &lt;!-- ช่องนี้พิมพ์ไม่ได้ (ปิดใช้งาน) --&gt;
+&lt;input type="checkbox" checked&gt;     &lt;!-- ติ๊กเลือกไว้ให้แล้ว --&gt;
+&lt;input type="email" required&gt;       &lt;!-- บังคับกรอกก่อนส่งฟอร์ม --&gt;
+&lt;input type="text" readonly&gt;        &lt;!-- อ่านได้อย่างเดียว แก้ไขไม่ได้ --&gt;
+&lt;video src="clip.mp4" controls autoplay muted&gt;&lt;/video&gt;  &lt;!-- หลายตัวพร้อมกัน --&gt;</code></pre>
+        </div>
+
+        <div class="callout info"><span class="c-icon">📌</span><p><strong>boolean attribute ที่เจอบ่อย:</strong> <code>disabled</code> (ปิดใช้งาน), <code>checked</code> (ติ๊กเลือก), <code>selected</code> (เลือกใน dropdown), <code>required</code> (บังคับกรอก), <code>readonly</code> (อ่านอย่างเดียว), <code>autofocus</code> (โฟกัสอัตโนมัติ), <code>hidden</code> (ซ่อน element), <code>multiple</code> (เลือกได้หลายค่า)</p></div>
+
+        <div class="callout warn"><span class="c-icon">⚠️</span><p><strong>ข้อผิดพลาดยอดฮิต:</strong> ① ลืมแท็กปิด ② ปิดแท็กคร่อมกันผิดลำดับ เช่น <code>&lt;p&gt;&lt;strong&gt;...&lt;/p&gt;&lt;/strong&gt;</code> ที่ถูกคือ <code>&lt;p&gt;&lt;strong&gt;...&lt;/strong&gt;&lt;/p&gt;</code> ③ พิมพ์ชื่อแอตทริบิวต์ผิด เช่น <code>targer</code> แทน <code>target</code> ④ ลืม <code>alt</code> ในรูป ⑤ ใส่แอตทริบิวต์ในแท็กปิด (ผิด — ใส่ได้แค่แท็กเปิด)</p></div>
 
         <div class="lab" data-mode="html">
           <div class="lab-bar">
@@ -254,6 +299,12 @@
               "options": ["id ใช้ซ้ำได้หลาย element", "class ใช้ได้ครั้งเดียวต่อหน้า", "id ต้องไม่ซ้ำในหน้า ส่วน class ใช้ซ้ำได้", "ไม่ต่างกัน ใช้แทนกันได้"],
               "answer": 2,
               "explain": "id เหมือนเลขบัตรประชาชน (หนึ่งเดียวในหน้า) ส่วน class เหมือนป้ายหมวดหมู่ที่ใช้ซ้ำได้"
+            },
+            {
+              "q": "แอตทริบิวต์ข้อใดเป็นแบบ boolean (ใส่แค่ชื่อ ไม่ต้องใส่ค่า)?",
+              "options": ["<code>href</code>", "<code>class</code>", "<code>disabled</code>", "<code>title</code>"],
+              "answer": 2,
+              "explain": "boolean attribute เป็นสวิตช์ 'มี/ไม่มี' เช่น disabled, checked, required — แค่เขียนชื่อก็เท่ากับเปิดใช้งาน ไม่ต้องใส่ =ค่า"
             }
           ]
           </script>
