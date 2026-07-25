@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แบบทดสอบวัดระดับ — LearnWeb เรียนเขียนเว็บภาษาไทย</title>
+  <meta name="description" content="ทำแบบทดสอบ 8 วิชา (HTML CSS JS TypeScript Next Tailwind Auth AI) วิชาละ 10 ข้อ รู้ผลทันทีพร้อมคำอธิบายทุกข้อ">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem('learnweb-theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+</head>
+<body class="t-home" data-page="assessment">
+
+  <div id="read-progress"></div>
+
+  <nav class="navbar">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>LearnWeb<small>HTML • CSS • JS</small></span>
+      </a>
+            <div class="nav-actions">
+        <a class="nav-cta" href="html-course.html">🚀 เริ่มเรียน</a>
+
+        <button id="theme-toggle" class="theme-switch" role="switch" aria-checked="false" aria-label="สลับโหมดสว่าง/มืด">
+          <span class="ts-track">
+            <span class="ts-knob">
+              <svg class="ts-k-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22"/><line x1="4.9" y1="4.9" x2="6.7" y2="6.7"/><line x1="17.3" y1="17.3" x2="19.1" y2="19.1"/><line x1="2" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22" y2="12"/><line x1="4.9" y1="19.1" x2="6.7" y2="17.3"/><line x1="17.3" y1="6.7" x2="19.1" y2="4.9"/></g></svg>
+              <svg class="ts-k-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            </span>
+          </span>
+        </button>
+        <button id="menu-toggle" class="icon-btn" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <span class="crumb">🏠 <a href="index.html">หน้าแรก</a> → แบบทดสอบ</span>
+      <h1><span class="logo-badge">✓?</span> ศูนย์ทดสอบความรู้</h1>
+      <p class="desc">เลือกวิชาที่ต้องการทดสอบ — มี 8 วิชา วิชาละ 10 ข้อ ครอบคลุมตั้งแต่ HTML/CSS/JS ถึง TypeScript, Next.js, Tailwind, Auth &amp; Security และ AI ตอบแล้วรู้ผลทันทีพร้อมคำอธิบายทุกข้อ ระบบจะจดจำคะแนนดีที่สุดของคุณไว้ในเครื่อง</p>
+    </div>
+  </header>
+
+  <div class="container" style="padding: 2.5rem 0 4rem;">
+
+    <!-- ===== หน้าจอเลือกวิชา ===== -->
+    <section id="exam-select">
+      <div class="exam-grid">
+        <button class="exam-card reveal" data-subject="html" style="--track-c: var(--html)">
+          <span class="exam-logo">&lt;/&gt;</span>
+          <h3>HTML</h3>
+          <p class="exam-meta">โครงสร้างหน้าเว็บ • 10 ข้อ • ~5 นาที</p>
+          <span class="exam-best" data-best-for="html">ยังไม่เคยทำ</span>
+        </button>
+
+        <button class="exam-card reveal" data-subject="css" style="--track-c: var(--css)">
+          <span class="exam-logo">{ }</span>
+          <h3>CSS</h3>
+          <p class="exam-meta">การจัดสไตล์และเลย์เอาต์ • 10 ข้อ • ~5 นาที</p>
+          <span class="exam-best" data-best-for="css">ยังไม่เคยทำ</span>
+        </button>
+
+        <button class="exam-card js-card reveal" data-subject="js" style="--track-c: var(--js)">
+          <span class="exam-logo">JS</span>
+          <h3>JavaScript</h3>
+          <p class="exam-meta">การสั่งงานและปฏิสัมพันธ์ • 10 ข้อ • ~5 นาที</p>
+          <span class="exam-best" data-best-for="js">ยังไม่เคยทำ</span>
+        </button>
+
+        <button class="exam-card reveal" data-subject="ts" style="--track-c: var(--ts)">
+          <span class="exam-logo">TS</span>
+          <h3>TypeScript</h3>
+          <p class="exam-meta">JavaScript แบบมี type • 10 ข้อ • ~5 นาที</p>
+          <span class="exam-best" data-best-for="ts">ยังไม่เคยทำ</span>
+        </button>
+
+        <button class="exam-card reveal" data-subject="next" style="--track-c: var(--next)">
+          <span class="exam-logo">▲</span>
+          <h3>Next.js</h3>
+          <p class="exam-meta">Full-stack React framework • 10 ข้อ • ~5 นาที</p>
+          <span class="exam-best" data-best-for="next">ยังไม่เคยทำ</span>
+        </button>
+
+        <button class="exam-card reveal" data-subject="tailwind" style="--track-c: var(--tailwind)">
+          <span class="exam-logo">🎨</span>
+          <h3>TailwindCSS</h3>
+          <p class="exam-meta">Utility-first CSS • 10 ข้อ • ~5 นาที</p>
+          <span class="exam-best" data-best-for="tailwind">ยังไม่เคยทำ</span>
+        </button>
+
+        <button class="exam-card reveal" data-subject="auth" style="--track-c: var(--auth)">
+          <span class="exam-logo">🔒</span>
+          <h3>Auth &amp; Security</h3>
+          <p class="exam-meta">การล็อกอินและช่องโหว่เว็บ • 10 ข้อ • ~5 นาที</p>
+          <span class="exam-best" data-best-for="auth">ยังไม่เคยทำ</span>
+        </button>
+
+        <button class="exam-card reveal" data-subject="ai" style="--track-c: var(--ai)">
+          <span class="exam-logo">🤖</span>
+          <h3>AI &amp; Protocols</h3>
+          <p class="exam-meta">LLM, streaming และ MCP • 10 ข้อ • ~5 นาที</p>
+          <span class="exam-best" data-best-for="ai">ยังไม่เคยทำ</span>
+        </button>
+      </div>
+
+      <div class="callout tip" style="margin-top:2rem">
+        <span class="c-icon">💡</span>
+        <p><strong>คำแนะนำ:</strong> ควรเรียนบทเรียนให้จบบทที่เกี่ยวกับข้อนั้น ๆ ก่อน แล้วค่อยมาทดสอบ — ข้อสอบทุกข้อมีคำอธิบายละเอียด ช่วยทบทวนไปในตัว</p>
+      </div>
+    </section>
+
+    <!-- ===== หน้าจอทำข้อสอบ ===== -->
+    <section id="quiz-screen" class="quiz-screen" hidden>
+      <div class="quiz-topbar">
+        <span class="q-subject"><span class="sq"></span> แบบทดสอบ <span id="q-subject-name"></span></span>
+        <button id="q-back" class="btn btn-sm btn-ghost">← ออก</button>
+        <span class="q-count" id="q-count"></span>
+      </div>
+      <div class="quiz-progress"><div class="bar" id="q-bar"></div></div>
+
+      <div class="quiz-card">
+        <div class="q-text" id="q-text"></div>
+        <div class="cp-options" id="q-options"></div>
+        <div class="quiz-explain" id="q-explain"></div>
+      </div>
+
+      <div class="quiz-nav">
+        <button id="q-next" class="btn btn-primary" hidden>ข้อถัดไป →</button>
+      </div>
+    </section>
+
+    <!-- ===== หน้าจอสรุปผล ===== -->
+    <section id="quiz-result" hidden>
+      <div class="result-card">
+        <div class="score-ring" id="score-ring"><b>0%</b><small></small></div>
+        <div class="result-msg" id="result-msg"></div>
+        <p class="muted" style="margin-bottom:1.4rem">คะแนนดีที่สุดของคุณถูกบันทึกไว้ในเครื่องนี้แล้ว</p>
+        <div style="display:flex; gap:.8rem; justify-content:center; flex-wrap:wrap">
+          <button id="retry-btn" class="btn btn-primary">🔁 ทำอีกครั้ง</button>
+          <button id="back-btn" class="btn btn-ghost">← เลือกวิชาอื่น</button>
+        </div>
+      </div>
+
+      <h2 style="margin-bottom:1rem">📋 รีวิวคำตอบทีละข้อ</h2>
+      <div id="result-review"></div>
+    </section>
+
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© <span id="year">2569</span> LearnWeb — <span class="credit"><span class="credit-label">สร้างจาก AI โดย</span><a class="gh-badge" href="https://github.com/WichayaR" target="_blank" rel="noopener" aria-label="GitHub ของ WichayaR"><svg class="gh-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>WichayaR</a></span></span>
+        <span><a href="html-course.html">กลับไปทบทวนบทเรียน →</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="to-top" aria-label="กลับขึ้นด้านบน">↑</button>
+
+  <script src="js/main.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>

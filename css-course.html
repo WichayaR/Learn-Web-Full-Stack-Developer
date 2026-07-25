@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>หลักสูตร CSS — LearnWeb เรียนเขียนเว็บภาษาไทย</title>
+  <meta name="description" content="เรียน CSS ภาษาไทย 8 บท ตั้งแต่ selectors จนถึง Flexbox, Grid และ responsive พร้อม Lab ลงมือทำจริง">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem('learnweb-theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+</head>
+<body class="t-css" data-page="css">
+
+  <div id="read-progress"></div>
+
+  <nav class="navbar">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>LearnWeb<small>HTML • CSS • JS</small></span>
+      </a>
+            <div class="nav-actions">
+        <a class="nav-cta" href="html-course.html">🚀 เริ่มเรียน</a>
+
+        <button id="theme-toggle" class="theme-switch" role="switch" aria-checked="false" aria-label="สลับโหมดสว่าง/มืด">
+          <span class="ts-track">
+            <span class="ts-knob">
+              <svg class="ts-k-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22"/><line x1="4.9" y1="4.9" x2="6.7" y2="6.7"/><line x1="17.3" y1="17.3" x2="19.1" y2="19.1"/><line x1="2" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22" y2="12"/><line x1="4.9" y1="19.1" x2="6.7" y2="17.3"/><line x1="17.3" y1="6.7" x2="19.1" y2="4.9"/></g></svg>
+              <svg class="ts-k-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            </span>
+          </span>
+        </button>
+        <button id="menu-toggle" class="icon-btn" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <span class="crumb">🏠 <a href="index.html">หน้าแรก</a> → หลักสูตร CSS</span>
+      <h1><span class="logo-badge">{ CSS }</span> ความสวยงามและการจัดวาง</h1>
+      <p class="desc">CSS (Cascading Style Sheets) คือภาษาที่เปลี่ยนโครง HTML โล่ง ๆ ให้กลายเป็นหน้าเว็บสวยสะดุดตา — สี ฟอนต์ ระยะ การจัดวาง และการเคลื่อนไหว ยาว 11 บทตั้งแต่ศูนย์ถึงเทคนิคที่ใช้ในงานจริง</p>
+    </div>
+  </header>
+
+  <div class="container course-layout">
+
+    <aside class="toc">
+      <div class="toc-title">สารบัญ (11 บท)</div>
+      <ul>
+        <li><a href="#l1"><span class="n">01</span> รู้จัก CSS และ Selectors</a></li>
+        <li><a href="#l2"><span class="n">02</span> สีและหน่วยวัด</a></li>
+        <li><a href="#l3"><span class="n">03</span> Box Model</a></li>
+        <li><a href="#l4"><span class="n">04</span> Typography</a></li>
+        <li><a href="#l5"><span class="n">05</span> Display และ Position</a></li>
+        <li><a href="#l6"><span class="n">06</span> Flexbox</a></li>
+        <li><a href="#l7"><span class="n">07</span> Grid</a></li>
+        <li><a href="#l8"><span class="n">08</span> Responsive และ Animation</a></li>
+        <li><a href="#l9"><span class="n">09</span> Pseudo-class และ Pseudo-element</a></li>
+        <li><a href="#l10"><span class="n">10</span> calc, clamp และ transform</a></li>
+        <li><a href="#l11"><span class="n">11</span> จัดระเบียบ CSS แบบมืออาชีพ</a></li>
+      </ul>
+    </aside>
+
+    <main>
+
+      <!-- ================= บทที่ 1 ================= -->
+      <section class="lesson" id="l1">
+        <div class="lesson-head">
+          <span class="lesson-num">1</span>
+          <h2>รู้จัก CSS และ Selectors</h2>
+          <span class="tag">พื้นฐานมาก</span>
+        </div>
+
+        <p>CSS ทำงานเป็น<strong>กฎ (rule)</strong> หน้าตาแบบนี้: "เลือกอะไร" แล้ว "สั่งทำอะไร"</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">css</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="css">/* selector { property: value; } */
+h1 {
+  color: #e44d26;
+  font-size: 32px;
+}</code></pre>
+        </div>
+
+        <p>วิธีเชื่อม CSS เข้า HTML ที่ดีที่สุดคือ<strong>ไฟล์แยก</strong> (เหมือนที่เว็บนี้ใช้):</p>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">html</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="html">&lt;head&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;</code></pre>
+        </div>
+
+        <h3>Selector แบบต่าง ๆ</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">css</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="css">p { }          /* เลือก tag p ทุกตัว */
+.card { }      /* เลือก class="card" (จุด = class) */
+#hero { }      /* เลือก id="hero" (# = id) */
+h1, h2 { }     /* เลือกหลายตัวพร้อมกัน (คั่นด้วย ,) */
+article p { }  /* p ที่อยู่ข้างใน article (เว้นวรรค = ลูกหลาน) */
+nav > a { }    /* a ที่เป็น "ลูกโดยตรง" ของ nav */
+a:hover { }    /* เลือกตามสถานะ (pseudo-class) เช่น ตอนชี้เมาส์ */</code></pre>
+        </div>
+
+        <p><strong>Specificity (สิทธิ์ในการชนะ):</strong> เมื่อกฎหลายข้อชนกัน ตัวที่ "เฉพาะเจาะจงกว่า" จะชนะ เรียงจากน้อยไปมาก: <code>*</code> → tag → class → id → inline style</p>
+
+        <div class="callout warn"><span class="c-icon">⚠️</span><p><strong>ข้อผิดพลาดยอดฮิต:</strong> ① ลืม <code>;</code> ปิดท้าย property แต่ละบรรทัด ② เขียน selector ผิดประเภท — class ต้องมีจุด <code>.card</code> ไม่ใช่ <code>card</code> ③ สี hex ต้องมี <code>#</code> นำหน้า</p></div>
+
+        <div class="lab" data-mode="css">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 1.1 — เลือกให้ถูกตัว</span>
+            <span class="lab-mode">CSS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① ให้ <code>h1</code> ทุกตัวเป็นสีน้ำเงิน ② ให้ element ที่มี <code>class="special"</code> พื้นหลังสีเหลือง ③ ให้ <code>#vip</code> ตัวหนังสือสีแดงและหนา ④ ให้ลิงก์เปลี่ยนสีตอนชี้เมาส์ด้วย <code>a:hover</code></p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">/* เขียน CSS ของคุณตรงนี้ */
+h1 {
+  color: black;
+}
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 1.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-html-src"><h1>หัวข้อหลักของหน้า</h1>
+<p>ย่อหน้าธรรมดา ไม่มี class อะไร</p>
+<p class="special">ย่อหน้านี้มี class="special"</p>
+<p class="special">ย่อหน้านี้ก็มี class="special" เหมือนกัน</p>
+<p id="vip">ย่อหน้านี้มี id="vip" — มีได้ชิ้นเดียว</p>
+<p>ลองชี้เมาส์ที่ <a href="#">ลิงก์นี้</a> ดูสิ</p></script>
+          <script type="text/plain" class="lab-solution-src">h1 {
+  color: #2965f1;
+}
+
+.special {
+  background: #fff3a3;
+}
+
+#vip {
+  color: #d64545;
+  font-weight: bold;
+}
+
+a:hover {
+  color: #e44d26;
+}</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 1</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "selector ข้อใดเลือก element ที่มี <code>class=\"menu\"</code>?",
+              "options": ["<code>#menu</code>", "<code>.menu</code>", "<code>menu</code>", "<code>*menu</code>"],
+              "answer": 1,
+              "explain": "จุด (.) = class, # = id, เขียนชื่อตรง ๆ = tag"
+            },
+            {
+              "q": "เมื่อกฎ CSS ขัดแย้งกัน ข้อใดมีสิทธิ์ชนะสูงสุด?",
+              "options": ["tag selector", "class selector", "id selector", "universal (*)"],
+              "answer": 2,
+              "explain": "เรียงจากต่ำไปสูง: * → tag → class → id (inline style ยิ่งสูงกว่านั้นอีก)"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 2 ================= -->
+      <section class="lesson" id="l2">
+        <div class="lesson-head">
+          <span class="lesson-num">2</span>
+          <h2>สีและหน่วยวัด</h2>
+          <span class="tag">พื้นฐาน</span>
+        </div>
+
+        <h3>วิธีระบุสี 4 แบบ</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">css</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="css">.box {
+  color: tomato;              /* ชื่อสีสำเร็จรูป (~140 ชื่อ) */
+  color: #ff6347;             /* hex: #แดงเขียวน้ำเงิน */
+  color: rgb(255, 99, 71);    /* rgb(แดง, เขียว, น้ำเงิน) 0-255 */
+  color: hsl(9, 100%, 64%);   /* hsl(เฉดสี 0-360, ความอิ่ม, ความสว่าง) */
+  background: rgba(0, 0, 0, 0.5); /* a = ความโปร่งใส 0-1 */
+}</code></pre>
+        </div>
+
+        <h3>หน่วยวัดที่เจอบ่อย</h3>
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th>หน่วย</th><th>อ้างอิงจาก</th><th>เหมาะกับ</th></tr></thead>
+          <tbody>
+            <tr><td><code>px</code></td><td>พิกเซลคงที่</td><td>เส้นขอบ, เงา, ระยะเล็ก ๆ</td></tr>
+            <tr><td><code>rem</code></td><td>font-size ของ <code>&lt;html&gt;</code> (ปกติ 16px)</td><td>ขนาดตัวอักษร, ระยะใหญ่ — แนะนำ!</td></tr>
+            <tr><td><code>em</code></td><td>font-size ของ element ตัวเอง/พ่อแม่</td><td>ระยะที่อยากตามขนาดฟอนต์</td></tr>
+            <tr><td><code>%</code></td><td>ขนาดของ element พ่อ</td><td>ความกว้างที่ยืดหยุ่น</td></tr>
+            <tr><td><code>vw / vh</code></td><td>1% ของความกว้าง/สูงหน้าจอ</td><td>hero เต็มจอ</td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p>จำคู่สีหลักของเว็บนี้ไว้ลองเล่น: HTML <code>#e44d26</code> • CSS <code>#2965f1</code> • JS <code>#f0db4f</code></p></div>
+
+        <div class="lab" data-mode="css">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 2.1 — จิตรกรผสมสี</span>
+            <span class="lab-mode">CSS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① ให้ <code>.swatch-1</code> ใช้สีแบบ hex ② <code>.swatch-2</code> ใช้ rgb ③ <code>.swatch-3</code> ใช้ hsl ④ ให้ <code>.ghost</code> พื้นหลังโปร่งใส 50% ด้วย <code>rgba</code> — ลองเทียบว่าแบบเดียวกันให้สีเดียวกันไหม</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">.swatch-1, .swatch-2, .swatch-3, .ghost {
+  display: inline-block;
+  width: 90px;
+  height: 90px;
+  margin: 6px;
+  border-radius: 12px;
+  color: white;
+  text-align: center;
+  line-height: 90px;
+  font-family: sans-serif;
+  font-size: 12px;
+}
+
+/* ใส่สีให้แต่ละช่องตรงนี้ */
+.swatch-1 { background: gray; }
+.swatch-2 { background: gray; }
+.swatch-3 { background: gray; }
+.ghost { background: gray; }
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 2.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-html-src"><div class="swatch-1">hex</div>
+<div class="swatch-2">rgb</div>
+<div class="swatch-3">hsl</div>
+<div class="ghost">rgba 50%</div></script>
+          <script type="text/plain" class="lab-solution-src">.swatch-1, .swatch-2, .swatch-3, .ghost {
+  display: inline-block;
+  width: 90px;
+  height: 90px;
+  margin: 6px;
+  border-radius: 12px;
+  color: white;
+  text-align: center;
+  line-height: 90px;
+  font-family: sans-serif;
+  font-size: 12px;
+}
+
+.swatch-1 { background: #2965f1; }
+.swatch-2 { background: rgb(41, 101, 241); }
+.swatch-3 { background: hsl(217, 88%, 60%); }
+.ghost { background: rgba(41, 101, 241, 0.5); }</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 2</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "หน่วย <code>rem</code> อ้างอิงจากอะไร?",
+              "options": ["ขนาดของ element พ่อ", "font-size ของ element ราก (html)", "ความกว้างหน้าจอ", "ค่าคงที่ 16px เสมอ"],
+              "answer": 1,
+              "explain": "rem = root em ยึดจาก font-size ของ <html> ซึ่งค่าเริ่มต้นเบราว์เซอร์คือ 16px (แต่ผู้ใช้เปลี่ยนได้)"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 3 ================= -->
+      <section class="lesson" id="l3">
+        <div class="lesson-head">
+          <span class="lesson-num">3</span>
+          <h2>Box Model — หัวใจของ CSS</h2>
+          <span class="tag">พื้นฐาน</span>
+        </div>
+
+        <p><strong>ทุก element ใน HTML คือกล่องสี่เหลี่ยม</strong> แต่ละกล่องมี 4 ชั้นเรียงจากในออกนอก:</p>
+        <ol>
+          <li><strong>content</strong> — เนื้อหาข้างใน (ข้อความ/รูป)</li>
+          <li><strong>padding</strong> — ระยะห่างจากเนื้อหาถึงขอบกล่อง <em>(ด้านใน)</em></li>
+          <li><strong>border</strong> — เส้นขอบกล่อง</li>
+          <li><strong>margin</strong> — ระยะห่างจากกล่องนี้ถึงกล่องอื่น <em>(ด้านนอก)</em></li>
+        </ol>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">css</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="css">.card {
+  width: 250px;
+  padding: 20px;              /* เว้นด้านใน */
+  border: 3px solid #2965f1;  /* ความหนา รูปแบบ สี */
+  margin: 16px;               /* เว้นด้านนอก */
+  margin: 0 auto;             /* ซ้าย-ขวา auto = จัดกึ่งกลางแนวนอน */
+}
+
+/* สำคัญมาก: รวม padding+border เข้าในความกว้าง */
+* {
+  box-sizing: border-box;
+}</code></pre>
+        </div>
+
+        <div class="callout info"><span class="c-icon">📌</span><p>ถ้าไม่ตั้ง <code>box-sizing: border-box</code> กล่องกว้าง 250px + padding 20px จะกว้างจริง 290px! ตั้ง border-box แล้ว width จะคือความกว้างสุดท้ายที่เห็น — เว็บสมัยใหม่แทบทุกเว็บตั้งบรรทัดนี้ไว้บนสุด</p></div>
+
+        <div class="lab" data-mode="css">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 3.1 — ผ่าตัดกล่อง</span>
+            <span class="lab-mode">CSS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① ให้ <code>.box</code> มี padding 24px, border หนา 4px แบบ dashed สีแดง, margin 20px ② จัด <code>.box</code> ให้อยู่กึ่งกลางด้วย <code>margin: 20px auto</code> ③ เติม <code>box-sizing: border-box</code> แล้วลองเปลี่ยน width สังเกตความต่าง</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">.box {
+  width: 260px;
+  background: #cfe0ff;
+  font-family: sans-serif;
+
+  /* เติม padding, border, margin ตรงนี้ */
+
+}
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 3.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-html-src"><div class="box">
+  ฉันคือกล่องหนึ่งใบ ลองปรับ padding / border / margin ดูสิ
+  พื้นหลังสีฟ้าคือ content + padding ของฉัน
+</div>
+<p>ย่อหน้าด้านล่างนี้ห่างจากกล่องด้วย margin ของกล่อง</p></script>
+          <script type="text/plain" class="lab-solution-src">* {
+  box-sizing: border-box;
+}
+
+.box {
+  width: 260px;
+  background: #cfe0ff;
+  font-family: sans-serif;
+
+  padding: 24px;
+  border: 4px dashed #d64545;
+  margin: 20px auto;
+}</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 3</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "padding ต่างจาก margin อย่างไร?",
+              "options": ["padding เว้นด้านนอก, margin เว้นด้านใน", "padding เว้นด้านในกล่อง, margin เว้นด้านนอกระหว่างกล่อง", "เหมือนกันทุกประการ", "margin ใช้ได้กับข้อความเท่านั้น"],
+              "answer": 1,
+              "explain": "จำว่า padding = ฟองน้ำกันกระแทก \"ข้างใน\" กล่อง, margin = ระยะห่าง \"ข้างนอก\" จากเพื่อนบ้าน"
+            },
+            {
+              "q": "จัดกล่อง block ให้อยู่กึ่งกลางแนวนอน ใช้ค่าใด?",
+              "options": ["text-align: center", "margin: 0 auto", "padding: auto", "center: true"],
+              "answer": 1,
+              "explain": "margin ซ้าย-ขวา เป็น auto จะแบ่งพื้นที่ว่างเท่า ๆ กัน กล่องจึงอยู่กลาง (กล่องต้องมีความกว้างกำหนดแล้ว)"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 4 ================= -->
+      <section class="lesson" id="l4">
+        <div class="lesson-head">
+          <span class="lesson-num">4</span>
+          <h2>Typography — ศิลปะของตัวอักษร</h2>
+          <span class="tag">พื้นฐาน</span>
+        </div>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">css</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="css">body {
+  /* รายชื่อฟอนต์สำรอง: ตัวแรกไม่มีค่อยใช้ตัวถัดไป */
+  font-family: 'Prompt', 'Sarabun', Tahoma, sans-serif;
+  font-size: 17px;
+  line-height: 1.75;      /* ระยะห่างบรรทัด — ภาษาไทยควร 1.6 ขึ้นไป */
+}
+
+h1 {
+  font-weight: 800;       /* ความหนา 100-900 */
+  letter-spacing: -0.5px; /* ระยะห่างตัวอักษร */
+}
+
+.quote {
+  font-style: italic;
+  text-align: center;
+  text-decoration: underline;
+  text-transform: uppercase; /* เฉพาะอังกฤษ: พิมพ์ใหญ่/เล็ก */
+}
+
+a { text-decoration: none; }   /* เอาเส้นใต้ลิงก์ออก */
+ul { list-style: none; }       /* เอา bullet ออก */</code></pre>
+        </div>
+
+        <h3>ใช้ฟอนต์สวย ๆ จาก Google Fonts</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">html</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="html">&lt;!-- 1) ใส่ลิงก์ใน head --&gt;
+&lt;link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;700&display=swap" rel="stylesheet"&gt;</code></pre>
+        </div>
+        <p>แล้วอ้างอิงชื่อฟอนต์ใน <code>font-family</code> ได้เลย — เว็บนี้ทั้งเว็บใช้ <strong>Prompt</strong> (หัวข้อ) คู่กับ <strong>Sarabun</strong> (เนื้อหา) ลองกด F12 ดูก็ได้!</p>
+
+        <div class="lab" data-mode="css">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 4.1 — บรรณาธิการนิตยสาร</span>
+            <span class="lab-mode">CSS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① ตั้ง <code>body</code> ฟอนต์ sans-serif ขนาด 16px line-height 1.8 ② ให้ <code>h1</code> หนา 800 และ <code>.lead</code> เป็นตัวเอียงสีเทา ③ ให้ <code>.quote</code> อยู่กึ่งกลางและมีเส้นใต้</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">/* จัดสไตล์ตัวอักษรให้บทความนี้สวยขึ้น */
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 4.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-html-src"><h1>ทำไมแมวถึงนอนทั้งวัน</h1>
+<p class="lead">รายงานพิเศษจากทีมนักวิจัยแมวระดับโลก</p>
+<p>แมวบ้านใช้เวลาหลับถึง 16 ชั่วโมงต่อวัน นักวิทยาศาสตร์อธิบายว่านี่คือสัญชาตญาณนักล่าที่สะสมพลังงานไว้ใช้ในช่วงสั้น ๆ</p>
+<p class="quote">"แมวไม่ได้ขี้เกียจ พวกเขากำลังชาร์จพลังต่างหาก"</p>
+<p>ดังนั้นถ้าน้องแมวของคุณนอนทั้งวัน จงดีใจ — นั่นแปลว่าเขาสุขภาพดี</p></script>
+          <script type="text/plain" class="lab-solution-src">body {
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+h1 {
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.lead {
+  font-style: italic;
+  color: #777;
+}
+
+.quote {
+  text-align: center;
+  text-decoration: underline;
+  font-weight: bold;
+}</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 4</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "ทำไม <code>font-family</code> ต้องเขียนหลายชื่อคั่นด้วยจุลภาค?",
+              "options": ["เพื่อความสวยงามของโค้ด", "ถ้าฟอนต์แรกไม่มีในเครื่อง จะใช้ตัวถัดไปแทน", "เบราว์เซอร์จะสุ่มเลือก", "บังคับโดยมาตรฐาน HTML"],
+              "answer": 1,
+              "explain": "เรียกว่า font stack — เรียงจากตัวที่อยากได้สุดไปหาตัวสำรอง จบด้วย generic เช่น sans-serif เสมอ"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 5 ================= -->
+      <section class="lesson" id="l5">
+        <div class="lesson-head">
+          <span class="lesson-num">5</span>
+          <h2>Display และ Position</h2>
+          <span class="tag">ปานกลาง</span>
+        </div>
+
+        <h3>display — พฤติกรรมพื้นฐานของกล่อง</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">css</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="css">div { display: block; }        /* กินเต็มความกว้าง ขึ้นบรรทัดใหม่เสมอ */
+span { display: inline; }      /* ไหลตามข้อความ ตั้งกว้าง-สูงไม่ได้ */
+img { display: inline-block; } /* เข้าแถวเหมือน inline แต่ตั้งขนาดได้ */
+.hide { display: none; }       /* หายไปจากหน้าเลย (ไม่กินที่) */</code></pre>
+        </div>
+
+        <h3>position — การวางตำแหน่ง</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">css</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="css">.normal  { position: static; }   /* ค่าเริ่มต้น วางตามปกติ */
+
+.parent  { position: relative; } /* จุดอ้างอิงให้ลูก (ไม่ขยับเอง) */
+.badge   {
+  position: absolute;            /* ลอยอิสระ เทียบกับ parent ที่ใกล้สุด */
+  top: -8px; right: -8px;
+}
+
+.navbar  { position: fixed; }    /* ติดแน่นกับหน้าจอ เลื่อนไม่ไปไหน */
+.sticky  { position: sticky; top: 0; } /* ปกติธรรมดา แต่เลื่อนถึงขอบแล้วติด */
+
+.top { z-index: 10; }            /* ตัวเลขมาก = อยู่ชั้นบน (ต้อง position ไม่ใช่ static) */</code></pre>
+        </div>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p><strong>สูตรคู่หู:</strong> <code>relative</code> (พ่อ) + <code>absolute</code> (ลูก) ใช้ทำป้าย badge มุมการ์ด, ปุ่มปิดมุมกล่อง, จุดแจ้งเตือนบนไอคอน — เจอบ่อยมากในงานจริง</p></div>
+
+        <div class="lab" data-mode="css">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 5.1 — ป้ายลดราคามุมการ์ด</span>
+            <span class="lab-mode">CSS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① ให้ <code>.card</code> เป็น <code>position: relative</code> ② ให้ <code>.badge</code> เป็น <code>absolute</code> ลอยอยู่มุมขวาบน (top: -10px; right: -10px) ③ ลองเปลี่ยนค่า top/right ดูว่าป้ายเคลื่อนยังไง</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">.card {
+  width: 220px;
+  padding: 20px;
+  background: #fff;
+  border: 2px solid #2965f1;
+  border-radius: 12px;
+  font-family: sans-serif;
+  margin: 30px auto;
+}
+
+.badge {
+  background: #e44d26;
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: bold;
+}
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 5.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-html-src"><div class="card">
+  <span class="badge">ลด 50%</span>
+  <h3>เสื้อยืดแมวเหมียว</h3>
+  <p>ผ้านุ่ม ใส่สบาย เหลือเพียง 199 บาท</p>
+</div></script>
+          <script type="text/plain" class="lab-solution-src">.card {
+  position: relative;
+  width: 220px;
+  padding: 20px;
+  background: #fff;
+  border: 2px solid #2965f1;
+  border-radius: 12px;
+  font-family: sans-serif;
+  margin: 30px auto;
+}
+
+.badge {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: #e44d26;
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: bold;
+}</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 5</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "<code>position: absolute</code> จะวางตำแหน่งเทียบกับอะไร?",
+              "options": ["หน้าจอเสมอ", "บรรพบุรุษที่ใกล้ที่สุดที่ position ไม่ใช่ static", "element ก่อนหน้า", "กลางหน้าเสมอ"],
+              "answer": 1,
+              "explain": "ถ้าไม่มีบรรพบุรุษที่ position ไว้เลย มันจะเทียบกับหน้าทั้งหน้า — จึงนิยมตั้ง relative ให้พ่อไว้ก่อน"
+            },
+            {
+              "q": "อยากให้เมนูติดอยู่ด้านบนจอเสมอแม้เลื่อนหน้า ต้องใช้ค่าใด?",
+              "options": ["position: static", "position: relative", "position: fixed", "display: fixed"],
+              "answer": 2,
+              "explain": "fixed ยึดกับ viewport จึงติดแน่น — navbar ของเว็บนี้ (และทุกเว็บ) ก็ใช้เทคนิคนี้"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 6 ================= -->
+      <section class="lesson" id="l6">
+        <div class="lesson-head">
+          <span class="lesson-num">6</span>
+          <h2>Flexbox — จัดแถวอัจฉริยะ</h2>
+          <span class="tag">ปานกลาง • ใช้บ่อยสุด</span>
+        </div>
+
+        <p>Flexbox คือเครื่องมือจัดวางที่<strong>ใช้บ่อยที่สุดในงานจริง</strong> — แค่บอกพ่อว่า <code>display: flex</code> ลูก ๆ จะเข้าแถวกัน แล้วสั่งจัดตำแหน่งได้เลย</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">css</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="css">.container {
+  display: flex;
+
+  /* แกนหลัก (แนวนอนโดยปกติ) */
+  justify-content: space-between;
+  /* center | flex-start | flex-end | space-around | space-evenly */
+
+  /* แกนขวาง (แนวตั้ง) */
+  align-items: center;
+  /* stretch | flex-start | flex-end */
+
+  gap: 16px;          /* ระยะห่างระหว่างลูก */
+  flex-wrap: wrap;    /* เบียดไม่พอให้ขึ้นแถวใหม่ */
+}
+
+.item-grow { flex: 1; }        /* ยืดกินพื้นที่ว่างที่เหลือ */
+.item-self { align-self: end; } /* ลูกคนเดียวขอจัดตัวเองต่างจากเพื่อน */</code></pre>
+        </div>
+
+        <div class="callout info"><span class="c-icon">🎯</span><p><strong>กฎทอง 2 ข้อ:</strong> ① <code>justify-content</code> จัดตามแกนหลัก ② <code>align-items</code> จัดตามแกนขวาง — ถ้าสลับ <code>flex-direction: column</code> สองตัวนี้ก็สลับหน้าที่กัน</p></div>
+
+        <div class="lab" data-mode="css">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 6.1 — สร้าง Navbar + จัดกลาง</span>
+            <span class="lab-mode">CSS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① ให้ <code>.navbar</code> ใช้ flex จัดโลโก้ซ้าย เมนูขวา (hint: <code>justify-content: space-between</code>) ② ให้ <code>.hero</code> สูง 160px จัดข้อความกึ่งกลางทั้งแนวตั้งและแนวนอน ③ (ท้าทาย) ให้กล่องใน <code>.gallery</code> มี <code>gap</code> และ <code>flex-wrap</code></p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">.navbar {
+  background: #1b2531;
+  color: #fff;
+  padding: 12px 20px;
+  font-family: sans-serif;
+}
+
+.hero {
+  height: 160px;
+  background: #cfe0ff;
+  font-family: sans-serif;
+  margin-top: 16px;
+}
+
+.gallery { margin-top: 16px; }
+.gallery .item {
+  background: #f0db4f;
+  padding: 14px;
+  border-radius: 8px;
+  font-family: sans-serif;
+}
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 6.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-html-src"><div class="navbar">
+  <span class="logo">🐱 MyShop</span>
+  <span class="menu">หน้าแรก | สินค้า | ติดต่อ</span>
+</div>
+
+<div class="hero">
+  <p>ข้อความนี้อยู่กึ่งกลางพอดี</p>
+</div>
+
+<div class="gallery">
+  <div class="item">ชิ้น 1</div>
+  <div class="item">ชิ้น 2</div>
+  <div class="item">ชิ้น 3</div>
+  <div class="item">ชิ้น 4</div>
+  <div class="item">ชิ้น 5</div>
+</div></script>
+          <script type="text/plain" class="lab-solution-src">.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1b2531;
+  color: #fff;
+  padding: 12px 20px;
+  font-family: sans-serif;
+}
+
+.hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 160px;
+  background: #cfe0ff;
+  font-family: sans-serif;
+  margin-top: 16px;
+}
+
+.gallery {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.gallery .item {
+  background: #f0db4f;
+  padding: 14px;
+  border-radius: 8px;
+  font-family: sans-serif;
+}</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 6</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "ใน flex container (แถวแนวนอน) property ใดจัดตำแหน่งตาม \"แกนหลัก\"?",
+              "options": ["align-items", "justify-content", "text-align", "vertical-align"],
+              "answer": 1,
+              "explain": "justify-content จัดแกนหลัก (แนวนอนของแถว) ส่วน align-items จัดแกนขวาง (แนวตั้ง)"
+            },
+            {
+              "q": "อยากให้ item ที่เบียดกันขึ้นแถวใหม่โดยอัตโนมัติ ใช้ property ใด?",
+              "options": ["flex-wrap: wrap", "flex-flow: nowrap", "overflow: break", "white-space: wrap"],
+              "answer": 0,
+              "explain": "flex-wrap: wrap อนุญาตให้ item ขึ้นแถวใหม่เมื่อพื้นที่ไม่พอ — ใช้ทำ gallery ยืดหยุ่น"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 7 ================= -->
+      <section class="lesson" id="l7">
+        <div class="lesson-head">
+          <span class="lesson-num">7</span>
+          <h2>Grid — ตารางเทพแห่งเลย์เอาต์</h2>
+          <span class="tag">ปานกลาง</span>
+        </div>
+
+        <p>ถ้า Flexbox เก่งเรื่อง "แถวเดียว" Grid คือเจ้าแห่ง "สองมิติ" — คุมทั้งแถวและคอลัมน์พร้อมกันในคำสั่งเดียว</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">css</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="css">.grid {
+  display: grid;
+
+  /* 3 คอลัมน์กว้างเท่ากัน (fr = fraction ส่วนของพื้นที่ว่าง) */
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);   /* เขียนย่อแบบเดียวกัน */
+
+  /* คอลัมน์อัตโนมัติ กว้างสุด-ต่ำสุด 150px — ทำ responsive ได้โดยไม่ต้อง media query! */
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+
+  gap: 16px;
+}
+
+.wide { grid-column: span 2; }  /* กิน 2 คอลัมน์ */
+.tall { grid-row: span 2; }     /* กิน 2 แถว */</code></pre>
+        </div>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p><strong>เลือกใช้อันไหนดี?</strong> เมนู navbar, จัดกลาง, เรียงของเป็นแถว → <strong>Flexbox</strong> • แกลเลอรี, เลย์เอาต์ทั้งหน้า, ตารางสินค้า → <strong>Grid</strong> — งานจริงใช้คู่กันตลอด</p></div>
+
+        <div class="lab" data-mode="css">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 7.1 — แกลเลอรี Grid</span>
+            <span class="lab-mode">CSS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① ให้ <code>.grid</code> เป็น grid 3 คอลัมน์ (ใช้ <code>repeat(3, 1fr)</code>) gap 10px ② ให้ <code>.featured</code> กินพื้นที่ 2 คอลัมน์ด้วย <code>grid-column: span 2</code> ③ (ท้าทาย) เปลี่ยนเป็น <code>repeat(auto-fit, minmax(120px, 1fr))</code> แล้วลองย่อ-ขยายหน้าต่างผลลัพธ์ดู</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">.grid {
+  font-family: sans-serif;
+}
+
+.grid .cell {
+  background: #2965f1;
+  color: #fff;
+  padding: 24px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.featured {
+  background: #e44d26;
+}
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 7.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-html-src"><div class="grid">
+  <div class="cell featured">ชิ้นเด่น (กิน 2 ช่อง)</div>
+  <div class="cell">2</div>
+  <div class="cell">3</div>
+  <div class="cell">4</div>
+  <div class="cell">5</div>
+  <div class="cell">6</div>
+</div></script>
+          <script type="text/plain" class="lab-solution-src">.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  font-family: sans-serif;
+}
+
+.grid .cell {
+  background: #2965f1;
+  color: #fff;
+  padding: 24px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.featured {
+  grid-column: span 2;
+  background: #e44d26;
+}</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 7</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "<code>grid-template-columns: repeat(3, 1fr)</code> หมายถึงอะไร?",
+              "options": ["3 แถวสูงเท่ากัน", "3 คอลัมน์กว้างเท่ากัน", "คอลัมน์กว้าง 3px", "ทำซ้ำ grid 3 ชุด"],
+              "answer": 1,
+              "explain": "repeat(3, 1fr) = สร้างคอลัมน์ 3 ช่อง แต่ละช่องกว้าง 1 ส่วนเท่า ๆ กัน"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 8 ================= -->
+      <section class="lesson" id="l8">
+        <div class="lesson-head">
+          <span class="lesson-num">8</span>
+          <h2>Responsive, Animation และ CSS Variables</h2>
+          <span class="tag">ขั้นสูง</span>
+        </div>
+
+        <h3>Media Query — ปรับหน้าตามขนาดจอ</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">css</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="css">/* สไตล์พื้นฐาน = สำหรับมือถือก่อน (mobile-first) */
+.cards { display: grid; grid-template-columns: 1fr; gap: 12px; }
+
+/* จอกว้าง 768px ขึ้นไป ค่อยเปลี่ยนเป็น 3 คอลัมน์ */
+@media (min-width: 768px) {
+  .cards { grid-template-columns: repeat(3, 1fr); }
+}</code></pre>
+        </div>
+
+        <h3>Transition และ Animation — ทำให้เว็บมีชีวิต</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">css</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="css">.btn {
+  transition: transform 0.2s, box-shadow 0.2s;  /* เปลี่ยนค่าอย่างนุ่มนวล */
+}
+.btn:hover {
+  transform: translateY(-3px);   /* เลื่อนขึ้น 3px ตอนชี้ */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* keyframes: กำหนดท่าเคลื่อนไหวเอง */
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+.ball { animation: bounce 1s infinite; }</code></pre>
+        </div>
+
+        <h3>CSS Variables — ตัวแปรสีใช้ซ้ำทั้งเว็บ</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">css</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="css">:root {
+  --primary: #2965f1;
+  --radius: 12px;
+}
+.card {
+  background: var(--primary);      /* เรียกใช้ด้วย var() */
+  border-radius: var(--radius);
+}</code></pre>
+        </div>
+        <p>เว็บนี้ใช้ตัวแปรทั้งชุดเพื่อทำ<strong>โหมดมืด/สว่าง</strong> — สลับค่าตัวแปรชุดเดียว ทั้งเว็บเปลี่ยนสีทันที ลองกดปุ่ม 🌙 ที่ navbar ดู!</p>
+
+        <div class="lab" data-mode="css">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 8.1 — การ์ดมีชีวิต</span>
+            <span class="lab-mode">CSS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① สร้างตัวแปร <code>--brand</code> ใน <code>:root</code> แล้วใช้กับปุ่ม ② ให้ปุ่มยกตัวขึ้นตอนชี้ด้วย <code>transition</code> + <code>transform</code> ③ ให้ <code>.ball</code> เด้งด้วย <code>@keyframes</code></p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">:root {
+  /* สร้างตัวแปร --brand ตรงนี้ เช่น #2965f1 */
+}
+
+.btn {
+  background: gray; /* เปลี่ยนมาใช้ var(--brand) */
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 10px;
+  font-family: sans-serif;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* เพิ่ม hover transition ตรงนี้ */
+
+.ball {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e44d26;
+  margin-top: 30px;
+}
+
+/* เพิ่ม @keyframes ให้ลูกบอลเด้งตรงนี้ */
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 8.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-html-src"><button class="btn">ชี้ฉันดูสิ 👆</button>
+<div class="ball"></div></script>
+          <script type="text/plain" class="lab-solution-src">:root {
+  --brand: #2965f1;
+}
+
+.btn {
+  background: var(--brand);
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 10px;
+  font-family: sans-serif;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(41, 101, 241, 0.35);
+}
+
+.ball {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e44d26;
+  margin-top: 30px;
+  animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-20px); }
+}</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — บทส่งท้ายหลักสูตร CSS</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "<code>@media (min-width: 768px)</code> หมายถึงอะไร?",
+              "options": ["ใช้สไตล์เมื่อจอ \"แคบกว่า\" 768px", "ใช้สไตล์เมื่อจอ \"กว้างอย่างน้อย\" 768px", "จำกัดความกว้างจอไว้ที่ 768px", "เปลี่ยนขนาดไฟล์สื่อ"],
+              "answer": 1,
+              "explain": "min-width = ตั้งแต่ความกว้างนี้ขึ้นไป — สไตล์พื้นฐานเขียนสำหรับมือถือก่อน แล้วค่อยเพิ่มเงื่อนไขเมื่อจอใหญ่"
+            },
+            {
+              "q": "เรียกใช้ CSS variable ที่ชื่อ <code>--primary</code> อย่างไร?",
+              "options": ["--primary", "$primary", "var(--primary)", "get(--primary)"],
+              "answer": 2,
+              "explain": "ประกาศด้วย --ชื่อ แล้วเรียกด้วย var(--ชื่อ) — เปลี่ยนที่เดียว มีผลทั้งเว็บ"
+            }
+          ]
+          </script>
+        </div>
+
+        <div class="callout info"><span class="c-icon">🚀</span><p><strong>พื้นฐานแน่นแล้ว!</strong> แต่ CSS สมัยใหม่มีอาวุธเด็ดอีกชุดที่เว็บสวย ๆ ใช้กันทุกวัน — ไปต่ออีก 3 บทระดับกลางกันเลย</p></div>
+      </section>
+
+      <!-- ================= บทที่ 9 ================= -->
+      <section class="lesson" id="l9">
+        <div class="lesson-head">
+          <span class="lesson-num">9</span>
+          <h2>Pseudo-class และ Pseudo-element</h2>
+          <span class="tag">ระดับกลาง</span>
+        </div>
+
+        <p>สองตัวนี้ชื่อคล้ายกันแต่คนละเรื่อง: <strong>pseudo-class</strong> (จุดเดียว <code>:hover</code>) เลือก element ตาม "สถานะ" ส่วน <strong>pseudo-element</strong> (จุดสองจุด <code>::before</code>) "เสกชิ้นส่วนใหม่" เข้าไปใน element โดยไม่ต้องแก้ HTML</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">css</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="css">/* ---- pseudo-class: เลือกตามสถานะ ---- */
+a:hover { }              /* ชี้เมาส์ */
+input:focus { }          /* กำลังพิมพ์/โฟกัส */
+li:first-child { }       /* ตัวแรก */
+li:last-child { }        /* ตัวท้าย */
+li:nth-child(odd) { }    /* ตัวคี่ (even = ตัวคู่) */
+p:not(.skip) { }         /* ทุก p ที่ไม่มี class skip */
+
+/* ---- pseudo-element: เสกชิ้นส่วนใหม่ ---- */
+.required::after {
+  content: " *";         /* ต้องมี content เสมอ (ว่าง ๆ ก็ต้องใส่) */
+  color: #d64545;
+}
+
+.quote::before {
+  content: "“";
+  font-size: 2.5em;
+  color: #2965f1;
+  display: block;
+}</code></pre>
+        </div>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p><code>::before</code>/<code>::after</code> + <code>content</code> คือคู่หูที่ใช้ทำ: เครื่องหมายคำพูดตกแต่ง, bullet แบบกำหนดเอง, ป้าย "New!", เส้นใต้แอนิเมต, tooltip — โดย HTML สะอาดเหมือนเดิม</p></div>
+
+        <div class="lab" data-mode="css">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 9.1 — ตารางม้าลาย + ลิสต์มีสไตล์</span>
+            <span class="lab-mode">CSS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① ทำตารางเป็นลายม้าลายด้วย <code>tr:nth-child(even)</code> ② ให้แถวที่ถูกชี้ (<code>:hover</code>) เปลี่ยนสี ③ ใส่ดาว ★ หน้ารายการ <code>.todo li</code> ด้วย <code>::before</code> ④ ใส่ " ✓" ต่อท้าย <code>li.done</code> ด้วย <code>::after</code></p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">/* ตารางม้าลาย */
+table { border-collapse: collapse; width: 100%; font-family: sans-serif; }
+td, th { border: 1px solid #ccc; padding: 8px; text-align: left; }
+
+/* เขียน nth-child + hover ตรงนี้ */
+
+/* ลิสต์มีสไตล์ */
+.todo { list-style: none; padding: 0; font-family: sans-serif; }
+.todo li { padding: 6px 0; }
+
+/* เขียน ::before / ::after ตรงนี้ */
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 9.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-html-src"><table>
+  <tr><th>วัน</th><th>ยอดขาย</th></tr>
+  <tr><td>จันทร์</td><td>1,200</td></tr>
+  <tr><td>อังคาร</td><td>1,850</td></tr>
+  <tr><td>พุธ</td><td>990</td></tr>
+  <tr><td>พฤหัสบดี</td><td>2,300</td></tr>
+  <tr><td>ศุกร์</td><td>3,100</td></tr>
+</table>
+
+<ul class="todo">
+  <li class="done">เรียน CSS บทที่ 9</li>
+  <li>ทำ Lab ให้เสร็จ</li>
+  <li class="done">กินข้าวเที่ยง</li>
+  <li>ทบทวน Flexbox</li>
+</ul></script>
+          <script type="text/plain" class="lab-solution-src">table { border-collapse: collapse; width: 100%; font-family: sans-serif; }
+td, th { border: 1px solid #ccc; padding: 8px; text-align: left; }
+
+tr:nth-child(even) { background: #eef4ff; }
+tr:hover { background: #cfe0ff; }
+
+.todo { list-style: none; padding: 0; font-family: sans-serif; }
+.todo li { padding: 6px 0; }
+
+.todo li::before {
+  content: "★ ";
+  color: #f0b429;
+}
+
+.todo li.done::after {
+  content: " ✓";
+  color: #1f9d55;
+  font-weight: bold;
+}</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 9</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "<code>li:nth-child(even)</code> เลือกอะไร?",
+              "options": ["li ตัวแรก", "li ตัวเลขคี่", "li ตัวเลขคู่", "li ทุกตัว"],
+              "answer": 2,
+              "explain": "even = คู่ (ตัวที่ 2, 4, 6...) — ใช้ทำตารางม้าลายได้โดยไม่ต้องเติม class เอง"
+            },
+            {
+              "q": "ใช้ <code>::before</code> ต้องมี property ใดเสมอ?",
+              "options": ["display", "content", "position", "z-index"],
+              "answer": 1,
+              "explain": "ไม่มี content (แม้แต่ \"\") pseudo-element จะไม่ถูกสร้าง — กฎเหล็กของ ::before/::after"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 10 ================= -->
+      <section class="lesson" id="l10">
+        <div class="lesson-head">
+          <span class="lesson-num">10</span>
+          <h2>calc(), clamp() และ transform</h2>
+          <span class="tag">ระดับกลาง</span>
+        </div>
+
+        <h3>ฟังก์ชันคณิตศาสตร์ใน CSS</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">css</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="css">.sidebar {
+  width: calc(100% - 280px);   /* ผสมหน่วยต่างชนิดกันได้! */
+}
+
+h1 {
+  /* clamp(ต่ำสุด, ค่าที่ยืดตามจอ, สูงสุด) — ฟอนต์ไหลลื่นทุกจอ ไม่ต้อง media query */
+  font-size: clamp(1.6rem, 4vw + 0.5rem, 3rem);
+}
+
+.container {
+  width: min(92%, 1160px);     /* เอาค่าที่ "น้อยกว่า" — กว้างสุด 1160px แต่จอเล็กเหลือ 92% */
+}</code></pre>
+        </div>
+
+        <h3>transform — ขยับ/หมุน/ย่อ-ขยาย โดยไม่กระทบ layout</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">css</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="css">.card {
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.card:hover {
+  transform: translateY(-6px) rotate(-1deg);  /* ลอยขึ้น + เอียงนิด ๆ */
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.18);
+}
+
+.badge {
+  transform: rotate(45deg);     /* หมุนทำริบบิ้นมุมการ์ด */
+}
+.icon:active {
+  transform: scale(0.92);       /* ยุบตัวตอนกด — รู้สึกเหมือนปุ่มจริง */
+}</code></pre>
+        </div>
+
+        <div class="callout info"><span class="c-icon">📌</span><p><strong>ทำไม transform ถึงพิเศษ:</strong> มันขยับ element ใน "ชั้นการวาด" โดยไม่ดันเพื่อนข้าง ๆ และไม่ทำให้เบราว์เซอร์คำนวณ layout ใหม่ — จึงลื่นกว่าการแก้ margin/top มาก ใช้ทำแอนิเมชันได้สบาย 60fps</p></div>
+
+        <div class="lab" data-mode="css">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 10.1 — การ์ดลอยได้ + ฟอนต์ไหลลื่น</span>
+            <span class="lab-mode">CSS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① ให้ <code>h1</code> ใช้ <code>clamp()</code> ขนาดไหลตามจอ ② ให้ <code>.card</code> ลอยขึ้น + เอียงนิด ๆ ตอนชี้ด้วย <code>transform</code> + <code>transition</code> ③ ให้ <code>.sticker</code> หมุน 8 องศาตลอดเวลา</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">h1 {
+  font-family: sans-serif;
+  /* ใส่ clamp ตรงนี้ เช่น clamp(1.5rem, 5vw, 2.6rem) */
+}
+
+.card {
+  background: #fff;
+  border: 2px solid #2965f1;
+  border-radius: 14px;
+  padding: 20px;
+  max-width: 260px;
+  font-family: sans-serif;
+  /* ใส่ transition ตรงนี้ */
+}
+
+/* ใส่ hover transform ตรงนี้ */
+
+.sticker {
+  display: inline-block;
+  background: #f0db4f;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-family: sans-serif;
+  font-weight: bold;
+  margin-top: 14px;
+  /* ใส่ rotate ตรงนี้ */
+}
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 10.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-html-src"><h1>พาดหัวที่ยืดหดตามจอ</h1>
+<div class="card">
+  <h3>การ์ดลอยได้ ✨</h3>
+  <p>ลองเอาเมาส์ชี้ดูสิ — ฉันจะลอยขึ้นแล้วเอียงนิด ๆ</p>
+</div>
+<span class="sticker">ใหม่!</span></script>
+          <script type="text/plain" class="lab-solution-src">h1 {
+  font-family: sans-serif;
+  font-size: clamp(1.5rem, 5vw, 2.6rem);
+}
+
+.card {
+  background: #fff;
+  border: 2px solid #2965f1;
+  border-radius: 14px;
+  padding: 20px;
+  max-width: 260px;
+  font-family: sans-serif;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-6px) rotate(-1.5deg);
+  box-shadow: 0 14px 28px rgba(41, 101, 241, 0.25);
+}
+
+.sticker {
+  display: inline-block;
+  background: #f0db4f;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-family: sans-serif;
+  font-weight: bold;
+  margin-top: 14px;
+  transform: rotate(8deg);
+}</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 10</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "<code>clamp(1rem, 3vw, 2rem)</code> ทำงานอย่างไร?",
+              "options": ["1rem คงที่เสมอ", "ใช้ 3vw แต่ไม่ต่ำกว่า 1rem และไม่เกิน 2rem", "สุ่มค่าระหว่าง 1-2rem", "เท่ากับ 3vw เสมอ"],
+              "answer": 1,
+              "explain": "clamp(ต่ำสุด, ค่าที่ยืด, สูงสุด) — ค่ากลางไหลตามจอแต่ถูกตีกรอบด้วยสองข้าง ทำ typography ลื่น ๆ ได้โดยไม่ต้อง media query"
+            },
+            {
+              "q": "ทำไมแอนิเมชันด้วย <code>transform</code> ถึงลื่นกว่าการเปลี่ยน <code>top</code>/<code>margin</code>?",
+              "options": ["เพราะเขียนสั้นกว่า", "เพราะไม่ทำให้เบราว์เซอร์คำนวณ layout ใหม่ แค่ขยับชั้นการวาด", "เพราะใช้ CPU น้อยกว่าในทุกกรณี", "ไม่ต่างกัน"],
+              "answer": 1,
+              "explain": "transform ทำงานในขั้น composite — ไม่กระทบการวางผัง element อื่น จึงทำเฟรมเรตสูงได้ง่าย"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 11 ================= -->
+      <section class="lesson" id="l11">
+        <div class="lesson-head">
+          <span class="lesson-num">11</span>
+          <h2>จัดระเบียบ CSS แบบมืออาชีพ</h2>
+          <span class="tag">ระดับกลาง • บทส่งท้าย</span>
+        </div>
+
+        <p>เขียน CSS ให้สวยนั้นเรื่องหนึ่ง แต่เขียนให้<strong>คนอื่น (และตัวเราในอนาคต) อ่านรู้เรื่อง</strong>อีกเรื่องหนึ่ง — นี่คือ 3 เทคนิคที่ทีมพัฒนาจริงใช้กัน</p>
+
+        <h3>1) BEM — ตั้งชื่อ class ให้เล่าเรื่อง</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">css</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="css">/* BEM = Block __ Element -- Modifier */
+.card { }              /* Block: ชิ้นส่วนหลัก */
+.card__title { }       /* Element: ส่วนย่อยของ card (เชื่อมด้วย __) */
+.card__btn { }
+.card--dark { }        /* Modifier: รูปแบบพิเศษ (เชื่อมด้วย --) */
+.card--featured { }</code></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">html</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="html">&lt;article class="card card--featured"&gt;
+  &lt;h2 class="card__title"&gt;สินค้าเด่น&lt;/h2&gt;
+  &lt;button class="card__btn"&gt;ซื้อเลย&lt;/button&gt;
+&lt;/article&gt;</code></pre>
+        </div>
+        <p>เห็นชื่อ class ก็รู้ทันทีว่า "ปุ่มนี้เป็นของการ์ด และการ์ดนี้อยู่ในแบบ featured" — ไม่ต้องเดาว่า <code>.btn</code> ตัวไหนชนกับตัวไหน</p>
+
+        <h3>2) Design Tokens — ตัวแปรคือแหล่งความจริงเดียว</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">css</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="css">:root {
+  /* สี */
+  --brand: #2965f1;
+  --danger: #d64545;
+  /* ระยะ */
+  --space-sm: 8px;
+  --space-md: 16px;
+  /* อื่น ๆ */
+  --radius: 12px;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+/* เปลี่ยนแบรนด์จากน้ำเงินเป็นเขียว? แก้บรรทัดเดียว จบทั้งเว็บ */</code></pre>
+        </div>
+        <p>เว็บนี้ทั้งเว็บใช้เทคนิคนี้ทำ<strong>โหมดมืด/สว่าง</strong> — สลับค่าตัวแปรชุดเดียวใน <code>[data-theme="dark"]</code> ทั้งเว็บเปลี่ยนสี ลองกด F12 ดูใน <code>css/style.css</code> ได้เลย!</p>
+
+        <h3>3) กฎเหล็กที่ช่วยชีวิต</h3>
+        <ul>
+          <li>หลีกเลี่ยง <code>!important</code> — ถ้าต้องใช้ แสดงว่า selector กำลังรบกันเอง ให้ไปแก้ที่โครงสร้าง</li>
+          <li>อย่าจัดสไตล์จาก <code>id</code> — ใช้ class เสมอ (id มี specificity สูงเกินไปจนแก้ยาก)</li>
+          <li>เขียน CSS ให้ "เฉพาะเจาะจงต่ำที่สุดที่พอใช้" — selector ยิ่งสั้น ยิ่ง override ง่าย</li>
+        </ul>
+
+        <div class="lab" data-mode="css">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 11.1 — รีแฟกเตอร์โค้ดรกให้สะอาด</span>
+            <span class="lab-mode">CSS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> โค้ดด้านล่างใช้สี <code>#2965f1</code> กระจาย 4 ที่และชื่อ class มั่ว — ① สร้างตัวแปร <code>--brand</code> และ <code>--radius</code> ใน <code>:root</code> ② เปลี่ยนทุกจุดมาใช้ <code>var()</code> ③ เปลี่ยนชื่อ class เป็น BEM (<code>.card</code>, <code>.card__title</code>, <code>.card__btn</code>) — <em>อย่าลืมแก้ชื่อ class ใน HTML ด้วย</em> (ผลลัพธ์ต้องเหมือนเดิม)</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">.box {
+  border: 2px solid #2965f1;
+  border-radius: 12px;
+  padding: 18px;
+  font-family: sans-serif;
+  max-width: 250px;
+}
+.head {
+  color: #2965f1;
+  margin-top: 0;
+}
+.button {
+  background: #2965f1;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 8px 18px;
+  cursor: pointer;
+}
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 11.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-html-src"><div class="box">
+  <h3 class="head">คอร์สเรียนเว็บ</h3>
+  <p>HTML + CSS + JS ครบในคอร์สเดียว</p>
+  <button class="button">สมัครเรียน</button>
+</div></script>
+          <script type="text/plain" class="lab-solution-src">:root {
+  --brand: #2965f1;
+  --radius: 12px;
+}
+
+.card {
+  border: 2px solid var(--brand);
+  border-radius: var(--radius);
+  padding: 18px;
+  font-family: sans-serif;
+  max-width: 250px;
+}
+.card__title {
+  color: var(--brand);
+  margin-top: 0;
+}
+.card__btn {
+  background: var(--brand);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 8px 18px;
+  cursor: pointer;
+}</script>
+        </div>
+
+        <div class="callout warn"><span class="c-icon">⚠️</span><p>เฉลยเปลี่ยนชื่อ class เป็น BEM แล้ว — ถ้าดูเฉลยแล้วการ์ด "โล่งสไตล์" แสดงว่าต้องไปแก้ชื่อ class ในช่อง HTML (โครงด้านบน) ให้ตรงกันด้วย นี่คือบทเรียนสำคัญ: <strong>CSS กับ HTML ต้องคุยภาษาเดียวกัน</strong></p></div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — บทส่งท้ายหลักสูตร CSS</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "ตามหลัก BEM ข้อใดคือ \"element\" ของ block ชื่อ <code>menu</code>?",
+              "options": ["<code>.menu--item</code>", "<code>.menu__item</code>", "<code>.menu-item</code>", "<code>.menu.item</code>"],
+              "answer": 1,
+              "explain": "__ (ขีดล่างคู่) เชื่อม block กับ element ส่วน -- (ขีดกลางคู่) ใช้กับ modifier เช่น .menu--dark"
+            },
+            {
+              "q": "ทำไมควรเลี่ยง <code>!important</code>?",
+              "options": ["ทำให้เว็บโหลดช้า", "เป็นสัญญาณว่า selector กำลังขัดแย้งกันเอง และทำให้แก้/override ยากขึ้นเรื่อย ๆ", "เบราว์เซอร์ไม่รองรับ", "ทำให้สีเพี้ยน"],
+              "answer": 1,
+              "explain": "ใช้ !important ครั้งแรกเหมือนกู้หนี้ — ครั้งต่อ ๆ มาดอกเบี้ยทบต้น ทางแก้คือจัดโครงสร้าง selector ใหม่"
+            }
+          ]
+          </script>
+        </div>
+
+        <div class="callout info"><span class="c-icon">🎉</span><p><strong>จบหลักสูตร CSS แล้ว!</strong> ตอนนี้คุณจัดหน้าเว็บได้ทุกรูปแบบ แถมเขียนแบบมืออาชีพด้วย ขั้นสุดท้ายคือทำให้เว็บ "ขยับและคิดได้" — ไปต่อที่ <a href="js-course.html">หลักสูตร JavaScript</a> แล้วอย่าลืมทำ<a href="assessment.html">แบบทดสอบ CSS</a> ด้วยนะ</p></div>
+      </section>
+
+      <div class="pager">
+        <a href="html-course.html"><small>← ก่อนหน้า</small><b>หลักสูตร HTML</b></a>
+        <a class="next" href="js-course.html"><small>บทเรียนถัดไป →</small><b>หลักสูตร JavaScript — สั่งงานหน้าเว็บ</b></a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© <span id="year">2569</span> LearnWeb — <span class="credit"><span class="credit-label">สร้างจาก AI โดย</span><a class="gh-badge" href="https://github.com/WichayaR" target="_blank" rel="noopener" aria-label="GitHub ของ WichayaR"><svg class="gh-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>WichayaR</a></span></span>
+        <span><a href="assessment.html">ทำแบบทดสอบ CSS →</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="to-top" aria-label="กลับขึ้นด้านบน">↑</button>
+
+  <script src="js/main.js"></script>
+  <script src="js/playground.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>

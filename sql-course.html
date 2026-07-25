@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQL &amp; Database — LearnWeb เรียนเขียนเว็บภาษาไทย</title>
+  <meta name="description" content="เรียน SQL และฐานข้อมูลภาษาไทย 9 บท ตั้งแต่ SELECT ถึง JOIN และการออกแบบตาราง พร้อม Lab เขียน SQL จริงในเบราว์เซอร์">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem('learnweb-theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+</head>
+<body class="t-sql" data-page="sql">
+
+  <div id="read-progress"></div>
+
+  <nav class="navbar">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>LearnWeb<small>HTML • CSS • JS</small></span>
+      </a>
+            <div class="nav-actions">
+        <a class="nav-cta" href="html-course.html">🚀 เริ่มเรียน</a>
+
+        <button id="theme-toggle" class="theme-switch" role="switch" aria-checked="false" aria-label="สลับโหมดสว่าง/มืด">
+          <span class="ts-track">
+            <span class="ts-knob">
+              <svg class="ts-k-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22"/><line x1="4.9" y1="4.9" x2="6.7" y2="6.7"/><line x1="17.3" y1="17.3" x2="19.1" y2="19.1"/><line x1="2" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22" y2="12"/><line x1="4.9" y1="19.1" x2="6.7" y2="17.3"/><line x1="17.3" y1="6.7" x2="19.1" y2="4.9"/></g></svg>
+              <svg class="ts-k-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            </span>
+          </span>
+        </button>
+        <button id="menu-toggle" class="icon-btn" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <span class="crumb">🏠 <a href="index.html">หน้าแรก</a> → SQL &amp; Database</span>
+      <h1><span class="logo-badge">🗄️</span> SQL &amp; Database</h1>
+      <p class="desc">ข้อมูลคือหัวใจของทุกแอปจริง — หลักสูตรนี้สอนภาษา <strong>SQL</strong> ที่ใช้คุยกับฐานข้อมูล ตั้งแต่ดึงข้อมูลตัวแรก ถึงเชื่อมหลายตารางและออกแบบโครงสร้าง และที่พิเศษ: <strong>Lab ทุกอันคุณเขียน SQL ได้จริงในเบราว์เซอร์</strong> เห็นตารางและโครงสร้างอัปเดตสดตามคำสั่ง (ต้องต่ออินเทอร์เน็ตครั้งเดียวเพื่อโหลด engine)</p>
+    </div>
+  </header>
+
+  <div class="container course-layout">
+
+    <aside class="toc">
+      <div class="toc-title">สารบัญ (9 บท)</div>
+      <ul>
+        <li><a href="#l1"><span class="n">01</span> ฐานข้อมูลและตาราง</a></li>
+        <li><a href="#l2"><span class="n">02</span> SELECT, WHERE, ORDER BY</a></li>
+        <li><a href="#l3"><span class="n">03</span> กรองขั้นสูง</a></li>
+        <li><a href="#l4"><span class="n">04</span> คำนวณและสรุปผล</a></li>
+        <li><a href="#l5"><span class="n">05</span> สร้างและแก้ไขตาราง</a></li>
+        <li><a href="#l6"><span class="n">06</span> ความสัมพันธ์และคีย์</a></li>
+        <li><a href="#l7"><span class="n">07</span> JOIN — เชื่อมหลายตาราง</a></li>
+        <li><a href="#l8"><span class="n">08</span> ออกแบบฐานข้อมูล</a></li>
+        <li><a href="#l9"><span class="n">09</span> SQL ในเว็บจริง</a></li>
+      </ul>
+    </aside>
+
+    <main>
+
+      <!-- ================= บทที่ 1 ================= -->
+      <section class="lesson" id="l1">
+        <div class="lesson-head">
+          <span class="lesson-num">1</span>
+          <h2>ฐานข้อมูลและตารางคืออะไร</h2>
+          <span class="tag">พื้นฐานมาก</span>
+        </div>
+
+        <p><strong>ฐานข้อมูล (database)</strong> คือที่เก็บข้อมูลอย่างเป็นระบบ — แทนที่จะเก็บในไฟล์ข้อความหรือตัวแปร JS ที่หายเมื่อรีเฟรช ฐานข้อมูลเก็บข้อมูลถาวรบนเซิร์ฟเวอร์ ให้หลายโปรแกรมอ่าน/เขียนพร้อมกันได้อย่างปลอดภัย</p>
+        <p>ฐานข้อมูลแบบที่นิยมที่สุดคือ <strong>relational database</strong> — เก็บข้อมูลเป็น<strong>ตาราง (table)</strong> ที่เหมือน spreadsheet: แต่ละ<strong>แถว (row)</strong> คือข้อมูลหนึ่งรายการ แต่ละ<strong>คอลัมน์ (column)</strong> คือคุณลักษณะหนึ่งอย่าง</p>
+
+        <div class="table-wrap"><table class="content-table">
+          <caption style="caption-side:top;text-align:left;font-weight:600;margin-bottom:.4rem">ตาราง <code>employees</code></caption>
+          <thead><tr><th>id</th><th>name</th><th>position</th><th>salary</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>สมชาย</td><td>วิศวกร</td><td>65000</td></tr>
+            <tr><td>2</td><td>สมหญิง</td><td>นักการตลาด</td><td>38000</td></tr>
+          </tbody>
+        </table></div>
+
+        <p><strong>SQL</strong> คือภาษาที่ใช้สั่งงานฐานข้อมูล — บอกว่า "อยากได้อะไร" มากกว่า "ทำอย่างไร" (declarative) เช่น "ขอชื่อและเงินเดือนของทุกคนที่เงินเดือนเกิน 50000" แล้วฐานข้อมูลไปหาวิธีดึงมาให้เอง</p>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p>Lab ด้านล่างโหลดข้อมูลบริษัทตัวอย่างไว้ให้แล้ว (ตาราง <code>employees</code> + <code>departments</code>) — ดูแผง "🗄️ ฐานข้อมูล" ทางขวา จะเห็นโครงสร้างตารางและจำนวนแถว อัปเดตทุกครั้งที่รัน</p></div>
+
+        <div class="sql-lab" data-schema="company">
+          <div class="sql-bar">
+            <span class="sql-title">🧪 Lab 1.1 — คำสั่งแรก: ดูข้อมูลทั้งหมด</span>
+            <span class="sql-mode">SQL</span>
+            <button class="btn btn-sm btn-primary sql-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost sql-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost sql-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="sql-task"><b>โจทย์:</b> ① รัน <code>SELECT * FROM employees;</code> ดูข้อมูลทั้งตาราง (* = ทุกคอลัมน์) ② ลองเปลี่ยนเป็นเลือกแค่บางคอลัมน์ เช่น <code>SELECT name, salary FROM employees;</code> ③ สังเกตแผง schema ทางขวาที่บอกจำนวนแถวและชนิดข้อมูลแต่ละคอลัมน์</p>
+          <div class="sql-body">
+            <div class="sql-editor"><textarea class="sql-code" spellcheck="false">SELECT * FROM employees;
+</textarea></div>
+            <div class="sql-result"></div>
+          </div>
+          <p class="sql-hint">💡 พิมพ์เสร็จกด ▶ รัน หรือ <kbd>Ctrl</kbd>+<kbd>Enter</kbd> — SQL ไม่บังคับ ; ท้ายประโยค แต่เป็นนิสัยดีที่ควรใส่</p>
+          <script type="text/plain" class="sql-solution-src">SELECT name, position, salary
+FROM employees
+ORDER BY id;
+</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 1</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "ในฐานข้อมูลแบบ relational ข้อมูลถูกเก็บในรูปใด?",
+              "options": ["โฟลเดอร์ซ้อนกัน", "ตาราง (แถว = รายการ, คอลัมน์ = คุณลักษณะ)", "ข้อความยาว ๆ ไฟล์เดียว", "กราฟของโนด"],
+              "answer": 1,
+              "explain": "relational database เก็บข้อมูลเป็นตาราง — แต่ละแถวคือหนึ่ง record แต่ละคอลัมน์คือหนึ่ง field"
+            },
+            {
+              "q": "<code>SELECT * FROM employees</code> เครื่องหมาย * หมายถึงอะไร?",
+              "options": ["คูณ", "ทุกคอลัมน์", "แถวแรกเท่านั้น", "เรียงลำดับ"],
+              "answer": 1,
+              "explain": "* คือทางลัดบอก \"เอาทุกคอลัมน์\" — สะดวกตอนสำรวจ แต่ในงานจริงควรระบุคอลัมน์ที่ต้องการชัด ๆ"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 2 ================= -->
+      <section class="lesson" id="l2">
+        <div class="lesson-head">
+          <span class="lesson-num">2</span>
+          <h2>SELECT, WHERE, ORDER BY, LIMIT</h2>
+          <span class="tag">พื้นฐาน</span>
+        </div>
+
+        <p>โครงสร้างพื้นฐานของคำสั่งดึงข้อมูล:</p>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">sql</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="sql">SELECT name, salary          -- คอลัมน์ที่ต้องการ (* = ทั้งหมด)
+FROM employees               -- จากตารางไหน
+WHERE salary &gt;= 50000        -- เงื่อนไขกรองแถว
+ORDER BY salary DESC         -- เรียง (ASC น้อย→มาก, DESC มาก→น้อย)
+LIMIT 3;                     -- เอาแค่ 3 แถวแรก</code></pre>
+        </div>
+        <p>ลำดับการเขียนคือ <code>SELECT → FROM → WHERE → ORDER BY → LIMIT</code> แต่ลำดับที่ฐานข้อมูล<strong>ประมวลผล</strong>จริงคือ <code>FROM → WHERE → SELECT → ORDER BY → LIMIT</code> — รู้ไว้จะเข้าใจว่าทำไมใน WHERE ใช้ชื่อคอลัมน์ดิบได้ แต่ใช้ alias จาก SELECT ไม่ได้</p>
+
+        <div class="callout info"><span class="c-icon">📌</span><p>ตัวดำเนินการเปรียบเทียบ: <code>=</code> <code>&lt;&gt;</code> (ไม่เท่า) <code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code> — สังเกตว่า SQL ใช้ <code>=</code> เปรียบเทียบ (ไม่ใช่ <code>==</code> แบบ JS)</p></div>
+
+        <div class="sql-lab" data-schema="company">
+          <div class="sql-bar">
+            <span class="sql-title">🧪 Lab 2.1 — กรองและเรียง</span>
+            <span class="sql-mode">SQL</span>
+            <button class="btn btn-sm btn-primary sql-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost sql-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost sql-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="sql-task"><b>โจทย์:</b> ดึง <code>name</code> และ <code>salary</code> ของพนักงานที่เงินเดือน <strong>50,000 ขึ้นไป</strong> เรียงจากมากไปน้อย แล้วเอาแค่ <strong>3 คนแรก</strong></p>
+          <div class="sql-body">
+            <div class="sql-editor"><textarea class="sql-code" spellcheck="false">SELECT name, salary
+FROM employees;
+-- เพิ่ม WHERE / ORDER BY / LIMIT ตรงนี้
+</textarea></div>
+            <div class="sql-result"></div>
+          </div>
+          <script type="text/plain" class="sql-solution-src">SELECT name, salary
+FROM employees
+WHERE salary >= 50000
+ORDER BY salary DESC
+LIMIT 3;
+</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 2</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "เรียงผลลัพธ์จากค่ามากไปน้อย ใช้คำสงวนใด?",
+              "options": ["ORDER BY ... ASC", "ORDER BY ... DESC", "SORT DOWN", "REVERSE"],
+              "answer": 1,
+              "explain": "DESC = descending (มาก→น้อย) ส่วน ASC = ascending (น้อย→มาก, ค่าเริ่มต้นถ้าไม่ระบุ)"
+            },
+            {
+              "q": "SQL ใช้เครื่องหมายใดเปรียบเทียบความเท่ากัน?",
+              "options": ["==", "=", "===", "EQ"],
+              "answer": 1,
+              "explain": "SQL ใช้ = เดี่ยวสำหรับเปรียบเทียบ (ต่างจาก JS ที่ = คือกำหนดค่า) — ส่วน \"ไม่เท่า\" ใช้ <>"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 3 ================= -->
+      <section class="lesson" id="l3">
+        <div class="lesson-head">
+          <span class="lesson-num">3</span>
+          <h2>กรองขั้นสูง: LIKE, IN, BETWEEN, NULL</h2>
+          <span class="tag">พื้นฐาน</span>
+        </div>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">sql</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="sql">-- LIKE: ค้นหาแบบมี pattern (% = อะไรก็ได้, _ = 1 ตัวอักษร)
+SELECT * FROM employees WHERE name LIKE 'สม%';     -- ขึ้นด้วย "สม"
+SELECT * FROM employees WHERE name LIKE '%ดี';     -- ลงด้วย "ดี"
+
+-- IN: อยู่ในชุดที่กำหนด
+SELECT * FROM employees WHERE dept_id IN (1, 3);
+
+-- BETWEEN: อยู่ในช่วง (รวมขอบ)
+SELECT * FROM employees WHERE hire_date BETWEEN '2022-01-01' AND '2022-12-31';
+
+-- NULL: ค่าที่ "ไม่มี" (ไม่ใช่ 0 ไม่ใช่ช่องว่าง!) ต้องใช้ IS NULL / IS NOT NULL
+SELECT * FROM employees WHERE dept_id IS NULL;     -- ไม่มีฝ่าย
+
+-- ผสมด้วย AND / OR / NOT
+SELECT * FROM employees WHERE dept_id = 1 AND salary &gt; 40000;</code></pre>
+        </div>
+
+        <div class="callout warn"><span class="c-icon">⚠️</span><p><strong>กับดัก NULL:</strong> <code>dept_id = NULL</code> จะ<strong>ไม่ทำงาน</strong> (ได้ผลว่างเสมอ) เพราะ NULL แปลว่า "ไม่รู้" การเทียบอะไรกับ "ไม่รู้" ย่อม "ไม่รู้" — ต้องใช้ <code>IS NULL</code> เท่านั้น จำไว้ให้ขึ้นใจ</p></div>
+
+        <div class="sql-lab" data-schema="company">
+          <div class="sql-bar">
+            <span class="sql-title">🧪 Lab 3.1 — ตามหาด้วย pattern</span>
+            <span class="sql-mode">SQL</span>
+            <button class="btn btn-sm btn-primary sql-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost sql-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost sql-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="sql-task"><b>โจทย์:</b> ลองทีละข้อในช่องเดียวกัน ① คนที่ชื่อขึ้นด้วย "สม" (<code>LIKE 'สม%'</code>) ② คนที่อยู่ฝ่าย 1 หรือ 3 (<code>IN</code>) ③ คนที่เข้างานปี 2022 (<code>BETWEEN</code>) ④ คนที่ยังไม่มีฝ่าย (<code>IS NULL</code>) — เฉลยรวมข้อ ① กับ ④ ด้วย <code>OR</code> ให้ดู</p>
+          <div class="sql-body">
+            <div class="sql-editor"><textarea class="sql-code" spellcheck="false">SELECT name, dept_id, hire_date
+FROM employees
+WHERE name LIKE 'สม%';
+</textarea></div>
+            <div class="sql-result"></div>
+          </div>
+          <script type="text/plain" class="sql-solution-src">SELECT name, dept_id
+FROM employees
+WHERE dept_id IS NULL OR name LIKE 'สม%';
+</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 3</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "จะหาแถวที่คอลัมน์หนึ่ง \"ไม่มีค่า\" ต้องใช้เงื่อนไขใด?",
+              "options": ["= NULL", "= 0", "IS NULL", "= ''"],
+              "answer": 2,
+              "explain": "NULL ต้องใช้ IS NULL / IS NOT NULL เสมอ — การ = NULL จะไม่คืนอะไรเลย เพราะ NULL ไม่ใช่ค่า"
+            },
+            {
+              "q": "<code>LIKE 'ก%'</code> เครื่องหมาย % หมายถึงอะไร?",
+              "options": ["ตัวอักษรเดียว", "ตัวอักษรอะไรก็ได้ จำนวนเท่าไรก็ได้", "ขึ้นบรรทัดใหม่", "ยกเว้นตัว ก"],
+              "answer": 1,
+              "explain": "% = wildcard แทนอักขระกี่ตัวก็ได้ (รวมถึงศูนย์ตัว) ส่วน _ แทนพอดี 1 ตัว"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 4 ================= -->
+      <section class="lesson" id="l4">
+        <div class="lesson-head">
+          <span class="lesson-num">4</span>
+          <h2>คำนวณและสรุปผล: Aggregate + GROUP BY</h2>
+          <span class="tag">ปานกลาง</span>
+        </div>
+
+        <p>ฟังก์ชันสรุป (aggregate) ย่อหลายแถวให้เป็นค่าเดียว:</p>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">sql</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="sql">SELECT
+  COUNT(*)            AS total,        -- นับแถว
+  AVG(salary)         AS avg_sal,      -- ค่าเฉลี่ย
+  MAX(salary)         AS max_sal,      -- มากสุด
+  MIN(salary)         AS min_sal,      -- น้อยสุด
+  SUM(salary)         AS payroll       -- ผลรวม
+FROM employees;</code></pre>
+        </div>
+        <p>เมื่ออยากรวมผล<strong>แยกเป็นกลุ่ม</strong> ใช้ <code>GROUP BY</code> — และกรองกลุ่มด้วย <code>HAVING</code> (เพราะ WHERE กรองก่อนรวม ใช้กับค่า aggregate ไม่ได้)</p>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">sql</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="sql">SELECT dept_id, COUNT(*) AS n, ROUND(AVG(salary)) AS avg_sal
+FROM employees
+GROUP BY dept_id
+HAVING COUNT(*) &gt;= 2;        -- เอาเฉพาะกลุ่มที่มี 2 คนขึ้นไป</code></pre>
+        </div>
+
+        <div class="callout info"><span class="c-icon">📌</span><p><strong>ลำดับประมวลผลชัด ๆ:</strong> FROM → WHERE (กรองแถว) → GROUP BY → HAVING (กรองกลุ่ม) → SELECT → ORDER BY — นี่คือเหตุผลที่ HAVING ถึงใช้ COUNT/AVG ได้ แต่ WHERE ใช้ไม่ได้</p></div>
+
+        <div class="sql-lab" data-schema="company">
+          <div class="sql-bar">
+            <span class="sql-title">🧪 Lab 4.1 — สรุปเงินเดือนแยกฝ่าย</span>
+            <span class="sql-mode">SQL</span>
+            <button class="btn btn-sm btn-primary sql-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost sql-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost sql-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="sql-task"><b>โจทย์:</b> นับจำนวนคน (<code>COUNT</code>) และเงินเดือนเฉลี่ยปัดเศษ (<code>ROUND(AVG(salary))</code>) แยกตาม <code>dept_id</code> แล้วเอาเฉพาะฝ่ายที่มี <strong>2 คนขึ้นไป</strong> (<code>HAVING</code>)</p>
+          <div class="sql-body">
+            <div class="sql-editor"><textarea class="sql-code" spellcheck="false">SELECT dept_id, COUNT(*) AS n
+FROM employees
+GROUP BY dept_id;
+-- เพิ่ม AVG และ HAVING ตรงนี้
+</textarea></div>
+            <div class="sql-result"></div>
+          </div>
+          <script type="text/plain" class="sql-solution-src">SELECT dept_id,
+       COUNT(*) AS n,
+       ROUND(AVG(salary)) AS avg_sal,
+       MAX(salary) AS max_sal
+FROM employees
+GROUP BY dept_id
+HAVING COUNT(*) >= 2;
+</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 4</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "จะกรอง \"กลุ่ม\" หลัง GROUP BY (เช่น กลุ่มที่มีค่าเฉลี่ยเกินค่าหนึ่ง) ต้องใช้คำสงวนใด?",
+              "options": ["WHERE", "HAVING", "FILTER", "GROUP WHERE"],
+              "answer": 1,
+              "explain": "WHERE กรองแถวก่อนรวม ส่วน HAVING กรองกลุ่มหลังรวม — จึงใช้กับ COUNT/AVG ได้"
+            },
+            {
+              "q": "<code>COUNT(*)</code> ต่างจาก <code>COUNT(salary)</code> อย่างไร?",
+              "options": ["ไม่ต่างกัน", "COUNT(*) นับทุกแถว, COUNT(salary) นับเฉพาะแถวที่ salary ไม่เป็น NULL", "COUNT(*) ช้ากว่าเสมอ", "COUNT(salary) นับค่าไม่ซ้ำ"],
+              "answer": 1,
+              "explain": "COUNT(คอลัมน์) จะข้ามแถวที่คอลัมน์นั้นเป็น NULL ส่วน COUNT(*) นับทุกแถว — เลือกให้ตรงความหมาย"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 5 ================= -->
+      <section class="lesson" id="l5">
+        <div class="lesson-head">
+          <span class="lesson-num">5</span>
+          <h2>สร้างและแก้ไขตาราง (DDL + DML)</h2>
+          <span class="tag">ปานกลาง • มี Lab</span>
+        </div>
+
+        <p>นอกจากดึงข้อมูล SQL ยัง<strong>สร้างโครงสร้าง</strong>และ<strong>เพิ่ม/แก้/ลบ</strong>ข้อมูลได้:</p>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">sql</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="sql">-- สร้างตาราง (DDL)
+CREATE TABLE products (
+  id    INTEGER PRIMARY KEY,         -- คีย์หลัก ไม่ซ้ำ ห้ามว่าง
+  name  TEXT NOT NULL,               -- ข้อความ ห้ามว่าง
+  price INTEGER,                     -- จำนวนเต็ม
+  created TEXT DEFAULT '2024-01-01'  -- ค่าเริ่มต้น
+);
+
+-- เพิ่มแถว (DML)
+INSERT INTO products (id, name, price) VALUES (1, 'เสื้อ', 290);
+INSERT INTO products VALUES (2, 'กางเกง', 890);   -- ใส่ครบทุกคอลัมน์ละชื่อได้
+
+-- แก้ไข
+UPDATE products SET price = 350 WHERE name = 'เสื้อ';   -- อย่าลืม WHERE ไม่งั้นแก้หมด!
+
+-- ลบ
+DELETE FROM products WHERE name = 'กางเกง';             -- อย่าลืม WHERE ไม่งั้นลบหมด!
+
+-- ลบทั้งตาราง / ลบโครงสร้าง
+DROP TABLE products;</code></pre>
+        </div>
+
+        <div class="callout warn"><span class="c-icon">⚠️</span><p><strong>หายนะคลาสสิก:</strong> <code>UPDATE</code> หรือ <code>DELETE</code> โดย<strong>ไม่มี WHERE</strong> จะแก้/ลบ <em>ทุกแถว</em> ในตาราง! ก่อนรันคำสั่งพวกนี้ ให้ลอง <code>SELECT</code> ด้วยเงื่อนไขเดียวกันก่อนเสมอ เพื่อดูว่าจะโดนกี่แถว</p></div>
+
+        <h3>ชนิดข้อมูลที่ใช้บ่อย</h3>
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th>ชนิด</th><th>เก็บ</th><th>ตัวอย่าง</th></tr></thead>
+          <tbody>
+            <tr><td><code>INTEGER</code></td><td>จำนวนเต็ม</td><td>id, age, qty</td></tr>
+            <tr><td><code>REAL</code></td><td>ทศนิยม</td><td>price, rating</td></tr>
+            <tr><td><code>TEXT</code></td><td>ข้อความ</td><td>name, email</td></tr>
+            <tr><td><code>DATE</code> / <code>DATETIME</code></td><td>วันเวลา</td><td>hire_date</td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="sql-lab" data-schema="blank">
+          <div class="sql-bar">
+            <span class="sql-title">🧪 Lab 5.1 — สร้างตารางและจัดการข้อมูล</span>
+            <span class="sql-mode">SQL</span>
+            <button class="btn btn-sm btn-primary sql-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost sql-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost sql-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="sql-task"><b>โจทย์:</b> Lab นี้เริ่มจากฐานข้อมูล<strong>ว่างเปล่า</strong> — ① <code>CREATE TABLE products</code> (id, name, price) ② <code>INSERT</code> 3 แถว ③ <code>UPDATE</code> ราคา "เสื้อ" เป็น 350 ④ <code>DELETE</code> แถว "หมวก" ⑤ <code>SELECT * FROM products;</code> ดูผล — สังเกตแผง schema ทางขวาที่ค่อย ๆ มีตารางและจำนวนแถวโผล่มา!</p>
+          <div class="sql-body">
+            <div class="sql-editor"><textarea class="sql-code" spellcheck="false">CREATE TABLE products (
+  id INTEGER PRIMARY KEY,
+  name TEXT,
+  price INTEGER
+);
+
+-- INSERT / UPDATE / DELETE / SELECT ต่อตรงนี้
+</textarea></div>
+            <div class="sql-result"></div>
+          </div>
+          <p class="sql-hint">💡 คุณรันหลายคำสั่งพร้อมกันได้ (คั่นด้วย ;) — engine จะรันเรียงทีละประโยค และวาดผลของ SELECT ตัวสุดท้าย</p>
+          <script type="text/plain" class="sql-solution-src">CREATE TABLE products (
+  id INTEGER PRIMARY KEY,
+  name TEXT,
+  price INTEGER
+);
+
+INSERT INTO products VALUES (1, 'เสื้อ', 290);
+INSERT INTO products VALUES (2, 'กางเกง', 890);
+INSERT INTO products VALUES (3, 'หมวก', 190);
+
+UPDATE products SET price = 350 WHERE name = 'เสื้อ';
+DELETE FROM products WHERE name = 'หมวก';
+
+SELECT * FROM products;
+</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 5</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "ทำไม <code>UPDATE</code>/<code>DELETE</code> ถึงต้องมี <code>WHERE</code> เสมอ?",
+              "options": ["ไม่งั้น syntax ผิด", "ถ้าไม่มี WHERE จะกระทบทุกแถวในตาราง", "WHERE บังคับโดย SQL มาตรฐาน", "เพื่อให้เร็วขึ้น"],
+              "answer": 1,
+              "explain": "ไม่มี WHERE = \"ทำกับทุกแถว\" — UPDATE ตั้งค่าเหมือนกันหมด, DELETE ลบเกลี้ยงตาราง จึงต้องระวังมาก"
+            },
+            {
+              "q": "<code>PRIMARY KEY</code> มีคุณสมบัติสำคัญอะไร?",
+              "options": ["เป็นค่าเฉลี่ยของคอลัมน์", "ค่าต้องไม่ซ้ำในแต่ละแถว และห้ามเป็น NULL — ใช้ระบุตัวแต่ละแถว", "เรียงข้อมูลอัตโนมัติ", "เชื่อมโยงไปตารางอื่นเสมอ"],
+              "answer": 1,
+              "explain": "PRIMARY KEY คือบัตรประจำตัวของแต่ละแถว — ไม่ซ้ำ ไม่ว่าง เช่น id"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 6 ================= -->
+      <section class="lesson" id="l6">
+        <div class="lesson-head">
+          <span class="lesson-num">6</span>
+          <h2>ความสัมพันธ์และคีย์ (PK / FK)</h2>
+          <span class="tag">ปานกลาง</span>
+        </div>
+
+        <p>พลังของ relational database อยู่ที่การ<strong>เชื่อมตารางเข้าด้วยกัน</strong> ผ่านคีย์ 2 ชนิด:</p>
+        <ul>
+          <li><strong>Primary Key (PK)</strong> — ระบุตัวแต่ละแถวในตาราง (เช่น <code>employees.id</code>)</li>
+          <li><strong>Foreign Key (FK)</strong> — คอลัมน์ที่<strong>ชี้ไป</strong>ยัง PK ของอีกตาราง สร้าง "ความสัมพันธ์" (เช่น <code>employees.dept_id</code> ชี้ไป <code>departments.id</code>)</li>
+        </ul>
+
+        <div class="diagram">
+          <div class="d-box">departments<small>id 🔑 (PK)<br>name, location</small></div>
+          <div class="d-arrow">←<small>dept_id (FK)<br>ชี้มาที่ id</small></div>
+          <div class="d-box">employees<small>id 🔑 (PK)<br>name, salary, dept_id</small></div>
+        </div>
+
+        <h3>ความสัมพันธ์ 3 แบบ</h3>
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th>แบบ</th><th>ตัวอย่าง</th><th>ทำอย่างไร</th></tr></thead>
+          <tbody>
+            <tr><td>หนึ่งต่อหนึ่ง (1-1)</td><td>user ↔ profile</td><td>FK ไม่ซ้ำ อีกฝั่ง</td></tr>
+            <tr><td>หนึ่งต่อกลุ่ม (1-N)</td><td>department → employees หลาย</td><td>FK อยู่ฝั่ง "กลุ่ม" (employees.dept_id)</td></tr>
+            <tr><td>กลุ่มต่อกลุ่ม (N-M)</td><td>student ↔ course</td><td>สร้าง<strong>ตารางเชื่อม</strong> (enrollments) ที่มี FK 2 ตัว</td></tr>
+          </tbody>
+        </table></div>
+
+        <p>ก่อนจะเรียน syntax <code>JOIN</code> ในบทถัดไป ลองเชื่อมสองตารางด้วย <code>WHERE</code> แบบดั้งเดิมดูก่อน — นี่คือแก่นเดียวกัน:</p>
+
+        <div class="sql-lab" data-schema="company">
+          <div class="sql-bar">
+            <span class="sql-title">🧪 Lab 6.1 — เชื่อมสองตารางด้วย WHERE</span>
+            <span class="sql-mode">SQL</span>
+            <button class="btn btn-sm btn-primary sql-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost sql-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost sql-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="sql-task"><b>โจทย์:</b> ① รัน query ที่เชื่อม <code>employees</code> กับ <code>departments</code> โดยเทียบ <code>e.dept_id = d.id</code> เพื่อดูชื่อพนักงานคู่กับชื่อฝ่าย ② เพิ่มเงื่อนไขกรองเฉพาะตำแหน่งที่มีคำว่า "วิศวกร" (<code>LIKE '%วิศวกร%'</code>)</p>
+          <div class="sql-body">
+            <div class="sql-editor"><textarea class="sql-code" spellcheck="false">SELECT e.name, d.name
+FROM employees e, departments d
+WHERE e.dept_id = d.id;
+</textarea></div>
+            <div class="sql-result"></div>
+          </div>
+          <p class="sql-hint">💡 <code>e</code> และ <code>d</code> คือ alias (นามแฝง) ของตาราง — ช่วยให้เขียนสั้นและอ่านง่าย โดยเฉพาะตอนมีหลายตาราง</p>
+          <script type="text/plain" class="sql-solution-src">SELECT e.name AS พนักงาน, d.name AS ฝ่าย
+FROM employees e, departments d
+WHERE e.dept_id = d.id
+  AND e.position LIKE '%วิศวกร%';
+</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 6</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "Foreign Key (FK) ทำหน้าที่อะไร?",
+              "options": ["เรียงข้อมูล", "ชี้ไปยัง Primary Key ของอีกตาราง สร้างความสัมพันธ์", "ทำให้คอลัมน์เป็นค่าคงที่", "ลบข้อมูลซ้ำ"],
+              "answer": 1,
+              "explain": "FK คือ \"สายโยง\" ระหว่างตาราง — ค่าใน FK ต้องตรงกับ PK ที่มีอยู่จริงในอีกตาราง (ถ้าเปิดบังคับ)"
+            },
+            {
+              "q": "ความสัมพันธ์ \"นักเรียน ↔ วิชา\" (นักเรียนลงได้หลายวิชา, วิชามีนักเรียนหลายคน) เป็นแบบใด?",
+              "options": ["1-1", "1-N", "N-M (ต้องสร้างตารางเชื่อม)", "ไม่มีสัมพันธ์"],
+              "answer": 2,
+              "explain": "กลุ่มต่อกลุ่มต้องสร้างตารางกลาง (เช่น enrollments) ที่มี FK ชี้ไปทั้งสองฝั่ง"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 7 ================= -->
+      <section class="lesson" id="l7">
+        <div class="lesson-head">
+          <span class="lesson-num">7</span>
+          <h2>JOIN — เชื่อมหลายตารางอย่างชัดเจน</h2>
+          <span class="tag">ปานกลาง • สำคัญมาก</span>
+        </div>
+
+        <p><code>JOIN</code> คือ syntax มาตรฐานสำหรับเชื่อมตาราง — ชัดเจนกว่าการใส่เงื่อนไขใน WHERE เพราะแยก "เชื่อมยังไง" ออกจาก "กรองอะไร"</p>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">sql</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="sql">-- INNER JOIN: เอาเฉพาะแถวที่ "จับคู่กันได้" ทั้งสองฝั่ง
+SELECT e.name, d.name
+FROM employees e
+INNER JOIN departments d ON e.dept_id = d.id;
+
+-- LEFT JOIN: เอาฝั่งซ้าย (employees) ทั้งหมด — ถ้าจับคู่ไม่ได้ ฝั่งขวาเป็น NULL
+SELECT e.name, d.name
+FROM employees e
+LEFT JOIN departments d ON e.dept_id = d.id;
+-- (กมล ที่ dept_id เป็น NULL จะยังโผล่มา แต่ d.name = NULL)</code></pre>
+        </div>
+
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th>ชนิด JOIN</th><th>ได้แถวแบบไหน</th></tr></thead>
+          <tbody>
+            <tr><td><code>INNER JOIN</code></td><td>เฉพาะที่จับคู่ได้ทั้งสองฝั่ง</td></tr>
+            <tr><td><code>LEFT JOIN</code></td><td>ฝั่งซ้ายทั้งหมด + ฝั่งขวาที่จับคู่ได้ (ไม่คู่ = NULL)</td></tr>
+            <tr><td><code>RIGHT JOIN</code></td><td>ฝั่งขวาทั้งหมด (กลับด้าน LEFT)</td></tr>
+            <tr><td><code>FULL OUTER JOIN</code></td><td>ทั้งสองฝั่งทั้งหมด (SQLite ไม่รองรับตรง ๆ)</td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p><strong>จำภาพ:</strong> INNER = ส่วนซ้อนทับของวงกลมสองวง • LEFT = วงซ้ายทั้งวง (+ ส่วนซ้อน) — ใช้ LEFT เมื่ออยาก "ไม่ทิ้ง" ฝั่งหลักแม้จะยังไม่มีคู่ (เช่น แสดงทุกฝ่าย แม้ฝ่ายไหนยังไม่มีคน)</p></div>
+
+        <div class="sql-lab" data-schema="company">
+          <div class="sql-bar">
+            <span class="sql-title">🧪 Lab 7.1 — INNER vs LEFT JOIN</span>
+            <span class="sql-mode">SQL</span>
+            <button class="btn btn-sm btn-primary sql-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost sql-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost sql-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="sql-task"><b>โจทย์:</b> ① รัน INNER JOIN ดูพนักงานพร้อมฝ่าย (จะ<strong>ไม่มี</strong>กมล เพราะเขาไม่มีฝ่าย) ② เปลี่ยนเป็น <code>LEFT JOIN</code> จาก employees — คราวนี้กมลจะโผล่มาพร้อม <code>NULL</code> ในคอลัมน์ฝ่าย ③ (ท้าทาย) ใช้ LEFT JOIN จาก <code>departments</code> + <code>GROUP BY</code> นับจำนวนคนต่อฝ่าย</p>
+          <div class="sql-body">
+            <div class="sql-editor"><textarea class="sql-code" spellcheck="false">SELECT e.name, d.name AS ฝ่าย
+FROM employees e
+INNER JOIN departments d ON e.dept_id = d.id;
+</textarea></div>
+            <div class="sql-result"></div>
+          </div>
+          <script type="text/plain" class="sql-solution-src">SELECT e.name, d.name AS ฝ่าย
+FROM employees e
+LEFT JOIN departments d ON e.dept_id = d.id;
+</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 7</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "อยากได้ \"ทุกพนักงาน\" แม้คนที่ยังไม่มีฝ่าย (dept_id NULL) ควรใช้ JOIN ใด?",
+              "options": ["INNER JOIN", "LEFT JOIN (จาก employees)", "CROSS JOIN", "ไม่ใช้ JOIN"],
+              "answer": 1,
+              "explain": "LEFT JOIN เก็บฝั่งซ้ายทั้งหมด — แถวที่จับคู่ไม่ได้ ฝั่งขวาจะเป็น NULL แทนที่จะหายไป"
+            },
+            {
+              "q": "INNER JOIN ต่างจาก LEFT JOIN อย่างไร?",
+              "options": ["INNER เร็วกว่าเสมอ", "INNER เอาเฉพาะที่จับคู่ได้ทั้งสองฝั่ง, LEFT เก็บฝั่งซ้ายทั้งหมด", "ไม่ต่างกัน", "INNER ใช้กับตัวเลขเท่านั้น"],
+              "answer": 1,
+              "explain": "INNER = ส่วนที่ตรงกันเท่านั้น, LEFT = ฝั่งซ้ายครบ + ส่วนที่ตรงกันของฝั่งขวา"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 8 ================= -->
+      <section class="lesson" id="l8">
+        <div class="lesson-head">
+          <span class="lesson-num">8</span>
+          <h2>ออกแบบฐานข้อมูลให้ดี</h2>
+          <span class="tag">ระดับกลาง</span>
+        </div>
+
+        <p>เขียน SQL เป็นเรื่องหนึ่ง ออกแบบตารางให้ดีอีกเรื่อง — ตารางที่ออกแบบแย่จะทำให้ข้อมูลซ้ำ แก้ยาก และพังง่าย หลักการสำคัญคือ <strong>normalization</strong>: จัดให้แต่ละข้อเท็จจริงเก็บแค่ที่เดียว</p>
+
+        <h3>ตัวอย่าง: แบบแย่ vs แบบดี</h3>
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th colspan="2" style="text-align:center">❌ แบบแย่ (ข้อมูลซ้ำ)</th></tr></thead>
+          <tbody>
+            <tr><td>order_id</td><td>customer_name, customer_city, product, price</td></tr>
+            <tr><td colspan="2" style="color:var(--muted)">→ ชื่อลูกค้าซ้ำทุกออเดอร์, เปลี่ยนเมืองต้องแก้หลายแถว!</td></tr>
+          </tbody>
+        </table></div>
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th colspan="2" style="text-align:center">✅ แบบดี (แยกตาราง)</th></tr></thead>
+          <tbody>
+            <tr><td>customers</td><td>id, name, city</td></tr>
+            <tr><td>products</td><td>id, name, price</td></tr>
+            <tr><td>orders</td><td>id, customer_id (FK), date</td></tr>
+            <tr><td>order_items</td><td>id, order_id (FK), product_id (FK), qty</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>กฎทองของการออกแบบ</h3>
+        <ul>
+          <li><strong>ทุกตารางควรมี PK</strong> (มักเป็น <code>id</code>)</li>
+          <li><strong>หนึ่งคอลัมน์ = หนึ่งข้อเท็จจริง</strong> — อย่าใส่ "ชื่อ นามสกุล" ในช่องเดียวถ้าต้องแยกใช้</li>
+          <li><strong>อย่าเก็บค่าที่คำนวณได้</strong> — เช่น อย่าเก็บ <code>total</code> ถ้ามันคือ <code>price * qty</code> (คำนวณตอน query เอา)</li>
+          <li><strong>ใช้ FK แทนการคัดลอก</strong> — เก็บ <code>customer_id</code> อย่าเก็บชื่อลูกค้าซ้ำในตาราง orders</li>
+          <li><strong>ตั้งชื่อชัด สม่ำเสมอ</strong> — <code>snake_case</code>, ชื่อตารางพหูพจน์หรือเอกพจน์ให้คงเส้นคงวาทั้งโปรเจกต์</li>
+        </ul>
+
+        <div class="callout info"><span class="c-icon">📌</span><p>Normalization มี "ระดับ" (1NF, 2NF, 3NF...) — สำหรับงานส่วนใหญ่ ทำถึง <strong>3NF</strong> (ไม่มีคอลัมน์ที่ไม่ขึ้นกับ PK ทั้งตัว) ก็เพียงพอแล้ว อย่า over-engineer จน query ยากเกินจำเป็น</p></div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 8</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "ทำไมไม่ควรเก็บค่าที่ \"คำนวณได้\" (เช่น total = price * qty) ไว้ในตาราง?",
+              "options": ["เปลืองที่", "ถ้า price เปลี่ยน ค่า total ที่เก็บไว้จะล้าสมัย/ไม่ตรงกัน — เก็บสูตรเดียวเชื่อถือกว่า", "SQL คำนวณไม่ได้", "ทำให้ตารางสวยน้อยลง"],
+              "answer": 1,
+              "explain": "ข้อมูลซ้ำ/คำนวณซ้ำ = แหล่งของความไม่สอดคล้อง — ให้เก็บข้อเท็จจริงดิบ แล้วคำนวณตอน query"
+            },
+            {
+              "q": "การเก็บชื่อลูกค้าซ้ำในตาราง orders ทุกแถว ผิดหลักการใด?",
+              "options": ["ควรใช้ FK ชี้ไปตาราง customers แทน เพื่อเก็บชื่อที่เดียว", "ผิดเพราะชื่อต้องเป็นตัวเลข", "ผิดเพราะ orders ต้องไม่มีคอลัมน์ข้อความ", "ไม่ผิด ทำได้"],
+              "answer": 0,
+              "explain": "นี่คือข้อมูลซ้ำ — เปลี่ยนชื่อลูกค้าต้องแก้ทุกออเดอร์ และเสี่ยงพิมพ์ไม่ตรงกัน ใช้ FK แทน"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 9 ================= -->
+      <section class="lesson" id="l9">
+        <div class="lesson-head">
+          <span class="lesson-num">9</span>
+          <h2>SQL ในเว็บจริง + ภัย SQL Injection</h2>
+          <span class="tag">ระดับกลาง • บทส่งท้าย</span>
+        </div>
+
+        <p>ในเว็บจริง SQL ไม่ได้รันในเบราว์เซอร์ แต่รันบน<strong>เซิร์ฟเวอร์</strong> (Node.js/Python/PHP...) ที่เชื่อมต่อกับ database server (MySQL, PostgreSQL, SQLite...) — วงจรคือ:</p>
+        <div class="diagram">
+          <div class="d-box">เบราว์เซอร์<small>กรอกฟอร์ม/กดปุ่ม</small></div>
+          <div class="d-arrow">→<small>HTTP</small></div>
+          <div class="d-box">เซิร์ฟเวอร์<small>ประกอบ SQL</small></div>
+          <div class="d-arrow">→<small>query</small></div>
+          <div class="d-box">Database<small>คืนผลลัพธ์</small></div>
+        </div>
+
+        <h3>🚨 SQL Injection — ช่องโหว่อันตรายอันดับต้น ๆ</h3>
+        <p>ถ้าเซิร์ฟเวอร์<strong>เอาข้อความที่ผู้ใช้พิมพ์ไปต่อเข้า SQL ตรง ๆ</strong> ผู้ไม่หวังดีสามารถ "แทรกคำสั่ง" ได้:</p>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">// ❌ อันตราย: ต่อ string ตรง ๆ
+const name = req.body.name;   // ผู้ใช้พิมพ์: ' OR '1'='1
+db.run("SELECT * FROM users WHERE name = '" + name + "'");
+// กลายเป็น: SELECT * FROM users WHERE name = '' OR '1'='1'   → คืนทุกแถว!
+
+// ✅ ปลอดภัย: ใช้ parameterized query (placeholder)
+db.run("SELECT * FROM users WHERE name = ?", [name]);
+// ค่าจะถูกส่งแยกจากคำสั่ง — เบราว์เซอร์/DB ถือว่าเป็น "ข้อมูล" ล้วน ๆ ไม่ใช่คำสั่ง</code></pre>
+        </div>
+
+        <div class="callout warn"><span class="c-icon">⚠️</span><p><strong>กฎเหล็ก:</strong> อย่าต่อค่าจากผู้ใช้เข้า SQL ด้วย string concatenation เด็ดขาด — ใช้ <strong>parameterized query / prepared statement</strong> (<code>?</code> หรือ <code>:name</code>) เสมอ นี่ป้องกัน SQL injection ได้เกือบ 100% และเป็นเรื่องแรกที่โดนถามในสัมภาษณ์สาย backend</p></div>
+
+        <h3>ORM — เขียน SQL ในคราบโค้ด</h3>
+        <p><strong>ORM</strong> (เช่น Prisma, Sequelize, TypeORM) ให้คุณเรียกฟังก์ชันแทนเขียน SQL ตรง ๆ — สะดวกและกัน injection ในตัว แต่ควรเข้าใจ SQL พื้นฐานก่อนใช้ ไม่งั้นจะ debug ตอนมันสร้าง query แปลก ๆ ไม่ออก</p>
+
+        <h3>SQL vs NoSQL — เลือกเมื่อไร</h3>
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th></th><th>SQL (Relational)</th><th>NoSQL (เช่น MongoDB)</th></tr></thead>
+          <tbody>
+            <tr><td>โครงสร้าง</td><td>ตารางตายตัว (schema)</td><td>ยืดหยุ่น (document)</td></tr>
+            <tr><td>เหมาะกับ</td><td>ข้อมูลสัมพันธ์ชัด, ต้อง transaction แน่น (การเงิน)</td><td>ข้อมูลเปลี่ยนรูปบ่อย, scale แนวนอนมหาศาล</td></tr>
+            <tr><td>ตัวอย่าง</td><td>PostgreSQL, MySQL, SQLite</td><td>MongoDB, Firestore</td></tr>
+          </tbody>
+        </table></div>
+        <p>มือใหม่เริ่มที่ <strong>SQL</strong> ก่อนเสมอ — หลักการของมันใช้ได้กับ NoSQL ด้วย และเป็นทักษะที่ทุกบริษัทต้องการ</p>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — บทส่งท้ายหลักสูตร SQL</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "วิธีป้องกัน SQL injection ที่ถูกต้องคือข้อใด?",
+              "options": ["ตรวจความยาวข้อความ", "ใช้ parameterized query / prepared statement (placeholder)", "เข้ารหัสข้อความ", "ห้ามผู้ใช้พิมพ์เครื่องหมายคำพูด"],
+              "answer": 1,
+              "explain": "placeholder ทำให้ค่าถูกส่งแยกจากคำสั่ง — DB ถือว่าเป็นข้อมูล ไม่ใช่โค้ด จึงแทรกคำสั่งไม่ได้"
+            },
+            {
+              "q": "ในเว็บจริง คำสั่ง SQL ส่วนใหญ่รันที่ไหน?",
+              "options": ["ในเบราว์เซอร์ของผู้ใช้", "บนเซิร์ฟเวอร์ที่เชื่อมกับ database server", "ในไฟล์ CSS", "ใน GitHub"],
+              "answer": 1,
+              "explain": "เบราว์เซอร์ส่งคำขอ → เซิร์ฟเวอร์ประกอบและรัน SQL กับ DB → ส่งผลกลับ — Lab ของเราจำลอง DB มาไว้ในเครื่องคุณเพื่อฝึกเท่านั้น"
+            }
+          ]
+          </script>
+        </div>
+
+        <div class="callout info"><span class="c-icon">🎉</span><p><strong>จบหลักสูตร SQL &amp; Database แล้ว!</strong> ตอนนี้คุณดึง/กรอง/รวม/เชื่อม/สร้างข้อมูลได้ และรู้จักรู้เท่าทัน SQL injection — ทักษะหลังบ้านที่ต่อยอดสู่ Node.js และงาน full-stack ได้ทันที ขั้นตอนต่อไป: ลับฝีมือที่ <a href="projects.html">Project Workshop</a> หรือไป <a href="resources.html">แหล่งเรียนรู้ต่อ</a> ระหว่างรอหลักสูตร Node.js/React</p></div>
+      </section>
+
+      <div class="pager">
+        <a href="git-course.html"><small>← ก่อนหน้า</small><b>Git &amp; GitHub</b></a>
+        <a class="next" href="projects.html"><small>ถัดไป →</small><b>Project Workshop — สร้างของจริง</b></a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© <span id="year">2569</span> LearnWeb — <span class="credit"><span class="credit-label">สร้างจาก AI โดย</span><a class="gh-badge" href="https://github.com/WichayaR" target="_blank" rel="noopener" aria-label="GitHub ของ WichayaR"><svg class="gh-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>WichayaR</a></span></span></span>
+        <span><a href="assessment.html">ทำแบบทดสอบ →</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="to-top" aria-label="กลับขึ้นด้านบน">↑</button>
+
+  <script src="js/main.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/sql-lab.js"></script>
+</body>
+</html>

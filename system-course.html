@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System &amp; Business Design — LearnWeb เรียนเขียนเว็บภาษาไทย</title>
+  <meta name="description" content="เรียนออกแบบระบบและธุรกิจก่อนเขียนโค้ด: Business Model Canvas, Use Case Diagram, ER Diagram พร้อมเครื่องมือ interactive เติมได้จริง">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem('learnweb-theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+</head>
+<body class="t-design" data-page="design">
+
+  <div id="read-progress"></div>
+
+  <nav class="navbar">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>LearnWeb<small>HTML • CSS • JS</small></span>
+      </a>
+            <div class="nav-actions">
+        <a class="nav-cta" href="html-course.html">🚀 เริ่มเรียน</a>
+
+        <button id="theme-toggle" class="theme-switch" role="switch" aria-checked="false" aria-label="สลับโหมดสว่าง/มืด">
+          <span class="ts-track">
+            <span class="ts-knob">
+              <svg class="ts-k-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22"/><line x1="4.9" y1="4.9" x2="6.7" y2="6.7"/><line x1="17.3" y1="17.3" x2="19.1" y2="19.1"/><line x1="2" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22" y2="12"/><line x1="4.9" y1="19.1" x2="6.7" y2="17.3"/><line x1="17.3" y1="6.7" x2="19.1" y2="4.9"/></g></svg>
+              <svg class="ts-k-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            </span>
+          </span>
+        </button>
+        <button id="menu-toggle" class="icon-btn" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <span class="crumb">🏠 <a href="index.html">หน้าแรก</a> → System &amp; Business Design</span>
+      <h1><span class="logo-badge">🧠</span> คิดก่อนโค้ด — ออกแบบระบบและธุรกิจ</h1>
+      <p class="desc">นักพัฒนาที่เก่งไม่ได้แค่ "เขียนโค้ดเป็น" แต่<strong>คิดเป็นระบบ</strong>ก่อนลงมือ — หลักสูตรนี้สอนเครื่องมือที่ทีมจริงใช้วางแผน: Business Model Canvas (เข้าใจธุรกิจ), Use Case Diagram (เข้าใจผู้ใช้), ER Diagram (เข้าใจข้อมูล) และที่พิเศษ: <strong>เครื่องมือ interactive</strong> ให้คุณเติม BMC และวาด Use Case ได้จริงในหน้าเว็บนี้</p>
+    </div>
+  </header>
+
+  <div class="container course-layout">
+
+    <aside class="toc">
+      <div class="toc-title">สารบัญ (6 บท)</div>
+      <ul>
+        <li><a href="#l1"><span class="n">01</span> ทำไมต้องออกแบบก่อนโค้ด</a></li>
+        <li><a href="#l2"><span class="n">02</span> Business Model Canvas</a></li>
+        <li><a href="#l3"><span class="n">03</span> Use Case Diagram</a></li>
+        <li><a href="#l4"><span class="n">04</span> ER Diagram</a></li>
+        <li><a href="#l5"><span class="n">05</span> จาก ER สู่ตาราง SQL</a></li>
+        <li><a href="#l6"><span class="n">06</span> Flowchart และการคิดเป็นระบบ</a></li>
+      </ul>
+    </aside>
+
+    <main>
+
+      <!-- ================= บทที่ 1 ================= -->
+      <section class="lesson" id="l1">
+        <div class="lesson-head">
+          <span class="lesson-num">1</span>
+          <h2>ทำไมต้อง "ออกแบบก่อนโค้ด"</h2>
+          <span class="tag">พื้นฐานมาก</span>
+        </div>
+
+        <p>มือใหม่มักอยากเปิด editor แล้วพิมพ์โค้ดเลย — แต่โปรเจกต์จริงที่เริ่มแบบนั้นมักจบลงด้วย "แก้แล้วแก้อีก" เพราะไม่ได้ตอบคำถามพื้นฐานก่อน: <em>ทำเพื่อใคร? แก้ปัญหาอะไร? ข้อมูลมีอะไรบ้าง? ใครทำอะไรได้บ้าง?</em></p>
+        <p>การออกแบบก่อนโค้ดคือ<strong>การคิดบนกระดาษ (หรือเครื่องมือ) ซึ่งแก้ถูกได้ถูกกว่าแก้ในโค้ดมาก</strong> — เปลี่ยนกล่องใน diagram ใช้นาทีเดียว แต่เปลี่ยนโครงสร้างฐานข้อมูลหลังเขียนโค้ดไปแล้วอาจใช้ทั้งวัน</p>
+
+        <h3>3 มุมที่ต้องมองก่อนลงมือ</h3>
+        <div class="diagram">
+          <div class="d-box">🧭 ธุรกิจ<small>BMC — ทำเงินอย่างไร</small></div>
+          <div class="d-box">👤 ผู้ใช้<small>Use Case — ใครทำอะไร</small></div>
+          <div class="d-box">🗄️ ข้อมูล<small>ER — เก็บอะไร เชื่อมยังไง</small></div>
+        </div>
+        <p>สามอันนี้ตอบคนละคำถาม แต่ประกอบกันเป็นภาพรวม: BMC บอก "ทำไมถึงทำ", Use Case บอก "ผู้ใช้ทำอะไร", ER บอก "ข้อมูลรองรับสิ่งเหล่านั้นอย่างไร" — เมื่อทั้งสามชัด การเขียนโค้ดจะตรงเป้าและแก้ซ้ำน้อยลง</p>
+
+        <div class="callout info"><span class="c-icon">📌</span><p>หลักสูตรนี้<strong>ไม่ต้องติดตั้งอะไร</strong> — เครื่องมือ BMC และ Use Case ด้านล่างทำงานในเบราว์เซอร์และ<strong>จำสิ่งที่คุณกรอกไว้ในเครื่อง</strong> (localStorage) ให้คุณค่อย ๆ เติมไอเดียของตัวเองได้</p></div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 1</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "ทำไมการออกแบบก่อนโค้ดจึงคุ้มค่า?",
+              "options": ["ทำให้โค้ดสั้นลงเสมอ", "การแก้บน diagram/กระดาษ ถูกและเร็วกว่าการแก้โครงสร้างในโค้ดที่เขียนไปแล้ว", "เป็นกฎบังคับของบริษัท", "ทำให้ไม่ต้องทดสอบ"],
+              "answer": 1,
+              "explain": "ต้นทุนของการแก้เพิ่มขึ้นตามเวลา — คิดให้ชัดก่อนลงมือจึงประหยัดกว่าแก้ทีหลังมาก"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 2 ================= -->
+      <section class="lesson" id="l2">
+        <div class="lesson-head">
+          <span class="lesson-num">2</span>
+          <h2>Business Model Canvas (BMC) — เข้าใจธุรกิจในหน้าเดียว</h2>
+          <span class="tag">พื้นฐาน • interactive</span>
+        </div>
+
+        <p><strong>BMC</strong> คือกรอบ 9 ช่องที่สรุป "โมเดลธุรกิจ" ทั้งหมดลงในกระดาษแผ่นเดียว — ใช้ได้ทั้งสตาร์ทอัพ ร้านค้า หรือแม้แต่โปรเจกต์ส่วนตัว มันบังคับให้คุณคิดให้ครบทุกด้านที่มักถูกลืม</p>
+
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th>ช่อง</th><th>ถามว่า</th></tr></thead>
+          <tbody>
+            <tr><td>Customer Segments</td><td>ลูกค้าคือใคร (กลุ่มเป้าหมาย)</td></tr>
+            <tr><td>Value Propositions</td><td>เราสร้างคุณค่า/แก้ปัญหาอะไรให้เขา</td></tr>
+            <tr><td>Channels</td><td>ส่งมอบ/เข้าถึงลูกค้าทางไหน</td></tr>
+            <tr><td>Customer Relationships</td><td>สร้างและรักษาความสัมพันธ์อย่างไร</td></tr>
+            <tr><td>Revenue Streams</td><td>รายได้มาจากไหน</td></tr>
+            <tr><td>Key Resources</td><td>ทรัพยากรสำคัญที่ต้องมี</td></tr>
+            <tr><td>Key Activities</td><td>กิจกรรมหลักที่ต้องทำ</td></tr>
+            <tr><td>Key Partners</td><td>พันธมิตร/ซัพพลายเออร์หลัก</td></tr>
+            <tr><td>Cost Structure</td><td>ต้นทุนหลักมีอะไรบ้าง</td></tr>
+          </tbody>
+        </table></div>
+        <p>สังเกตโครงสร้าง: <strong>ครึ่งขวา = คุณค่าและลูกค้า</strong> (ด้านอารมณ์/ตลาด) • <strong>ครึ่งซ้าย = การดำเนินงาน</strong> (ด้านประสิทธิภาพ/ต้นทุน) • Value Proposition อยู่ตรงกลางเชื่อมทั้งสองฝั่ง</p>
+
+        <h3>🎨 ลองเติม BMC ของคุณเอง</h3>
+        <p>ด้านล่างคือ canvas ที่เติมได้จริง — ลองนึกธุรกิจง่าย ๆ (เช่น "ร้านกาแฟ", "แอปจดโน้ต", "เว็บสอนเขียนโค้ด") แล้วเติมทีละช่อง ข้อมูลจะ<strong>บันทึกในเครื่องอัตโนมัติ</strong> กลับมาแก้ทีหลังได้</p>
+
+        <div class="bmc-canvas" data-key="myidea"></div>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p><strong>เริ่มจาก 2 ช่องก่อน:</strong> Customer Segments (ใคร) + Value Propositions (ให้อะไร) — ถ้าสองช่องนี้ไม่ชัด ที่เหลือจะมั่ว เริ่มจาก "ใครมีปัญหาอะไร แล้วเราแก้ให้เขาอย่างไร"</p></div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 2</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "ช่อง \"Value Propositions\" ใน BMC ถามว่าอะไร?",
+              "options": ["ลูกค้าคือใคร", "เราสร้างคุณค่า/แก้ปัญหาอะไรให้ลูกค้า", "ต้นทุนมีอะไรบ้าง", "ขายทางช่องทางไหน"],
+              "answer": 1,
+              "explain": "Value Proposition = เหตุผลที่ลูกค้าเลือกเรา — คุณค่าที่ส่งมอบหรือปัญหาที่แก้ให้ เป็นหัวใจของ canvas"
+            },
+            {
+              "q": "BMC แบ่งครึ่งซ้าย-ขวาตามแนวคิดใด?",
+              "options": ["ฟรี vs เสียเงิน", "ซ้าย = การดำเนินงาน/ประสิทธิภาพ, ขวา = คุณค่า/ลูกค้า/ตลาด", "ออนไลน์ vs ออฟไลน์", "ก่อน vs หลัง launch"],
+              "answer": 1,
+              "explain": "ครึ่งซ้ายคือหลังบ้าน (ทรัพยากร/กิจกรรม/พันธมิตร/ต้นทุน) ครึ่งขวาคือหน้าบ้าน (ลูกค้า/คุณค่า/ช่องทาง/ความสัมพันธ์/รายได้)"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 3 ================= -->
+      <section class="lesson" id="l3">
+        <div class="lesson-head">
+          <span class="lesson-num">3</span>
+          <h2>Use Case Diagram — ใคร ทำอะไร ได้บ้าง</h2>
+          <span class="tag">พื้นฐาน • interactive</span>
+        </div>
+
+        <p><strong>Use Case Diagram</strong> (UML) แสดง<strong>ผู้ใช้งาน (actor)</strong> และ<strong>สิ่งที่เขาทำกับระบบได้ (use case)</strong> — มุมมองจากภายนอก ที่ตอบว่า "ระบบต้องรองรับการใช้งานอะไรบ้าง" ก่อนจะไปออกแบบข้างใน</p>
+        <ul>
+          <li><strong>Actor</strong> — ผู้/สิ่งที่ interact กับระบบ (คน, ระบบภายนอก) วาดเป็นรูปคน </li>
+          <li><strong>Use case</strong> — การกระทำ/ฟังก์ชันที่ actor ทำได้ วาดเป็นวงรี</li>
+          <li><strong>เส้นเชื่อม</strong> — actor ใดใช้ use case ใด</li>
+          <li><strong>System boundary</strong> — กล่องเส้นประล้อม use case ทั้งหมด = ขอบเขตของระบบ</li>
+        </ul>
+
+        <h3>🎨 วาด Use Case Diagram ของคุณ</h3>
+        <p>เพิ่ม actor (เลือกซ้าย/ขวา) และ use case ทางซ้าย แล้วกด "เชื่อม" — diagram จะวาดให้สดทางขวา ลองวาดระบบตู้ ATM: actor = ลูกค้า, พนักงาน; use case = ถอนเงิน, ฝากเงิน, ตรวจยอด, เติมเงิน</p>
+
+        <div class="uc-builder" data-key="atm"></div>
+
+        <h3>ความสัมพันธ์ขั้นสูง (รู้จักไว้)</h3>
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th>แบบ</th><th>ความหมาย</th><th>ตัวอย่าง</th></tr></thead>
+          <tbody>
+            <tr><td>include</td><td>use case นี้ "ต้อง" รวมอีกอันเสมอ</td><td>ถอนเงิน &lt;&lt;include&gt;&gt; ยืนยันตัวตน</td></tr>
+            <tr><td>extend</td><td>อีกอัน "อาจ" เสริมเข้ามาในบางเงื่อนไข</td><td>ถอนเงิน &lt;&lt;extend&gt;&gt; พิมพ์สลิป</td></tr>
+            <tr><td>generalization</td><td>actor/use case แบบทั่วไป-เฉพาะ</td><td>ลูกค้า VIP เป็นชนิดหนึ่งของ ลูกค้า</td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="callout info"><span class="c-icon">📌</span><p>Use case ที่ดีเขียนเป็น<strong>กริยา + กรรม</strong> สั้น ๆ จากมุมมองผู้ใช้ เช่น "ถอนเงิน" ไม่ใช่ "ระบบประมวลผลธุรกรรมถอนเงินแบบเรียลไทม์" — ชื่อที่อ่านแล้วรู้ทันทีว่าผู้ใช้ได้อะไร</p></div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 3</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "ใน Use Case Diagram \"actor\" คืออะไร?",
+              "options": ["ตารางในฐานข้อมูล", "ผู้/สิ่งที่ interact กับระบบ (คนหรือระบบภายนอก)", "โค้ดส่วนหนึ่ง", "เส้นเชื่อม"],
+              "answer": 1,
+              "explain": "actor = บทบาทที่อยู่นอกระบบแต่ใช้งานระบบ — อาจเป็นคน หรือระบบอื่นที่เรียก API เราก็ได้"
+            },
+            {
+              "q": "&lt;&lt;include&gt;&gt; ต่างจาก &lt;&lt;extend&gt;&gt; อย่างไร?",
+              "options": ["ไม่ต่างกัน", "include = ต้องรวมเสมอ, extend = อาจเสริมในบางเงื่อนไข", "include สำหรับ actor, extend สำหรับ use case", "include ลบ, extend เพิ่ม"],
+              "answer": 1,
+              "explain": "include คือส่วนบังคับที่ขาดไม่ได้ (เช่น ถอนเงินต้องยืนยันตัวตน) ส่วน extend คือทางเลือกเสริม (เช่น พิมพ์สลิป)"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 4 ================= -->
+      <section class="lesson" id="l4">
+        <div class="lesson-head">
+          <span class="lesson-num">4</span>
+          <h2>ER Diagram — ออกแบบข้อมูลก่อนสร้างตาราง</h2>
+          <span class="tag">ปานกลาง</span>
+        </div>
+
+        <p><strong>ER Diagram (Entity-Relationship)</strong> คือแผนผังของ<strong>ข้อมูล</strong>: มี "สิ่ง" (entity) อะไรบ้าง แต่ละสิ่งมีคุณลักษณะ (attribute) อะไร และเชื่อมกันอย่างไร — มันคือพิมพ์เขียวของฐานข้อมูล ก่อนจะไปเขียน <code>CREATE TABLE</code> จริง (บท SQL ที่ 5, 8)</p>
+
+        <ul>
+          <li><strong>Entity</strong> — สิ่งที่มีข้อมูลเก็บ (มักเป็นคำนาม) วาดเป็นสี่เหลี่ยม เช่น <code>Customer</code>, <code>Order</code></li>
+          <li><strong>Attribute</strong> — คุณลักษณะของ entity วาดเป็นวงรี เช่น name, email</li>
+          <li><strong>Primary Key (PK)</strong> — attribute ที่ระบุตัวแต่ละ record ได้ไม่ซ้ำ (ขีดเส้นใต้)</li>
+          <li><strong>Relationship</strong> — ความสัมพันธ์ระหว่าง entity วาดเป็นสี่เหลี่ยมขนมเปียกปูน</li>
+        </ul>
+
+        <h3>Cardinality — "กี่ต่อกี่"</h3>
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th>แบบ</th><th>สัญลักษณ์</th><th>ตัวอย่าง</th></tr></thead>
+          <tbody>
+            <tr><td>หนึ่งต่อหนึ่ง (1:1)</td><td>1 — 1</td><td>ผู้ใช้ 1 คน ↔ โปรไฟล์ 1 ชุด</td></tr>
+            <tr><td>หนึ่งต่อกลุ่ม (1:N)</td><td>1 — N</td><td>ลูกค้า 1 คน → ออเดอร์ได้หลายใบ</td></tr>
+            <tr><td>กลุ่มต่อกลุ่ม (M:N)</td><td>M — N</td><td>นักเรียน M คน ↔ วิชา N วิชา</td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="diagram">
+          <div class="d-box">Customer<small>id🔑 name email</small></div>
+          <div class="d-arrow">1 — N<small>places</small></div>
+          <div class="d-box">Order<small>id🔑 date total</small></div>
+          <div class="d-arrow">1 — N<small>contains</small></div>
+          <div class="d-box">Product<small>id🔑 name price</small></div>
+        </div>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p><strong>เคล็ดลับอ่าน ER:</strong> อ่านความสัมพันธ์เป็นประโยค — "Customer <em>หนึ่งคน</em> place Order <em>ได้หลายใบ</em>" การฝึกอ่านแบบนี้ทำให้คุณแปลงเป็น foreign key ได้ทันทีในบทถัดไป</p></div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 4</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "Primary Key (PK) ของ entity คืออะไร?",
+              "options": ["attribute ที่ยาวที่สุด", "attribute ที่ระบุตัวแต่ละ record ได้ไม่ซ้ำและไม่ว่าง", "attribute แรกเสมอ", "ชื่อตาราง"],
+              "answer": 1,
+              "explain": "PK = ตัวระบุเอกลักษณ์ของแต่ละแถว — ไม่ซ้ำ ไม่ว่าง เช่น id, email (ถ้าไม่ซ้ำ)"
+            },
+            {
+              "q": "ความสัมพันธ์ \"นักเรียน ↔ วิชา\" (ลงได้หลายวิชา, วิชามีนักเรียนหลายคน) เป็น cardinality แบบใด?",
+              "options": ["1:1", "1:N", "M:N", "ไม่มีสัมพันธ์"],
+              "answer": 2,
+              "explain": "ทั้งสองฝั่งเป็น \"หลาย\" ได้ = M:N — ซึ่งตอนสร้างตารางจริงจะต้องมีตารางเชื่อมกลาง (บทถัดไป)"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 5 ================= -->
+      <section class="lesson" id="l5">
+        <div class="lesson-head">
+          <span class="lesson-num">5</span>
+          <h2>จาก ER Diagram สู่ตาราง SQL</h2>
+          <span class="tag">ปานกลาง</span>
+        </div>
+
+        <p>ER คือ "แบบ" — SQL คือ "ของจริง" กฎแปลงมีไม่กี่ข้อ:</p>
+        <ol>
+          <li><strong>แต่ละ entity → 1 ตาราง</strong>, attribute → คอลัมน์, PK → <code>PRIMARY KEY</code></li>
+          <li><strong>1:N</strong> → เอา PK ของฝั่ง "หนึ่ง" ไปเป็น <strong>foreign key</strong> ในตารางฝั่ง "กลุ่ม"</li>
+          <li><strong>M:N</strong> → สร้าง<strong>ตารางเชื่อม</strong>ใหม่ ที่มี FK ไปทั้งสองฝั่ง</li>
+        </ol>
+
+        <h3>ตัวอย่าง: แปลง ER ร้านค้า (บทที่แล้ว) เป็น SQL</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">sql</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="sql">CREATE TABLE customers (
+  id    INTEGER PRIMARY KEY,
+  name  TEXT NOT NULL,
+  email TEXT
+);
+
+CREATE TABLE products (
+  id    INTEGER PRIMARY KEY,
+  name  TEXT NOT NULL,
+  price INTEGER
+);
+
+CREATE TABLE orders (
+  id          INTEGER PRIMARY KEY,
+  customer_id INTEGER REFERENCES customers(id),  -- 1:N → FK ไปฝั่ง "หนึ่ง"
+  order_date  TEXT
+);
+
+-- M:N ระหว่าง orders กับ products → ตารางเชื่อม order_items
+CREATE TABLE order_items (
+  id         INTEGER PRIMARY KEY,
+  order_id   INTEGER REFERENCES orders(id),
+  product_id INTEGER REFERENCES products(id),
+  qty        INTEGER
+);</code></pre>
+        </div>
+
+        <div class="callout info"><span class="c-icon">🔗</span><p><strong>ลองรันจริง:</strong> คัดลอก SQL ด้านบนไปวางใน <a href="sql-course.html#l5">SQL Lab บทที่ 5</a> (โหมดสร้างตาราง) แล้วกดรัน — คุณจะเห็น schema viewer ทางขวาสร้างตารางทั้ง 4 พร้อม 🔑 และจำนวนแถว ขึ้นมาต่อหน้า! นี่คือวงจร "ออกแบบ → สร้าง" ที่ใช้จริง</p></div>
+
+        <h3>🎯 แบบฝึก: แปลง ER นี้ด้วยตัวคุณเอง</h3>
+        <p>ER: <code>Author</code> (1) — เขียน — (N) <code>Book</code> • <code>Book</code> (M) — อยู่ใน — (N) <code>Category</code> — ลองเขียน CREATE TABLE ในใจ/กระดาษ แล้วเทียบเฉลย:</p>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">sql</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="sql">CREATE TABLE authors (id INTEGER PRIMARY KEY, name TEXT);
+CREATE TABLE categories (id INTEGER PRIMARY KEY, name TEXT);
+CREATE TABLE books (
+  id INTEGER PRIMARY KEY, title TEXT,
+  author_id INTEGER REFERENCES authors(id)        -- 1:N
+);
+CREATE TABLE book_categories (                    -- M:N → ตารางเชื่อม
+  book_id INTEGER REFERENCES books(id),
+  category_id INTEGER REFERENCES categories(id)
+);</code></pre>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 5</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "ความสัมพันธ์ 1:N แปลงเป็นตารางอย่างไร?",
+              "options": ["สร้างตารางเชื่อมใหม่", "เอา PK ฝั่ง \"หนึ่ง\" ไปเป็น foreign key ในตารางฝั่ง \"กลุ่ม\"", "รวมสอง entity เป็นตารางเดียว", "ไม่ต้องทำอะไร"],
+              "answer": 1,
+              "explain": "1:N → FK อยู่ฝั่ง N (ฝั่งกลุ่ม) ชี้กลับไปยัง PK ฝั่ง 1 — เช่น orders.customer_id ชี้ customers.id"
+            },
+            {
+              "q": "ทำไม M:N ถึงต้องสร้าง \"ตารางเชื่อม\"?",
+              "options": ["เพื่อให้สวย", "เพราะไม่สามารถเก็บ \"หลายค่า\" ในคอลัมน์เดียวได้โดยตรง — ตารางเชื่อมเก็บแต่ละคู่เป็นหนึ่งแถว", "บังคับโดย SQL", "เพื่อความเร็ว"],
+              "answer": 1,
+              "explain": "คอลัมน์หนึ่งควรเก็บค่าเดียว (1NF) — M:N จึงต้องแตกเป็นตารางกลางที่แต่ละแถว = หนึ่งความสัมพันธ์"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 6 ================= -->
+      <section class="lesson" id="l6">
+        <div class="lesson-head">
+          <span class="lesson-num">6</span>
+          <h2>Flowchart และการคิดเป็นระบบ</h2>
+          <span class="tag">ระดับกลาง • บทส่งท้าย</span>
+        </div>
+
+        <p><strong>Flowchart</strong> คือแผนผังลำดับขั้นตอน — ใช้วาด "ตรรกะ" ของการทำงานก่อนเขียนโค้ด ทำให้เห็นทางแยก (if/else) และวงวน (loop) ชัดเจน โดยเฉพาะเคสขอบเขต (edge case) ที่มักลืม</p>
+
+        <h3>สัญลักษณ์พื้นฐาน</h3>
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th>รูป</th><th>ความหมาย</th><th>ในโค้ด</th></tr></thead>
+          <tbody>
+            <tr><td>⬭ วงรี</td><td>เริ่ม/จบ</td><td>—</td></tr>
+            <tr><td>▭ สี่เหลี่ยม</td><td>กระบวนการ/คำสั่ง</td><td>statement</td></tr>
+            <tr><td>◇ สี่เหลี่ยมขนมเปียกปูน</td><td>ตัดสินใจ</td><td>if / switch</td></tr>
+            <tr><td>▱ สี่เหลี่ยมด้านขนาน</td><td>รับ/แสดงผล</td><td>input / output</td></tr>
+            <tr><td>→ ลูกศร</td><td>ทิศทางการไหล</td><td>ลำดับทำงาน</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>การคิดเป็นระบบ — เทคนิคที่ช่วยได้จริง</h3>
+        <ul>
+          <li><strong>แบ่งปัญหาใหญ่เป็นปัญหาย่อย</strong> (decomposition) — อย่าแก้ทั้งก้อน ให้แตกเป็นชิ้นเล็กที่แก้ได้</li>
+          <li><strong>นึก edge case</strong> — ถ้า input ว่าง? ถ้าเป็น 0? ถ้าเน็ตหลุด? ถ้าผู้ใช้กดรัว? วาดทางเหล่านี้ใน flowchart</li>
+          <li><strong>วาดก่อนโค้ด</strong> — แม้แต่ฟังก์ชันเดียว การร่าง flow 30 วินาทีช่วยประหยัดการแก้บั๊กเป็นชั่วโมง</li>
+          <li><strong>ตั้งชื่อให้สื่อความหมาย</strong> — ตัวแปร/ฟังก์ชัน/ตารางที่ชื่อชัด คือ documentation ที่ดีที่สุด</li>
+        </ul>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p><strong>เครื่องมือวาด diagram ฟรี:</strong> <a href="https://excalidraw.com" target="_blank" rel="noopener">Excalidraw</a> (วาดมือสวย), <a href="https://draw.io" target="_blank" rel="noopener">draw.io</a> (ครบเครื่อง), <a href="https://mermaid.live" target="_blank" rel="noopener">Mermaid</a> (เขียนเป็นโค้ดแล้วได้ diagram — นัก dev ชอบเพราะเก็บใน Git ได้)</p></div>
+
+        <h3>ภาพรวม: เชื่อมทุกอย่างเข้าด้วยกัน</h3>
+        <div class="diagram">
+          <div class="d-box">BMC<small>ทำไมทำ / ให้ใคร</small></div>
+          <div class="d-arrow">→</div>
+          <div class="d-box">Use Case<small>ผู้ใช้ทำอะไร</small></div>
+          <div class="d-arrow">→</div>
+          <div class="d-box">ER + Flow<small>ข้อมูล + ตรรกะ</small></div>
+          <div class="d-arrow">→</div>
+          <div class="d-box">โค้ด<small>HTML/CSS/JS/SQL/Node</small></div>
+        </div>
+        <p>นี่คือเส้นทางจาก "ไอเดีย" สู่ "ซอฟต์แวร์ที่ทำงานได้" — คุณเรียนทุกชั้นของ stack มาแล้ว (Frontend, Backend, Data) และตอนนี้มีเครื่องมือ "คิด" ก่อนลงมือครบมือ</p>
+
+        <div class="callout info"><span class="c-icon">🏆</span><p><strong>จบหลักสูตร System &amp; Business Design แล้ว!</strong> คุณไม่ได้แค่เขียนโค้ดเป็น แต่<strong>คิดเป็นระบบ</strong>แล้ว — ทักษะที่แยก "coder" ออกจาก "engineer" จริง ๆ รวมกับอีก 9 หลักสูตร คุณมีครบทั้ง "คิด-สร้าง-เก็บ-เชื่อม-จัดการ" แล้ว ไปลับคมต่อที่ <a href="projects.html">Project Workshop</a> โดยลองเริ่มโปรเจกต์ด้วยการวาด BMC + Use Case + ER ก่อนเขียนโค้ดดูสิ!</p></div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — บทส่งท้ายหลักสูตร</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "รูปสี่เหลี่ยมขนมเปียกปูน ◇ ใน flowchart หมายถึงอะไร?",
+              "options": ["เริ่ม/จบ", "กระบวนการ", "จุดตัดสินใจ (if/else)", "รับ/แสดงผล"],
+              "answer": 2,
+              "explain": "◇ = decision — มีทางออกอย่างน้อย 2 เส้น (ใช่/ไม่ใช่) ตรงกับ if/switch ในโค้ด"
+            },
+            {
+              "q": "ลำดับการออกแบบที่แนะนำก่อนเขียนโค้ดคือข้อใด?",
+              "options": ["โค้ดก่อนแล้วค่อยวาด diagram", "BMC (ทำไม/ให้ใคร) → Use Case (ทำอะไร) → ER/Flow (ข้อมูล/ตรรกะ) → โค้ด", "สุ่มเลือก", "ทำเฉพาะ ER ก็พอ"],
+              "answer": 1,
+              "explain": "เริ่มจากธุรกิจ → ผู้ใช้ → ข้อมูล/ตรรกะ → โค้ด — แต่ละชั้นตอบคนละคำถามและรองรับชั้นถัดไป"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <div class="pager">
+        <a href="terminal-course.html"><small>← ก่อนหน้า</small><b>Terminal &amp; File System</b></a>
+        <a class="next" href="projects.html"><small>ถัดไป →</small><b>Project Workshop — สร้างของจริง</b></a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© <span id="year">2569</span> LearnWeb — <span class="credit"><span class="credit-label">สร้างจาก AI โดย</span><a class="gh-badge" href="https://github.com/WichayaR" target="_blank" rel="noopener" aria-label="GitHub ของ WichayaR"><svg class="gh-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>WichayaR</a></span></span></span>
+        <span><a href="projects.html">ไปทำโปรเจกต์จริง →</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="to-top" aria-label="กลับขึ้นด้านบน">↑</button>
+
+  <script src="js/main.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/system-lab.js"></script>
+</body>
+</html>

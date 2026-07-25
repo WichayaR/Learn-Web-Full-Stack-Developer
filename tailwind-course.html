@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TailwindCSS — LearnWeb เรียนเขียนเว็บภาษาไทย</title>
+  <meta name="description" content="เรียน TailwindCSS ภาษาไทย 7 บท แนวคิด utility-first CSS ตั้งแต่ spacing, flex/grid, responsive ถึง dark mode พร้อม Lab เขียน class แล้วเห็นผลจริง">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem('learnweb-theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+</head>
+<body class="t-tailwind" data-page="tailwind">
+
+  <div id="read-progress"></div>
+
+  <!-- ========== Navbar ========== -->
+  <nav class="navbar">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>LearnWeb<small>HTML • CSS • JS</small></span>
+      </a>
+            <div class="nav-actions">
+        <a class="nav-cta" href="html-course.html">🚀 เริ่มเรียน</a>
+
+        <button id="theme-toggle" class="theme-switch" role="switch" aria-checked="false" aria-label="สลับโหมดสว่าง/มืด">
+          <span class="ts-track">
+            <span class="ts-knob">
+              <svg class="ts-k-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22"/><line x1="4.9" y1="4.9" x2="6.7" y2="6.7"/><line x1="17.3" y1="17.3" x2="19.1" y2="19.1"/><line x1="2" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22" y2="12"/><line x1="4.9" y1="19.1" x2="6.7" y2="17.3"/><line x1="17.3" y1="6.7" x2="19.1" y2="4.9"/></g></svg>
+              <svg class="ts-k-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            </span>
+          </span>
+        </button>
+        <button id="menu-toggle" class="icon-btn" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <span class="crumb">🏠 <a href="index.html">หน้าแรก</a> → TailwindCSS</span>
+      <h1><span class="logo-badge">🎨</span> TailwindCSS — เขียนสไตล์ด้วย "class สำเร็จรูป"</h1>
+      <p class="desc">แทนที่จะตั้งชื่อ class เองแล้วไปเขียน CSS แยก <strong>Tailwind</strong> ให้คุณประกอบหน้าเว็บจาก <strong>utility class</strong> เล็ก ๆ เช่น <code>p-4</code> <code>rounded-xl</code> <code>flex</code> ตรงใน HTML เลย — เร็ว สม่ำเสมอ และ responsive ง่ายมาก และที่พิเศษ: <strong>ทุก Lab คุณเขียน class แล้วเห็นผลเรนเดอร์จริง</strong> (โหลด Tailwind จาก CDN อัตโนมัติ)</p>
+    </div>
+  </header>
+
+  <div class="container course-layout">
+
+    <aside class="toc">
+      <div class="toc-title">สารบัญ (7 บท)</div>
+      <ul>
+        <li><a href="#l1"><span class="n">01</span> Utility-first vs Traditional CSS</a></li>
+        <li><a href="#l2"><span class="n">02</span> Spacing, Typography &amp; Color</a></li>
+        <li><a href="#l3"><span class="n">03</span> Flexbox &amp; Grid แบบ Tailwind</a></li>
+        <li><a href="#l4"><span class="n">04</span> Responsive (sm md lg xl)</a></li>
+        <li><a href="#l5"><span class="n">05</span> State Modifiers</a></li>
+        <li><a href="#l6"><span class="n">06</span> Custom Config &amp; @apply</a></li>
+        <li><a href="#l7"><span class="n">07</span> Workshop: Landing Page</a></li>
+      </ul>
+    </aside>
+
+    <main>
+
+      <!-- ================= บทที่ 1 ================= -->
+      <section class="lesson" id="l1">
+        <div class="lesson-head">
+          <span class="lesson-num">1</span>
+          <h2>Utility-first vs Traditional CSS</h2>
+          <span class="tag">พื้นฐานมาก</span>
+        </div>
+
+        <p>CSS แบบเดิมคุณตั้งชื่อเช่น <code>.card</code> แล้วไปเขียน <code>padding</code>, <code>border-radius</code> ในไฟล์ CSS แยก — ส่วน <strong>utility-first</strong> คุณใส่ class ที่ "บอกสไตล์ตรงตัว" ลงใน HTML เลย: <code>class="p-4 rounded-xl"</code> = padding 1rem + มุมโค้ง ไม่ต้องตั้งชื่อ ไม่ต้องสลับไฟล์</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">html</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="html">&lt;!-- แบบเดิม: ตั้งชื่อแล้วไปเขียน CSS เอง --&gt;
+&lt;button class="btn-primary"&gt;กดเลย&lt;/button&gt;
+
+&lt;!-- แบบ Tailwind: ประกอบสไตล์จาก utility class --&gt;
+&lt;button class="bg-blue-600 text-white px-4 py-2 rounded-lg
+               hover:bg-blue-700"&gt;กดเลย&lt;/button&gt;</code></pre>
+        </div>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p>อ่าน class Tailwind อย่างไร? <code>p-4</code> = padding 4 หน่วย, <code>mt-2</code> = margin-top, <code>text-lg</code> = ขนาดตัวอักษร, <code>bg-blue-600</code> = พื้นสีน้ำเงินเฉด 600 — ทุกค่าอิง "สเกล" มาตรฐาน ทำให้ทั้งโปรเจกต์สม่ำเสมอ</p></div>
+
+        <div class="lab" data-mode="tailwind">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 1.1 — utility class แรก</span>
+            <span class="lab-mode">TAILWIND</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① รันดูการ์ด ② เพิ่ม class ให้การ์ด: พื้นขาว <code>bg-white</code>, เงา <code>shadow-lg</code>, มุมโค้ง <code>rounded-2xl</code>, ระยะใน <code>p-6</code> ③ ทำให้หัวข้อเป็นสีน้ำเงิน <code>text-blue-600</code> และตัวหนา <code>font-bold</code></p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">&lt;div class="max-w-sm"&gt;
+  &lt;h2 class="text-xl"&gt;การ์ดของฉัน&lt;/h2&gt;
+  &lt;p class="text-gray-600"&gt;ลองเติม utility class เพื่อตกแต่งการ์ดใบนี้ดู&lt;/p&gt;
+  &lt;button class="bg-blue-600 text-white px-4 py-2 rounded-lg"&gt;กดเลย&lt;/button&gt;
+&lt;/div&gt;</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 1.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <p class="lab-hint">💡 พิมพ์แล้วรันอัตโนมัติ — ลองเปลี่ยนเลขสเกลเช่น <code>p-2</code> → <code>p-8</code> แล้วดูระยะเปลี่ยนตาม</p>
+          <script type="text/plain" class="lab-solution-src">&lt;div class="max-w-sm bg-white shadow-lg rounded-2xl p-6"&gt;
+  &lt;h2 class="text-xl font-bold text-blue-600"&gt;การ์ดของฉัน&lt;/h2&gt;
+  &lt;p class="text-gray-600 mt-2"&gt;การ์ดที่ตกแต่งด้วย utility class ล้วน ๆ&lt;/p&gt;
+  &lt;button class="mt-4 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700"&gt;กดเลย&lt;/button&gt;
+&lt;/div&gt;</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 1</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "แนวคิด utility-first ต่างจาก CSS แบบเดิมอย่างไร?",
+              "options": ["ต้องตั้งชื่อ class เองเสมอ", "ประกอบสไตล์จาก class สำเร็จรูปตรงใน HTML", "เขียนสไตล์ในไฟล์ .css เท่านั้น", "ใช้สีได้สีเดียว"],
+              "answer": 1,
+              "explain": "utility-first ใส่ class ที่บอกสไตล์ตรงตัว (เช่น p-4, rounded-lg) ลงใน markup โดยไม่ต้องตั้งชื่อและเขียน CSS แยก"
+            },
+            {
+              "q": "<code>p-4</code> ใน Tailwind หมายถึงอะไร?",
+              "options": ["margin 4px", "padding 4 หน่วยตามสเกล", "ความกว้าง 4rem", "ขนาดตัวอักษร 4"],
+              "answer": 1,
+              "explain": "p = padding และเลขคือขั้นในสเกล (4 = 1rem โดยปกติ) ทุกค่าอิงสเกลมาตรฐานให้สม่ำเสมอ"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 2 ================= -->
+      <section class="lesson" id="l2">
+        <div class="lesson-head">
+          <span class="lesson-num">2</span>
+          <h2>Spacing, Typography &amp; Color</h2>
+          <span class="tag">พื้นฐาน</span>
+        </div>
+
+        <p>กลุ่ม class ที่ใช้บ่อยสุด: <strong>spacing</strong> (<code>m</code> margin / <code>p</code> padding + ทิศทาง <code>t r b l x y</code>), <strong>typography</strong> (<code>text-sm..text-3xl</code>, <code>font-bold</code>, <code>leading-</code>, <code>text-center</code>), และ <strong>color</strong> (<code>text-</code>, <code>bg-</code>, <code>border-</code> + ชื่อสี + เฉด 50–950)</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">html</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="html">&lt;p class="mt-4 mb-2 px-3 text-center"&gt;
+  ระยะบน 4 · ล่าง 2 · ข้าง 3 · กึ่งกลาง
+&lt;/p&gt;
+
+&lt;h1 class="text-3xl font-extrabold text-slate-800
+           leading-tight"&gt;
+  หัวข้อใหญ่ ตัวหนาพิเศษ
+&lt;/h1&gt;
+
+&lt;span class="bg-emerald-100 text-emerald-700
+             px-2 py-1 rounded-full text-sm"&gt;
+  ป้ายสถานะ
+&lt;/span&gt;</code></pre>
+        </div>
+
+        <div class="lab" data-mode="tailwind">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 2.1 — แต่งข้อความและระยะ</span>
+            <span class="lab-mode">TAILWIND</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① รันดูผล ② ทำให้ป้าย <code>&lt;span&gt;</code> เป็น "pill": พื้นเขียวอ่อน <code>bg-emerald-100</code> ตัวหนังสือเขียวเข้ม <code>text-emerald-700</code> มุมกลมเต็ม <code>rounded-full</code> ระยะใน <code>px-3 py-1</code> ③ เพิ่มระยะห่างระหว่างหัวข้อกับย่อหน้าด้วย <code>mt-3</code></p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">&lt;div class="p-4"&gt;
+  &lt;h2 class="text-2xl font-bold text-slate-800"&gt;สวัสดี Tailwind&lt;/h2&gt;
+  &lt;p class="text-slate-600"&gt;ย่อหน้าที่มีระยะและสีอ่านสบาย&lt;/p&gt;
+  &lt;span class=""&gt;ใหม่&lt;/span&gt;
+&lt;/div&gt;</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 2.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <p class="lab-hint">💡 สเกลสีมีเฉด 50 (อ่อนสุด) ถึง 950 (เข้มสุด) — คู่ <code>bg-100</code> + <code>text-700</code> มักอ่านสบายบนป้าย</p>
+          <script type="text/plain" class="lab-solution-src">&lt;div class="p-4"&gt;
+  &lt;h2 class="text-2xl font-bold text-slate-800"&gt;สวัสดี Tailwind&lt;/h2&gt;
+  &lt;p class="text-slate-600 mt-3"&gt;ย่อหน้าที่มีระยะและสีอ่านสบาย&lt;/p&gt;
+  &lt;span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-sm"&gt;ใหม่&lt;/span&gt;
+&lt;/div&gt;</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 2</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "<code>px-3 py-1</code> หมายถึงอะไร?",
+              "options": ["padding ข้าง 3 บน/ล่าง 1", "margin ทุกด้าน 3", "ความกว้าง 3 สูง 1", "ขนาดตัวอักษร 3"],
+              "answer": 0,
+              "explain": "px = padding แกน x (ซ้าย-ขวา), py = padding แกน y (บน-ล่าง)"
+            },
+            {
+              "q": "class ใดทำให้มุมโค้งเป็นทรงกลมเต็ม (เหมาะทำ pill/ป้าย)?",
+              "options": ["rounded-sm", "rounded-full", "rounded-none", "circle"],
+              "answer": 1,
+              "explain": "rounded-full ให้ border-radius มากจนปลายโค้งกลมเต็ม เหมาะกับป้ายและปุ่มทรง pill"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 3 ================= -->
+      <section class="lesson" id="l3">
+        <div class="lesson-head">
+          <span class="lesson-num">3</span>
+          <h2>Flexbox &amp; Grid แบบ Tailwind</h2>
+          <span class="tag">สำคัญ</span>
+        </div>
+
+        <p>จัดเลย์เอาต์โดยไม่ต้องเขียน CSS เอง: <code>flex</code> เปิด flexbox, <code>items-center</code> จัดกึ่งกลางแกนขวาง, <code>justify-between</code> ดันหัว-ท้าย, <code>gap-4</code> ระยะห่างระหว่างลูก; ส่วน grid ใช้ <code>grid grid-cols-3 gap-4</code></p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">html</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="html">&lt;!-- แถว: โลโก้ซ้าย เมนูขวา กึ่งกลางแนวตั้ง --&gt;
+&lt;div class="flex items-center justify-between gap-4"&gt;
+  &lt;span&gt;LOGO&lt;/span&gt;
+  &lt;nav class="flex gap-3"&gt;
+    &lt;a href="#"&gt;หน้าแรก&lt;/a&gt;&lt;a href="#"&gt;เกี่ยวกับ&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/div&gt;
+
+&lt;!-- กริด 3 คอลัมน์ --&gt;
+&lt;div class="grid grid-cols-3 gap-4"&gt;
+  &lt;div class="p-4 bg-slate-100 rounded"&gt;1&lt;/div&gt;
+  &lt;div class="p-4 bg-slate-100 rounded"&gt;2&lt;/div&gt;
+  &lt;div class="p-4 bg-slate-100 rounded"&gt;3&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+
+        <div class="lab" data-mode="tailwind">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 3.1 — flex จัดแถว</span>
+            <span class="lab-mode">TAILWIND</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① รันดูผล (ตอนนี้กล่องเรียงชิดซ้ายติดกัน) ② เติม class ให้ <code>&lt;div&gt;</code> นอกสุดเป็น flex + จัดกึ่งกลางแนวตั้ง <code>items-center</code> + ดันหัวท้าย <code>justify-between</code> + ระยะ <code>gap-4</code> ③ ทำให้แต่ละกล่องลูก <code>flex-1</code> เพื่อขยายเท่ากัน</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">&lt;div class="p-4"&gt;
+  &lt;div class="bg-blue-500 text-white p-4 rounded"&gt;ซ้าย&lt;/div&gt;
+  &lt;div class="bg-blue-400 text-white p-4 rounded"&gt;กลาง&lt;/div&gt;
+  &lt;div class="bg-blue-300 text-white p-4 rounded"&gt;ขวา&lt;/div&gt;
+&lt;/div&gt;</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 3.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <p class="lab-hint">💡 <code>flex-1</code> ทำให้ลูกรับพื้นที่ว่างเท่ากัน — เหมาะทำคอลัมน์เท่ากันโดยไม่ต้องคำนวณ %</p>
+          <script type="text/plain" class="lab-solution-src">&lt;div class="p-4 flex items-center justify-between gap-4"&gt;
+  &lt;div class="flex-1 bg-blue-500 text-white p-4 rounded text-center"&gt;ซ้าย&lt;/div&gt;
+  &lt;div class="flex-1 bg-blue-400 text-white p-4 rounded text-center"&gt;กลาง&lt;/div&gt;
+  &lt;div class="flex-1 bg-blue-300 text-white p-4 rounded text-center"&gt;ขวา&lt;/div&gt;
+&lt;/div&gt;</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 3</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "class ใดใช้ดัน element ลูกไปหัวและท้ายของ flex container?",
+              "options": ["justify-center", "justify-between", "items-end", "flex-wrap"],
+              "answer": 1,
+              "explain": "justify-between จัดตามแกนหลักโดยดันตัวแรกไปต้น ตัวสุดท้ายไปท้าย ที่เหลือเว้นเท่ากัน"
+            },
+            {
+              "q": "<code>grid grid-cols-3</code> สร้างอะไร?",
+              "options": ["flex 3 แถว", "กริด 3 คอลัมน์", "ตาราง HTML", "3 เลเยอร์ซ้อนกัน"],
+              "answer": 1,
+              "explain": "grid-cols-3 กำหนดกริดให้มี 3 คอลัมน์ ลูกจะไหลลงช่องตามลำดับ"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 4 ================= -->
+      <section class="lesson" id="l4">
+        <div class="lesson-head">
+          <span class="lesson-num">4</span>
+          <h2>Responsive Design (sm md lg xl)</h2>
+          <span class="tag">สำคัญ</span>
+        </div>
+
+        <p>Tailwind ทำ responsive แบบ <strong>mobile-first</strong>: class เปล่า ๆ ใช้กับจอเล็ก, แล้วเติม "prefix ขนาดจอ" เพื่อ override เมื่อจอใหญ่ขึ้น — <code>sm:</code> (≥640px) <code>md:</code> (≥768px) <code>lg:</code> (≥1024px) <code>xl:</code> (≥1280px) เช่น <code>grid-cols-1 md:grid-cols-3</code> = 1 คอลัมน์บนมือถือ, 3 คอลัมน์ตั้งแต่ md ขึ้นไป</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">html</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="html">&lt;div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"&gt;
+  &lt;div class="p-4 bg-slate-100 rounded"&gt;การ์ด&lt;/div&gt;
+  &lt;div class="p-4 bg-slate-100 rounded"&gt;การ์ด&lt;/div&gt;
+  &lt;div class="p-4 bg-slate-100 rounded"&gt;การ์ด&lt;/div&gt;
+  &lt;div class="p-4 bg-slate-100 rounded"&gt;การ์ด&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;h1 class="text-2xl md:text-4xl lg:text-5xl"&gt;
+  ใหญ่ขึ้นตามจอ
+&lt;/h1&gt;</code></pre>
+        </div>
+
+        <div class="callout info"><span class="c-icon">✅</span><p>ใน Lab ให้ลอง "ย่อ/ขยายความกว้างของแผงผลลัพธ์" (ลากขอบหน้าต่าง) — จะเห็นจำนวนคอลัมน์เปลี่ยนตาม breakpoint จริง</p></div>
+
+        <div class="lab" data-mode="tailwind">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 4.1 — responsive grid</span>
+            <span class="lab-mode">TAILWIND</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① รันดูผล ② ทำให้กริดเป็น 1 คอลัมน์บนมือถือ, 2 คอลัมน์ตั้งแต่ <code>sm:</code>, 3 คอลัมน์ตั้งแต่ <code>lg:</code> ③ ทำให้หัวข้อ <code>text-xl</code> บนมือถือ แต่ <code>md:text-3xl</code> บนจอกลาง</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">&lt;div class="p-4"&gt;
+  &lt;h2 class="text-xl font-bold"&gt;แกลเลอรี&lt;/h2&gt;
+  &lt;div class="grid grid-cols-1 gap-3 mt-3"&gt;
+    &lt;div class="p-6 bg-indigo-100 rounded-lg text-center"&gt;1&lt;/div&gt;
+    &lt;div class="p-6 bg-indigo-100 rounded-lg text-center"&gt;2&lt;/div&gt;
+    &lt;div class="p-6 bg-indigo-100 rounded-lg text-center"&gt;3&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 4.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <p class="lab-hint">💡 จำว่า "mobile-first" — class ไม่มี prefix = จอเล็กสุด, prefix ใหญ่กว่าจะค่อย ๆ override เมื่อจอถึง breakpoint</p>
+          <script type="text/plain" class="lab-solution-src">&lt;div class="p-4"&gt;
+  &lt;h2 class="text-xl md:text-3xl font-bold"&gt;แกลเลอรี&lt;/h2&gt;
+  &lt;div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-3"&gt;
+    &lt;div class="p-6 bg-indigo-100 rounded-lg text-center"&gt;1&lt;/div&gt;
+    &lt;div class="p-6 bg-indigo-100 rounded-lg text-center"&gt;2&lt;/div&gt;
+    &lt;div class="p-6 bg-indigo-100 rounded-lg text-center"&gt;3&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 4</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "Tailwind ออกแบบ responsive แบบใด?",
+              "options": ["desktop-first", "mobile-first (class เปล่า = จอเล็ก)", "ไม่รองรับ responsive", "สุ่มตามอุปกรณ์"],
+              "answer": 1,
+              "explain": "mobile-first: class ไม่มี prefix ใช้กับจอเล็ก แล้ว prefix sm/md/lg/xl ค่อย override เมื่อจอใหญ่ขึ้น"
+            },
+            {
+              "q": "<code>grid-cols-1 md:grid-cols-3</code> ให้ผลอย่างไร?",
+              "options": ["3 คอลัมน์ตลอด", "1 คอลัมน์บนจอเล็ก, 3 คอลัมน์ตั้งแต่ md ขึ้นไป", "1 คอลัมน์บน md", "error"],
+              "answer": 1,
+              "explain": "ค่าเริ่มต้น 1 คอลัมน์ และเมื่อความกว้างถึง md (≥768px) จึงเปลี่ยนเป็น 3 คอลัมน์"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 5 ================= -->
+      <section class="lesson" id="l5">
+        <div class="lesson-head">
+          <span class="lesson-num">5</span>
+          <h2>State Modifiers (hover, focus, dark, group)</h2>
+          <span class="tag">กลาง</span>
+        </div>
+
+        <p>เติม "สถานะ" นำหน้า class ได้เลย: <code>hover:bg-blue-700</code> (เมื่อชี้), <code>focus:ring-2</code> (เมื่อโฟกัส), <code>dark:bg-slate-800</code> (เมื่อโหมดมืด), และ <code>group</code> + <code>group-hover:</code> เพื่อให้ลูกตอบสนองเมื่อ "พ่อ" ถูก hover</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">html</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="html">&lt;button class="bg-blue-600 hover:bg-blue-700
+               focus:ring-2 focus:ring-blue-300
+               text-white px-4 py-2 rounded-lg
+               transition"&gt;
+  ชี้แล้วเข้มขึ้น + โฟกัสมีวง
+&lt;/button&gt;
+
+&lt;!-- group: ลูกเปลี่ยนตามพ่อ --&gt;
+&lt;a class="group flex items-center gap-2 p-3 rounded-lg
+          hover:bg-slate-100"&gt;
+  &lt;span class="group-hover:translate-x-1 transition"&gt;→&lt;/span&gt;
+  &lt;span&gt;รายการที่ขยับเมื่อชี้ทั้งแถว&lt;/span&gt;
+&lt;/a&gt;</code></pre>
+        </div>
+
+        <div class="lab" data-mode="tailwind">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 5.1 — hover &amp; group</span>
+            <span class="lab-mode">TAILWIND</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① รันแล้วลอง "ชี้" ที่ปุ่มและการ์ด ② เติม <code>hover:bg-emerald-600</code> + <code>transition</code> ให้ปุ่ม ③ ทำให้ลูกศรในการ์ดขยับขวาเมื่อชี้ทั้งแถว ด้วย <code>group</code> ที่พ่อ + <code>group-hover:translate-x-1</code> ที่ลูกศร</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">&lt;div class="p-4 space-y-3"&gt;
+  &lt;button class="bg-emerald-500 text-white px-4 py-2 rounded-lg"&gt;
+    ชี้ฉันสิ
+  &lt;/button&gt;
+
+  &lt;a class="flex items-center gap-2 p-3 rounded-lg border"&gt;
+    &lt;span&gt;→&lt;/span&gt;
+    &lt;span&gt;ชี้ทั้งแถวแล้วลูกศรควรขยับ&lt;/span&gt;
+  &lt;/a&gt;
+&lt;/div&gt;</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 5.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <p class="lab-hint">💡 <code>transition</code> ทำให้การเปลี่ยนสี/ตำแหน่ง "นุ่ม" ไม่กระตุก — ควรใส่คู่กับ hover เสมอ</p>
+          <script type="text/plain" class="lab-solution-src">&lt;div class="p-4 space-y-3"&gt;
+  &lt;button class="bg-emerald-500 hover:bg-emerald-600 transition text-white px-4 py-2 rounded-lg"&gt;
+    ชี้ฉันสิ
+  &lt;/button&gt;
+
+  &lt;a class="group flex items-center gap-2 p-3 rounded-lg border hover:bg-slate-50 transition"&gt;
+    &lt;span class="group-hover:translate-x-1 transition"&gt;→&lt;/span&gt;
+    &lt;span&gt;ชี้ทั้งแถวแล้วลูกศรควรขยับ&lt;/span&gt;
+  &lt;/a&gt;
+&lt;/div&gt;</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 5</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "<code>dark:bg-slate-800</code> ทำงานเมื่อใด?",
+              "options": ["ตลอดเวลา", "เมื่อเปิดโหมดมืด (dark)", "เมื่อ hover", "เมื่อโฟกัส"],
+              "answer": 1,
+              "explain": "prefix dark: ใช้สไตล์นั้นเมื่ออยู่ในโหมดมืด (ตาม class/การตั้งค่า dark mode)"
+            },
+            {
+              "q": "เทคนิค <code>group</code> + <code>group-hover:</code> ใช้ทำอะไร?",
+              "options": ["จัดกลุ่มสี", "ให้ element ลูกตอบสนองเมื่อพ่อถูก hover", "สร้าง grid", "โหลดฟอนต์"],
+              "answer": 1,
+              "explain": "group วางที่พ่อ group-hover: วางที่ลูก ทำให้ลูกเปลี่ยนตามสถานะ hover ของพ่อทั้งก้อน"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 6 ================= -->
+      <section class="lesson" id="l6">
+        <div class="lesson-head">
+          <span class="lesson-num">6</span>
+          <h2>Custom Config &amp; @apply</h2>
+          <span class="tag">กลาง</span>
+        </div>
+
+        <p>เมื่อใช้จริงคุณปรับ Tailwind ได้ผ่าน <code>tailwind.config.js</code> — เพิ่มสี/ฟอนต์/สเกลของแบรนด์, เปิด <code>darkMode: 'class'</code> ฯลฯ และถ้าอยาก "รวม utility หลายตัวเป็นชื่อเดียว" (เช่น ปุ่มที่ใช้ซ้ำ) ใช้ <code>@apply</code> ในไฟล์ CSS ได้</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">// tailwind.config.js
+module.exports = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: { brand: '#0e9384' },
+      fontFamily: { thai: ['Prompt', 'sans-serif'] },
+    },
+  },
+};</code></pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">css</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="css">/* รวม utility เป็น class เดียวด้วย @apply */
+.btn-brand {
+  @apply bg-brand text-white font-thai px-4 py-2 rounded-lg
+         hover:opacity-90 transition;
+}</code></pre>
+        </div>
+
+        <div class="callout warn"><span class="c-icon">⚠️</span><p>อย่า <code>@apply</code> พร่ำเพรื่อ — จุดเด่นของ Tailwind คือเห็นสไตล์ทั้งหมดใน markup ถ้ารวมมากเกินไปจะกลับไปสู่ปัญหา "ตั้งชื่อ class" แบบเดิม ใช้ @apply เฉพาะ component ที่ซ้ำจริง ๆ เช่น ปุ่ม/อินพุต</p></div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 6</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "<code>@apply</code> ใช้ทำอะไร?",
+              "options": ["โหลดฟอนต์", "รวม utility หลายตัวเข้าเป็น class เดียวใน CSS", "ลบ class ทั้งหมด", "เชื่อมต่อ API"],
+              "answer": 1,
+              "explain": "@apply ให้คุณประกอบ utility เป็น class ชื่อเดียวได้ เหมาะกับ component ที่ใช้ซ้ำ เช่น ปุ่ม"
+            },
+            {
+              "q": "การตั้ง <code>darkMode: 'class'</code> หมายความว่าอย่างไร?",
+              "options": ["โหมดมืดทำงานตาม class ที่เราสลับเอง", "โหมดมืดปิดถาวร", "ใช้สีเดียว", "ไม่มีผล"],
+              "answer": 0,
+              "explain": "darkMode: 'class' ให้ dark: ทำงานเมื่อมี class (เช่น dark) อยู่ที่ root — เราจึงสลับโหมดมืดเองได้"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 7 ================= -->
+      <section class="lesson" id="l7">
+        <div class="lesson-head">
+          <span class="lesson-num">7</span>
+          <h2>Workshop: Responsive Landing Page</h2>
+          <span class="tag">โปรเจกต์</span>
+        </div>
+
+        <p>รวมทุกบท: ประกอบ "ส่วนหัว (hero)" ที่ responsive — หัวข้อใหญ่บนจอเดสก์ท็อป, เรียงคอลัมน์เดียวบนมือถือ, ปุ่มมี hover, และการ์ดฟีเจอร์แบบ grid ที่ปรับคอลัมน์ตามจอ ลองเติม class ให้ครบแล้วลากความกว้างแผงผลลัพธ์ดู</p>
+
+        <div class="lab" data-mode="tailwind">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 7.1 — hero + feature grid</span>
+            <span class="lab-mode">TAILWIND</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① รันดูผล ② ทำให้ hero เป็น <code>flex flex-col md:flex-row</code> + <code>items-center gap-6</code> ③ ทำให้กริดฟีเจอร์เป็น <code>grid-cols-1 sm:grid-cols-3 gap-4</code> ④ เติม hover ให้ปุ่ม CTA และ <code>hover:shadow-lg transition</code> ให้การ์ด</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">&lt;div class="p-6"&gt;
+  &lt;section class=""&gt;
+    &lt;div&gt;
+      &lt;h1 class="text-3xl md:text-5xl font-extrabold text-slate-800"&gt;
+        สร้างเว็บเร็วด้วย Tailwind
+      &lt;/h1&gt;
+      &lt;p class="mt-3 text-slate-600"&gt;ประกอบ UI จาก utility class ได้ทันที&lt;/p&gt;
+      &lt;button class="mt-4 bg-indigo-600 text-white px-5 py-2.5 rounded-lg"&gt;
+        เริ่มเลย
+      &lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="bg-indigo-100 rounded-2xl p-8 text-center"&gt;🎨&lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;div class="grid grid-cols-1 gap-4 mt-8"&gt;
+    &lt;div class="p-5 bg-white border rounded-xl"&gt;⚡ เร็ว&lt;/div&gt;
+    &lt;div class="p-5 bg-white border rounded-xl"&gt;📱 Responsive&lt;/div&gt;
+    &lt;div class="p-5 bg-white border rounded-xl"&gt;🎯 สม่ำเสมอ&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 7.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <p class="lab-hint">💡 เคล็ดลับ: เริ่มจาก layout (flex/grid) ก่อน → ตามด้วย spacing → สี/typography → สุดท้าย state (hover/dark) จะประกอบได้เร็ว</p>
+          <script type="text/plain" class="lab-solution-src">&lt;div class="p-6"&gt;
+  &lt;section class="flex flex-col md:flex-row items-center gap-6"&gt;
+    &lt;div&gt;
+      &lt;h1 class="text-3xl md:text-5xl font-extrabold text-slate-800"&gt;
+        สร้างเว็บเร็วด้วย Tailwind
+      &lt;/h1&gt;
+      &lt;p class="mt-3 text-slate-600"&gt;ประกอบ UI จาก utility class ได้ทันที&lt;/p&gt;
+      &lt;button class="mt-4 bg-indigo-600 hover:bg-indigo-700 transition text-white px-5 py-2.5 rounded-lg"&gt;
+        เริ่มเลย
+      &lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="bg-indigo-100 rounded-2xl p-8 text-center text-4xl"&gt;🎨&lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8"&gt;
+    &lt;div class="p-5 bg-white border rounded-xl hover:shadow-lg transition"&gt;⚡ เร็ว&lt;/div&gt;
+    &lt;div class="p-5 bg-white border rounded-xl hover:shadow-lg transition"&gt;📱 Responsive&lt;/div&gt;
+    &lt;div class="p-5 bg-white border rounded-xl hover:shadow-lg transition"&gt;🎯 สม่ำเสมอ&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 7</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "ลำดับการประกอบ UI ด้วย Tailwind ที่แนะนำคือข้อใด?",
+              "options": ["สี → layout → state", "layout (flex/grid) → spacing → สี/typography → state", "state → สี → layout", "สุ่มได้เลย"],
+              "answer": 1,
+              "explain": "เริ่มจากโครง (flex/grid) ก่อน แล้วเติมระยะ สี/ตัวอักษร และปิดท้ายด้วย state จะประกอบได้เป็นระบบ"
+            },
+            {
+              "q": "ทำไมควรใส่ <code>transition</code> คู่กับ hover?",
+              "options": ["เพื่อให้โหลดเร็ว", "ให้การเปลี่ยนสถานะนุ่มไม่กระตุก", "เพื่อเปิด dark mode", "ไม่มีผล"],
+              "answer": 1,
+              "explain": "transition ทำให้การเปลี่ยนสี/เงา/ตำแหน่งค่อยเป็นค่อยไป ดูเป็นมืออาชีพกว่าการเปลี่ยนทันที"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <div class="pager">
+        <a href="ts-course.html"><small>← ก่อนหน้า</small><b>TypeScript</b></a>
+        <a class="next" href="next-course.html"><small>ถัดไป →</small><b>Next.js — Full-stack React</b></a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© <span id="year">2569</span> LearnWeb — <span class="credit"><span class="credit-label">สร้างจาก AI โดย</span><a class="gh-badge" href="https://github.com/WichayaR" target="_blank" rel="noopener" aria-label="GitHub ของ WichayaR"><svg class="gh-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>WichayaR</a></span></span></span>
+        <span><a href="next-course.html">ไปบทถัดไป →</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="to-top" aria-label="กลับขึ้นด้านบน">↑</button>
+
+  <script src="js/main.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/playground.js"></script>
+</body>
+</html>

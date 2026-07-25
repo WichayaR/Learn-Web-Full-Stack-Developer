@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Git &amp; GitHub — LearnWeb เรียนเขียนเว็บภาษาไทย</title>
+  <meta name="description" content="เรียน Git และ GitHub ภาษาไทย 8 บท พร้อม terminal จำลองฝึกคำสั่งจริงในเบราว์เซอร์ และพา deploy เว็บขึ้น GitHub Pages">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem('learnweb-theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+</head>
+<body class="t-git" data-page="git">
+
+  <div id="read-progress"></div>
+
+  <nav class="navbar">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>LearnWeb<small>HTML • CSS • JS</small></span>
+      </a>
+            <div class="nav-actions">
+        <a class="nav-cta" href="html-course.html">🚀 เริ่มเรียน</a>
+
+        <button id="theme-toggle" class="theme-switch" role="switch" aria-checked="false" aria-label="สลับโหมดสว่าง/มืด">
+          <span class="ts-track">
+            <span class="ts-knob">
+              <svg class="ts-k-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22"/><line x1="4.9" y1="4.9" x2="6.7" y2="6.7"/><line x1="17.3" y1="17.3" x2="19.1" y2="19.1"/><line x1="2" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22" y2="12"/><line x1="4.9" y1="19.1" x2="6.7" y2="17.3"/><line x1="17.3" y1="6.7" x2="19.1" y2="4.9"/></g></svg>
+              <svg class="ts-k-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            </span>
+          </span>
+        </button>
+        <button id="menu-toggle" class="icon-btn" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <span class="crumb">🏠 <a href="index.html">หน้าแรก</a> → Git &amp; GitHub</span>
+      <h1><span class="logo-badge">🔀</span> Git &amp; GitHub</h1>
+      <p class="desc">Git คือ<strong>เครื่องมือที่นักพัฒนาทุกคนต้องใช้</strong> — ระบบบันทึกประวัติโค้ดทุกเวอร์ชัน ย้อนเวลาได้ ทำงานเป็นทีมได้ และบทสุดท้ายจะพาคุณเอาเว็บ LearnWeb นี้ขึ้นอินเทอร์เน็ตจริงผ่าน GitHub Pages ฟรี!</p>
+    </div>
+  </header>
+
+  <div class="container course-layout">
+
+    <aside class="toc">
+      <div class="toc-title">สารบัญ (8 บท)</div>
+      <ul>
+        <li><a href="#l1"><span class="n">01</span> Version control คืออะไร</a></li>
+        <li><a href="#l2"><span class="n">02</span> Repository และ commit แรก</a></li>
+        <li><a href="#l3"><span class="n">03</span> ประวัติและย้อนกลับ</a></li>
+        <li><a href="#l4"><span class="n">04</span> Branch และ merge</a></li>
+        <li><a href="#l5"><span class="n">05</span> GitHub และ remote</a></li>
+        <li><a href="#l6"><span class="n">06</span> Fork และ Pull Request</a></li>
+        <li><a href="#l7"><span class="n">07</span> Deploy ด้วย GitHub Pages</a></li>
+        <li><a href="#l8"><span class="n">08</span> นิสัยแบบมืออาชีพ</a></li>
+      </ul>
+    </aside>
+
+    <main>
+
+      <!-- ================= บทที่ 1 ================= -->
+      <section class="lesson" id="l1">
+        <div class="lesson-head">
+          <span class="lesson-num">1</span>
+          <h2>Version Control — เครื่องย้อนเวลาของโค้ด</h2>
+          <span class="tag">พื้นฐานมาก</span>
+        </div>
+
+        <p>เคยเป็นไหม? ไฟล์ <code>report_final.docx</code> → <code>report_final_real.docx</code> → <code>report_final_real_แก้ไขครั้งสุดท้ายจริงๆ.docx</code> 😅 — <strong>version control</strong> คือระบบที่แก้ปัญหานี้แบบมืออาชีพ: บันทึก "ภาพถ่าย" (snapshot) ของโค้ดทุกครั้งที่สั่ง พร้อมข้อความกำกับ ย้อนกลับไปเวอร์ชันไหนก็ได้ตลอดกาล</p>
+
+        <p><strong>Git</strong> คือโปรแกรม version control ยอดนิยมที่สุดในโลก (สร้างโดยผู้สร้าง Linux!) ทำงานบนเครื่องคุณ ส่วน <strong>GitHub</strong> คือเว็บไซต์ที่เก็บโค้ด Git ไว้บนคลาวด์ให้แชร์กับคนอื่น — <em>Git ≠ GitHub</em> เหมือน "วิดีโอ" ≠ "YouTube"</p>
+
+        <h3>ติดตั้ง Git</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">terminal</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code># 1) ดาวน์โหลดจาก https://git-scm.com (Windows/Mac/Linux) ติดตั้งตามค่าเริ่มต้น
+# 2) เปิด Terminal (หรือ Git Bash บน Windows) แล้วเช็ค:
+git --version        # ต้องขึ้น git version 2.xx.x
+
+# 3) แนะนำตัวกับ Git (ทำครั้งเดียว ใช้กับทุกโปรเจกต์)
+git config --global user.name "Wichaya R"
+git config --global user.email "you@example.com"</code></pre>
+        </div>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p>ถ้าใช้ <strong>VS Code</strong> จะมี Git ในตัวที่แท็บ Source Control (ไอคอนกิ่งไม้) — แต่หลักสูตรนี้จะสอนผ่านคำสั่งใน terminal เพราะเข้าใจกลไกจริง และใช้ได้ทุกที่ตลอดชีวิต</p></div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 1</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "Git กับ GitHub ต่างกันอย่างไร?",
+              "options": ["ไม่ต่างกัน เป็นตัวเดียวกัน", "Git คือโปรแกรมบนเครื่องเรา, GitHub คือเว็บฝากโค้ด Git บนคลาวด์", "Git สำหรับมือใหม่, GitHub สำหรับมืออาชีพ", "Git ใช้กับ Python เท่านั้น"],
+              "answer": 1,
+              "explain": "Git = เครื่องมือ, GitHub = บริการโฮสต์โค้ด Git (มีเจ้าอื่นด้วย เช่น GitLab, Bitbucket)"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 2 ================= -->
+      <section class="lesson" id="l2">
+        <div class="lesson-head">
+          <span class="lesson-num">2</span>
+          <h2>Repository และ commit แรก</h2>
+          <span class="tag">พื้นฐานมาก • มี Lab</span>
+        </div>
+
+        <p><strong>Repository (repo)</strong> คือโฟลเดอร์ที่ Git จับตามอง — ทุกไฟล์ข้างในถูกบันทึกประวัติได้ กลไกสำคัญคือ <strong>3 เขตแดน</strong> ที่ไฟล์เดินทางผ่าน:</p>
+        <div class="diagram">
+          <div class="d-box">Working Directory<small>โฟลเดอร์ที่คุณแก้ไฟล์</small></div>
+          <div class="d-arrow">→<small>git add</small></div>
+          <div class="d-box">Staging Area<small>ของที่จะ commit</small></div>
+          <div class="d-arrow">→<small>git commit</small></div>
+          <div class="d-box">Repository<small>ประวัติถาวร</small></div>
+        </div>
+        <p>ทำไมต้องมี staging? เพื่อให้คุณ<strong>เลือกได้</strong>ว่าจะบันทึกการเปลี่ยนแปลงไหนบ้างใน commit นี้ (แก้ 5 ไฟล์ แต่ commit แค่ 2 ไฟล์ที่เกี่ยวข้องกัน)</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">terminal</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code>cd my-site                  # เข้าโฟลเดอร์โปรเจกต์
+git init                    # เสกโฟลเดอร์นี้ให้ Git ดูแล (สร้างโฟลเดอร์ซ่อน .git)
+
+git status                  # ดูสถานะ: ไฟล์ไหนใหม่/แก้/พร้อม commit
+git add index.html          # ส่งไฟล์ขึ้น staging (git add . = ทุกไฟล์)
+git commit -m "สร้างหน้าแรก"  # บันทึก snapshot พร้อมข้อความ
+
+git log                     # ย้อนดูประวัติ commit ทั้งหมด</code></pre>
+        </div>
+
+        <div class="callout warn"><span class="c-icon">⚠️</span><p>ข้อความ commit ที่ดีเขียนเป็น<strong>ประโยคบอกสิ่งที่ทำ</strong> เช่น "เพิ่มฟอร์มติดต่อ" ไม่ใช่ "แก้" หรือ "asdf" — ตัวคุณในอีก 3 เดือนข้างหน้าจะขอบคุณ</p></div>
+
+        <h3>🎮 ฝึกใน terminal จำลอง — ภารกิจที่ 1</h3>
+        <p>terminal ด้านล่างจำลอง Git ให้ฝึกได้ทันที (คำสั่ง <code>edit</code> = จำลองการพิมพ์แก้ไฟล์ใน editor):</p>
+
+        <div class="terminal-sim">
+          <script type="application/json" class="sim-scenario">
+          {
+            "title": "ภารกิจที่ 1: commit แรกในชีวิต",
+            "intro": "ในโฟลเดอร์มีไฟล์ 2 ไฟล์: index.html และ style.css — จงเสกโฟลเดอร์นี้ให้เป็น Git repository แล้วบันทึก commit แรก!",
+            "startFiles": { "index.html": "<h1>เว็บของฉัน</h1>", "style.css": "body { margin: 0; }" },
+            "tasks": [
+              { "desc": "สร้าง repository ด้วย git init", "check": "inited" },
+              { "desc": "ส่งไฟล์ทั้งหมดขึ้น staging (git add .)", "check": "staged>=2" },
+              { "desc": "บันทึก commit แรก (git commit -m \"...\")", "check": "commits>=1" },
+              { "desc": "ตรวจสอบว่าสะอาด (git status → working tree clean)", "check": "noChanges" }
+            ],
+            "hint": "ลำดับคาถา: git init → git add . → git commit -m \"ข้อความ\" → git status"
+          }
+          </script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 2</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "คำสั่งใดส่งไฟล์จาก working directory ขึ้น staging?",
+              "options": ["git commit", "git add", "git push", "git save"],
+              "answer": 1,
+              "explain": "add = เตรียมของ, commit = บันทึกจริง — สองขั้นตอนนี้แยกกันเสมอ"
+            },
+            {
+              "q": "staging area มีไว้ทำไม?",
+              "options": ["เก็บไฟล์สำรองกรณีคอมพัง", "ให้เลือกได้ว่าจะบันทึกการเปลี่ยนแปลงไหนบ้างใน commit นี้", "เร่งความเร็ว commit", "บังคับโดย GitHub"],
+              "answer": 1,
+              "explain": "แก้ 5 ไฟล์ แต่ commit เฉพาะ 2 ไฟล์ที่เกี่ยวข้องกันได้ — commit เล็กและตรงประเด็นคือหัวใจของ Git"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 3 ================= -->
+      <section class="lesson" id="l3">
+        <div class="lesson-head">
+          <span class="lesson-num">3</span>
+          <h2>ดูประวัติ ย้อนกลับ และ .gitignore</h2>
+          <span class="tag">พื้นฐาน • มี Lab</span>
+        </div>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">terminal</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code>git log --oneline          # ประวัติแบบย่อ (1 commit ต่อ 1 บรรทัด)
+git diff                   # ดูว่า "แก้บรรทัดไหนบ้าง" ตั้งแต่ commit ล่าสุด
+
+git restore index.html     # ทิ้งการแก้ไขในไฟล์นี้ (ย้อนกลับเป็นเวอร์ชัน commit)
+git restore --staged .     # เอาไฟล์ลงจาก staging (ไม่ทิ้งการแก้ไข)
+
+git reset --soft HEAD~1    # ย้อน commit ล่าสุด แต่เก็บการแก้ไขไว้ (ปลอดภัย)
+git reset --hard HEAD~1    # ย้อนแล้ว "ทิ้งทุกอย่าง" (ระวัง! กู้ยาก)
+
+git revert a1b2c3d         # สร้าง commit ใหม่ที่ "หักล้าง" commit เก่า (ปลอดภัยสำหรับงานทีม)</code></pre>
+        </div>
+
+        <h3>.gitignore — ไฟล์ที่ไม่ควรถูกบันทึก</h3>
+        <p>สร้างไฟล์ชื่อ <code>.gitignore</code> ไว้ในโปรเจกต์ แล้ว Git จะเมินไฟล์ที่ระบุ:</p>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">gitignore</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code>node_modules/        # โฟลเดอร์ library ขนาดยักษ์ (ติดตั้งใหม่ได้)
+.env                 # ไฟล์ความลับ (รหัสผ่าน, API key) ห้ามขึ้น GitHub เด็ดขาด!
+*.log                # ไฟล์ log ทุกนามสกุล
+.DS_Store            # ไฟล์ระบบของ macOS</code></pre>
+        </div>
+
+        <h3>🎮 ภารกิจที่ 2: แก้ไขและตรวจดู</h3>
+        <div class="terminal-sim">
+          <script type="application/json" class="sim-scenario">
+          {
+            "title": "ภารกิจที่ 2: แก้ไข ตรวจดู บันทึก",
+            "intro": "repo นี้มี 1 commit แล้ว — ลองแก้ index.html, ตรวจด้วย status/diff, แล้วบันทึกเป็น commit ที่ 2 และดูประวัติด้วย git log",
+            "startFiles": { "index.html": "<h1>เว็บของฉัน</h1>", "style.css": "body { margin: 0; }" },
+            "preCommits": [ { "msg": "สร้างหน้าแรก" } ],
+            "tasks": [
+              { "desc": "แก้ไข index.html (edit index.html <h1>เวอร์ชันใหม่</h1>)", "check": "modified:index.html" },
+              { "desc": "ตรวจดูการเปลี่ยนแปลง (git status หรือ git diff)", "check": "inspected" },
+              { "desc": "บันทึกเป็น commit ที่ 2", "check": "commits>=2" },
+              { "desc": "working tree สะอาด", "check": "noChanges" }
+            ],
+            "hint": "edit index.html <h1>เวอร์ชันใหม่</h1> → git status → git add . → git commit -m \"...\" → git log"
+          }
+          </script>
+        </div>
+        <p class="lab-hint">💡 ขั้น "ตรวจดูการเปลี่ยนแปลง" นับว่าใช้ <code>git status</code>, <code>git diff</code> หรือ <code>git log</code> ตัวใดตัวหนึ่ง — ลองใช้ให้ครบทั้งสามเพื่อดูว่าแต่ละตัวเล่าเรื่องต่างกันอย่างไร!</p>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 3</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "เผลอแก้ไฟล์พัง อยากทิ้งการแก้ไขกลับเป็นเวอร์ชัน commit ล่าสุด ใช้คำสั่งใด?",
+              "options": ["git restore <ไฟล์>", "git delete <ไฟล์>", "git undo <ไฟล์>", "ลบโฟลเดอร์ .git"],
+              "answer": 0,
+              "explain": "git restore <ไฟล์> คืนไฟล์กลับเป็นเวอร์ชัน commit ล่าสุด — หนึ่งในคำสั่งที่ช่วยชีวิตบ่อยที่สุด"
+            },
+            {
+              "q": "ทำไมไฟล์ <code>.env</code> (เก็บ API key) ต้องอยู่ใน .gitignore?",
+              "options": ["ทำให้เว็บช้า", "ถ้า push ขึ้น GitHub ใครก็เห็นความลับของคุณได้ (และกู้กลับไม่ได้ง่าย ๆ)", "Git ไม่รองรับไฟล์นี้", "GitHub ห้ามไฟล์ทุกชนิด"],
+              "answer": 1,
+              "explain": "โค้ด public = ความลับ public — บอทบน GitHub สแกนหา API key ตลอด 24 ชม. เผลอpushครั้งเดียวอาจโดนเอาไปใช้จนบิลล์มหาศาล"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 4 ================= -->
+      <section class="lesson" id="l4">
+        <div class="lesson-head">
+          <span class="lesson-num">4</span>
+          <h2>Branch — จักรวาลคู่ขนานของโค้ด</h2>
+          <span class="tag">พื้นฐาน • สำคัญมาก • มี Lab</span>
+        </div>
+
+        <p><strong>Branch (กิ่ง)</strong> คือการแยกสายการพัฒนาออกไปทำฟีเจอร์/แก้บั๊ก โดย<strong>ไม่กระทบสายหลัก</strong> — เสร็จแล้วค่อยรวมกลับ เหมือนสร้างจักรวาลคู่ขนานแล้วรวมไทม์ไลน์</p>
+        <div class="diagram">
+          <div class="d-box">main<small>สายหลัก (เสถียร)</small></div>
+          <div class="d-arrow">→<small>แตกกิ่ง</small></div>
+          <div class="d-box">feature/login<small>ทำฟีเจอร์ใหม่</small></div>
+          <div class="d-arrow">→<small>merge กลับ</small></div>
+          <div class="d-box">main<small>ได้ฟีเจอร์ใหม่</small></div>
+        </div>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">terminal</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code>git branch                    # ดู branch ทั้งหมด (* = อยู่ตรงไหน)
+git switch -c feature/login   # สร้าง branch ใหม่แล้วสลับไป (c = create)
+# ...แก้โค้ด add commit บน branch นี้ได้ตามสบาย...
+git switch main               # กลับสายหลัก (โค้ดที่แก้บน branch จะ "หายไป" ชั่วคราว!)
+git merge feature/login       # รวมฟีเจอร์เข้า main
+git branch -d feature/login   # ลบ branch ที่ใช้เสร็จแล้ว</code></pre>
+        </div>
+
+        <h3>Conflict — เมื่อสองจักรวาลแก้บรรทัดเดียวกัน</h3>
+        <p>ถ้าทั้ง main และ branch แก้<strong>ไฟล์เดียวกัน บรรทัดเดียวกัน</strong> Git จะ merge ให้อัตโนมัติไม่ได้ ต้องเลือกเอง:</p>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">html</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="html">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+&lt;h1&gt;เวอร์ชันบน main&lt;/h1&gt;
+=======
+&lt;h1&gt;เวอร์ชันบน branch&lt;/h1&gt;
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/login</code></pre>
+        </div>
+        <p>เปิดไฟล์ → เลือก/รวมข้อความที่ต้องการ → ลบเครื่องหมาย → <code>git add</code> → <code>git commit</code> — จบ! (ในแบบจำลองด้านล่างใช้คำสั่ง <code>git resolve</code> แทนการแก้ไฟล์จริง)</p>
+
+        <h3>🎮 ภารกิจที่ 3: แตกกิ่งและรวมกิ่ง</h3>
+        <div class="terminal-sim">
+          <script type="application/json" class="sim-scenario">
+          {
+            "title": "ภารกิจที่ 3: branch + merge",
+            "intro": "สร้าง branch ชื่อ feature, สลับไปสร้างไฟล์ about.html แล้ว commit, กลับ main จะเห็นว่า about.html หายไป! (เพราะอยู่คนละจักรวาล) แล้ว merge รวมกลับ",
+            "startFiles": { "index.html": "<h1>เว็บของฉัน</h1>" },
+            "preCommits": [ { "msg": "สร้างหน้าแรก" } ],
+            "tasks": [
+              { "desc": "สร้างและสลับไป branch 'feature' (git switch -c feature)", "check": "on:feature" },
+              { "desc": "สร้าง about.html แล้ว commit บน branch นี้", "check": "commits>=2" },
+              { "desc": "สลับกลับ main (git switch main)", "check": "on:main" },
+              { "desc": "merge feature เข้า main", "check": "merged:feature" },
+              { "desc": "ตรวจสอบว่า about.html มาอยู่บน main แล้ว (ls)", "check": "hasFile:about.html" }
+            ],
+            "hint": "git switch -c feature → edit about.html <h2>เกี่ยวกับเรา</h2> → git add . → git commit -m \"...\" → git switch main → git merge feature"
+          }
+          </script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 4</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "ทำไมต้องสลับกลับ main ก่อน แล้วค่อย merge?",
+              "options": ["Git บังคับสุ่ม ๆ", "merge คือ \"เอา branch อื่นมารวมเข้า branch ที่เรายืนอยู่\" — จึงต้องยืนบน main ก่อน", "เพื่อประหยัดพื้นที่", "ไม่จำเป็น merge จากไหนก็ได้ผลเหมือนกัน"],
+              "answer": 1,
+              "explain": "merge รวม \"branch ที่ระบุ\" เข้า \"branch ปัจจุบัน\" — อยากให้ main ได้ของใหม่ ก็ต้องยืนบน main"
+            },
+            {
+              "q": "merge conflict เกิดขึ้นเมื่อไร?",
+              "options": ["เมื่อลืม push", "เมื่อสอง branch แก้ไฟล์เดียวกันบริเวณเดียวกัน Git ตัดสินใจแทนไม่ได้", "เมื่อใช้ Git คนละเวอร์ชัน", "เมื่อเน็ตหลุดระหว่าง merge"],
+              "answer": 1,
+              "explain": "Git รวมอัตโนมัติได้เกือบหมด ยกเว้นจุดที่ทั้งสองฝั่งแก้ซ้อนกัน — ตรงนั้นมนุษย์ต้องเลือกเอง"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 5 ================= -->
+      <section class="lesson" id="l5">
+        <div class="lesson-head">
+          <span class="lesson-num">5</span>
+          <h2>GitHub และ remote — โค้ดขึ้นคลาวด์</h2>
+          <span class="tag">พื้นฐาน</span>
+        </div>
+
+        <p>Git บนเครื่องอย่างเดียวเสี่ยง (คอมพัง = โคดหาย) และแชร์กับคนอื่นยาก — <strong>remote</strong> คือ repo ฉบับบนเซิร์ฟเวอร์ (เช่น GitHub) ที่เราซิงก์ไปมา:</p>
+        <div class="diagram">
+          <div class="d-box">เครื่องคุณ<small>local repo</small></div>
+          <div class="d-arrow">→<small>git push (ส่งขึ้น)</small></div>
+          <div class="d-box">GitHub<small>remote repo</small></div>
+          <div class="d-arrow">→<small>git pull (ดึงลง)</small></div>
+          <div class="d-box">เครื่องเพื่อน<small>clone/pull</small></div>
+        </div>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">terminal</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code># 1) สร้าง repo เปล่าบน github.com (New repository → อย่าเพิ่งติ๊ก README)
+
+# 2) ผูก repo ในเครื่องกับ GitHub (คัดลอก URL ที่ GitHub ให้มา)
+git remote add origin https://github.com/USERNAME/my-site.git
+
+# 3) ส่ง commit ขึ้นไป (-u = จำไว้ ครั้งหน้าพิมพ์ git push เฉย ๆ ได้)
+git push -u origin main
+
+# ---- เริ่มโปรเจกต์จาก GitHub (เครื่องใหม่/เพื่อนร่วมทีม) ----
+git clone https://github.com/USERNAME/my-site.git   # ดาวน์โหลดมาทั้งประวัติ
+
+# ---- ดึงการเปลี่ยนแปลงล่าสุดจากเพื่อน ----
+git pull</code></pre>
+        </div>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p><strong>ครั้งแรกบน Windows:</strong> ตอน push จะมีการถามล็อกอิน GitHub — ใช้บัญชี GitHub ผ่านหน้าต่างเบราว์เซอร์ได้เลย (ระบบ Personal Access Token) ทำครั้งเดียวแล้วจำไว้ให้</p></div>
+
+        <div class="callout info"><span class="c-icon">📌</span><p><strong>public vs private:</strong> public = ใครก็เห็น (เหมาะกับพอร์ตโฟลิโอ/โอเพนซอร์ส) • private = เห็นคนเดียว (เหมาะกับงานลูกค้า/โค้ดที่ยังไม่พร้อม) — เปลี่ยนทีหลังได้เสมอ</p></div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 5</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "git push กับ git pull ต่างกันอย่างไร?",
+              "options": ["เหมือนกัน ใช้แทนกันได้", "push ส่ง commit จากเครื่องขึ้น remote, pull ดึง commit จาก remote ลงเครื่อง", "push สำหรับ branch, pull สำหรับ main", "push ใช้กับ GitHub, pull ใช้กับ GitLab"],
+              "answer": 1,
+              "explain": "push = ดันขึ้น ☁️, pull = ดึงลง 💻 — ท่องทิศไว้ให้แม่น"
+            },
+            {
+              "q": "เพื่อนส่งลิงก์ repo บน GitHub มาให้ อยากได้โค้ดมาทั้งโปรเจกต์พร้อมประวัติ ใช้คำสั่งใด?",
+              "options": ["git pull", "git clone <URL>", "git download <URL>", "git init <URL>"],
+              "answer": 1,
+              "explain": "clone = ดาวน์โหลด repo ทั้งก้อน (โค้ด + ประวัติ commit ครบ) มาสร้างเป็น local repo บนเครื่อง — ใช้ครั้งแรกครั้งเดียว"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 6 ================= -->
+      <section class="lesson" id="l6">
+        <div class="lesson-head">
+          <span class="lesson-num">6</span>
+          <h2>Fork และ Pull Request — ทำงานเป็นทีม</h2>
+          <span class="tag">ปานกลาง</span>
+        </div>
+
+        <p>ถ้าคุณไม่มีสิทธิ์ push เข้า repo ของคนอื่น (เช่น โปรเจกต์โอเพนซอร์ส) จะมีส่วนร่วมอย่างไร? คำตอบคือ workflow <strong>Fork → PR</strong>:</p>
+        <ol>
+          <li><strong>Fork</strong> — กดปุ่ม Fork บน GitHub = ก๊อปปี้ repo เขามาเป็นของเรา (บนบัญชีเรา)</li>
+          <li><strong>Clone + สร้าง branch</strong> — เอามาทำบนเครื่อง แตกกิ่ง เช่น <code>fix/typo</code></li>
+          <li><strong>แก้ + commit + push</strong> — ส่งขึ้น fork ของเรา</li>
+          <li><strong>Pull Request (PR)</strong> — กด "Compare &amp; pull request" บน GitHub = "ช่วยดึงการแก้ของฉันไปรวมหน่อย" พร้อมอธิบายสิ่งที่ทำ</li>
+          <li><strong>Code review</strong> — เจ้าของโปรเจกต์ตรวจ ติชม ขอแก้ไข → กด Merge เมื่อพอใจ 🎉</li>
+        </ol>
+
+        <div class="diagram">
+          <div class="d-box alt">repo ต้นทาง<small>คุณไม่มีสิทธิ์ push</small></div>
+          <div class="d-arrow">→<small>fork</small></div>
+          <div class="d-box">fork ของคุณ<small>แก้เต็มที่</small></div>
+          <div class="d-arrow">→<small>pull request</small></div>
+          <div class="d-box alt">เจ้าของตรวจ<small>review + merge</small></div>
+        </div>
+
+        <div class="callout info"><span class="c-icon">📌</span><p><strong>Issue</strong> คือระบบ "แจ้งงาน/แจ้งบั๊ก" ของ GitHub — เริ่มมีส่วนร่วมง่ายที่สุด: หา issue ป้าย <code>good first issue</code> ในโปรเจกต์โอเพนซอร์ส แล้วลองส่ง PR แรกของคุณดู!</p></div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 6</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "Pull Request (PR) คืออะไร?",
+              "options": ["คำสั่งดาวน์โหลดโค้ด", "คำขอให้เจ้าของ repo ตรวจและรวมการแก้ไขของเรา", "รายงานบั๊กอัตโนมัติ", "ระบบจ่ายเงินของ GitHub"],
+              "answer": 1,
+              "explain": "PR = \"ฉันแก้เสร็จแล้ว ช่วย review แล้วดึงไปรวมหน่อย\" — หัวใจของการทำงานทีมและโอเพนซอร์ส"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 7 ================= -->
+      <section class="lesson" id="l7">
+        <div class="lesson-head">
+          <span class="lesson-num">7</span>
+          <h2>🚀 Deploy เว็บนี้ขึ้น GitHub Pages</h2>
+          <span class="tag">ลงมือจริง</span>
+        </div>
+
+        <p>ได้เวลาใช้ทุกอย่างที่เรียนมา: เอาโฟลเดอร์ <strong>HTML-CSS-JAVASCRIPT</strong> (เว็บ LearnWeb นี้แหละ!) ขึ้นออนไลน์ให้ส่งลิงก์ให้เพื่อนดูได้จริง — ฟรีตลอดชีพ</p>
+
+        <h3>ขั้นตอนที่ 1: ขึ้น Git + GitHub</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">terminal</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code># เปิด terminal ในโฟลเดอร์ HTML-CSS-JAVASCRIPT
+git init
+git add .
+git commit -m "เว็บไซต์ LearnWeb เวอร์ชันแรก"
+
+# สร้าง repo เปล่าบน github.com ชื่อเช่น learnweb แล้วผูก + push:
+git remote add origin https://github.com/USERNAME/learnweb.git
+git push -u origin main</code></pre>
+        </div>
+
+        <h3>ขั้นตอนที่ 2: เปิด GitHub Pages</h3>
+        <ol>
+          <li>เข้า repo บน GitHub → <strong>Settings</strong> → เมนูซ้าย <strong>Pages</strong></li>
+          <li>ช่อง Branch เลือก <code>main</code> โฟลเดอร์ <code>/ (root)</code> → กด <strong>Save</strong></li>
+          <li>รอ 1-2 นาที แล้วรีเฟรช — จะได้ลิงก์ <code>https://USERNAME.github.io/learnweb/</code> 🎉</li>
+        </ol>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p><strong>อัปเดตเว็บ = 3 คำสั่ง:</strong> แก้ไฟล์ → <code>git add . && git commit -m "ปรับ..."</code> → <code>git push</code> — GitHub Pages จะอัปเดตเว็บให้อัตโนมัติภายใน 1-2 นาที ทุกครั้งที่ push!</p></div>
+
+        <div class="callout info"><span class="c-icon">📌</span><p>ไฟล์ <code>index.html</code> ที่ root จะกลายเป็นหน้าแรกอัตโนมัติ — โครงสร้างโปรเจกต์ที่เราออกแบบไว้ (index.html อยู่ชั้นนอกสุด) พร้อมสำหรับ hosting พอดี ไม่ต้องแก้อะไรเลย</p></div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 7</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "หลัง push โค้ดใหม่ขึ้น GitHub แล้ว เว็บบน GitHub Pages จะอัปเดตเมื่อไร?",
+              "options": ["ต้องกด deploy ซ้ำทุกครั้ง", "อัปเดตอัตโนมัติภายใน 1-2 นาที หลัง push เข้า branch ที่ตั้งค่าไว้", "ต้องรอ 24 ชั่วโมง", "ต้อง build ก่อนเท่านั้น"],
+              "answer": 1,
+              "explain": "GitHub Pages ฟังการ push แล้ว deploy ให้อัตโนมัติ — เว็บ static ง่ายแบบนี้แหละ"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 8 ================= -->
+      <section class="lesson" id="l8">
+        <div class="lesson-head">
+          <span class="lesson-num">8</span>
+          <h2>นิสัยแบบมืออาชีพ</h2>
+          <span class="tag">บทส่งท้าย</span>
+        </div>
+
+        <p>ใช้ Git เป็น กับใช้ Git <strong>ดี</strong> ต่างกันที่นิสัย 5 ข้อนี้:</p>
+        <ol>
+          <li><strong>commit บ่อย ๆ ทีละเรื่องเล็ก</strong> — เสร็จหนึ่งฟีเจอร์ย่อย = หนึ่ง commit (อย่าสะสมงาน 3 วันแล้ว commit ก้อนเดียว)</li>
+          <li><strong>ข้อความ commit บอก "ทำอะไร"</strong> — "เพิ่มปุ่มล้างใน To-do" ✓ • "แก้โค้ด" ✗ (รูปแบบนิยม: <code>feat: ...</code>, <code>fix: ...</code>, <code>docs: ...</code>)</li>
+          <li><strong>main ต้องเสถียรเสมอ</strong> — ของที่ยังพังอยู่บน branch ของมัน อย่า commit ของพังลง main</li>
+          <li><strong>ความลับห้ามขึ้น GitHub</strong> — ใช้ <code>.gitignore</code> ตั้งแต่ commit แรก</li>
+          <li><strong>pull ก่อน push เสมอ</strong> — ดึงงานเพื่อนมาก่อน แล้วค่อยส่งของเรา กันชนกัน</li>
+        </ol>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">terminal</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code># วงจรการทำงานประจำวัน (จำให้ขึ้นใจ)
+git pull                    # 1) ดึงของใหม่ก่อน
+git switch -c fix/navbar    # 2) แตกกิ่งไปทำงาน
+# ...แก้โค้ด...
+git add .                   # 3) เตรียม + บันทึก
+git commit -m "fix: เมนูซ้อนกันบนมือถือ"
+git push -u origin fix/navbar   # 4) ส่งขึ้น → เปิด PR</code></pre>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — บทส่งท้ายหลักสูตร Git</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "ข้อความ commit ข้อใดเขียนได้ดีที่สุด?",
+              "options": ["\"แก้\"", "\"อัพเดทโค้ดใหม่ล่าสุด\"", "\"feat: เพิ่มฟอร์มสมัครสมาชิกพร้อม validation\"", "\"asdfgh\""],
+              "answer": 2,
+              "explain": "บอกประเภท (feat/fix/docs) + สิ่งที่ทำชัดเจน — อ่าน log แล้วรู้ทันทีว่าแต่ละ commit ทำอะไร"
+            },
+            {
+              "q": "ทำไมควร commit บ่อย ๆ ทีละเรื่องเล็ก?",
+              "options": ["GitHub คิดเงินตามจำนวน commit", "ย้อนกลับได้ละเอียดเมื่อพัง และอ่านประวัติเข้าใจง่าย", "ทำให้ push เร็วขึ้น", "เป็นกฎบังคับของ Git"],
+              "answer": 1,
+              "explain": "commit คือจุด save เกม — ยิ่งมีถี่ ยิ่งย้อนกลับได้แม่นยำเมื่อมีบั๊ก"
+            }
+          ]
+          </script>
+        </div>
+
+        <div class="callout info"><span class="c-icon">🎉</span><p><strong>จบหลักสูตร Git &amp; GitHub แล้ว!</strong> ตอนนี้คุณมีเครื่องมือของนักพัฒนาอาชีพครบมือ และเว็บนี้มีลิงก์จริงบนอินเทอร์เน็ตแล้ว (ถ้าทำบทที่ 7 เสร็จ) — ก้าวต่อไปในเส้นทาง full-stack คือ <a href="resources.html">SQL, Node.js และ React</a> (เร็ว ๆ นี้) ระหว่างนี้ไปลับฝีมือที่ <a href="projects.html">Project Workshop</a> กันก่อนได้เลย!</p></div>
+      </section>
+
+      <div class="pager">
+        <a href="cs-course.html"><small>← ก่อนหน้า</small><b>คอมพิวเตอร์และอินเทอร์เน็ต</b></a>
+        <a class="next" href="projects.html"><small>ถัดไป →</small><b>Project Workshop — สร้างของจริง</b></a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© <span id="year">2569</span> LearnWeb — <span class="credit"><span class="credit-label">สร้างจาก AI โดย</span><a class="gh-badge" href="https://github.com/WichayaR" target="_blank" rel="noopener" aria-label="GitHub ของ WichayaR"><svg class="gh-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>WichayaR</a></span></span>
+        <span><a href="assessment.html">ทำแบบทดสอบ →</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="to-top" aria-label="กลับขึ้นด้านบน">↑</button>
+
+  <script src="js/main.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/terminal.js"></script>
+</body>
+</html>

@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TypeScript — LearnWeb เรียนเขียนเว็บภาษาไทย</title>
+  <meta name="description" content="เรียน TypeScript ภาษาไทย 8 บท ตั้งแต่ type system, interface, generics ถึง utility types พร้อม Lab ที่ transpile และรัน TS จริงในเบราว์เซอร์">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem('learnweb-theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+</head>
+<body class="t-ts" data-page="ts">
+
+  <div id="read-progress"></div>
+
+  <!-- ========== Navbar ========== -->
+  <nav class="navbar">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>LearnWeb<small>HTML • CSS • JS</small></span>
+      </a>
+            <div class="nav-actions">
+        <a class="nav-cta" href="html-course.html">🚀 เริ่มเรียน</a>
+
+        <button id="theme-toggle" class="theme-switch" role="switch" aria-checked="false" aria-label="สลับโหมดสว่าง/มืด">
+          <span class="ts-track">
+            <span class="ts-knob">
+              <svg class="ts-k-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22"/><line x1="4.9" y1="4.9" x2="6.7" y2="6.7"/><line x1="17.3" y1="17.3" x2="19.1" y2="19.1"/><line x1="2" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22" y2="12"/><line x1="4.9" y1="19.1" x2="6.7" y2="17.3"/><line x1="17.3" y1="6.7" x2="19.1" y2="4.9"/></g></svg>
+              <svg class="ts-k-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            </span>
+          </span>
+        </button>
+        <button id="menu-toggle" class="icon-btn" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <span class="crumb">🏠 <a href="index.html">หน้าแรก</a> → TypeScript</span>
+      <h1><span class="logo-badge">📘</span> TypeScript — JavaScript ที่มี "ประเภทข้อมูล"</h1>
+      <p class="desc">JavaScript ยืดหยุ่นจนบางครั้ง <code>name + 1</code> หรือการเรียก property ที่ไม่มีอยู่ก็ไม่เตือนอะไร — <strong>TypeScript</strong> คือ JavaScript ที่เพิ่ม <strong>ระบบประเภท (type system)</strong> เข้าไป ให้เครื่องมือจับความผิดพลาดได้<strong>ก่อนรัน</strong> บริษัทขนาดใหญ่จึงเลือกใช้ และที่พิเศษ: <strong>ทุก Lab คุณเขียน TS แล้วมัน transpile + รันจริงในเบราว์เซอร์</strong> พร้อมแผง console และคำเตือน type error (ต้องต่ออินเทอร์เน็ตครั้งเดียวเพื่อโหลด compiler)</p>
+    </div>
+  </header>
+
+  <div class="container course-layout">
+
+    <aside class="toc">
+      <div class="toc-title">สารบัญ (8 บท)</div>
+      <ul>
+        <li><a href="#l1"><span class="n">01</span> รู้จัก TypeScript &amp; Type System</a></li>
+        <li><a href="#l2"><span class="n">02</span> Basic Types</a></li>
+        <li><a href="#l3"><span class="n">03</span> Interfaces vs Type Aliases</a></li>
+        <li><a href="#l4"><span class="n">04</span> Functions &amp; Generics</a></li>
+        <li><a href="#l5"><span class="n">05</span> Union, Intersection &amp; Narrowing</a></li>
+        <li><a href="#l6"><span class="n">06</span> Utility Types</a></li>
+        <li><a href="#l7"><span class="n">07</span> Integration: TS + React &amp; Node</a></li>
+        <li><a href="#l8"><span class="n">08</span> Lab Project: Todo แบบ Strictly Typed</a></li>
+      </ul>
+    </aside>
+
+    <main>
+
+      <!-- ================= บทที่ 1 ================= -->
+      <section class="lesson" id="l1">
+        <div class="lesson-head">
+          <span class="lesson-num">1</span>
+          <h2>รู้จัก TypeScript &amp; Type System</h2>
+          <span class="tag">พื้นฐานมาก</span>
+        </div>
+
+        <p>TypeScript (ไฟล์นามสกุล <code>.ts</code>) คือ JavaScript ทุกอย่าง <strong>บวก</strong> การระบุ "ประเภท" ของข้อมูล — ตัวแปรนี้คือข้อความ, ฟังก์ชันนี้คืนตัวเลข เมื่อคุณระบุไว้ ตัว compiler และ editor จะเตือนทันทีถ้าใช้ผิดประเภท <em>ก่อน</em>ที่โค้ดจะรันจริง ซึ่งต่างจาก JS ปกติที่กว่าจะรู้ก็ตอนรันพังแล้ว</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">ts</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="ts">// ระบุ type ด้วย : (type annotation)
+let name: string = "สมหญิง";
+let age: number = 22;
+
+// ถ้าเผลอใส่ผิดประเภท → compiler เตือนทันที (ดูแผง type error ใน Lab)
+age = "ยี่สิบ";   // ❌ Type 'string' is not assignable to type 'number'
+
+console.log(name, age);</code></pre>
+        </div>
+
+        <p>กระบวนการทำงาน: คุณเขียน <code>.ts</code> → compiler (<code>tsc</code>) <strong>ตรวจ type</strong> แล้ว <strong>ลบ type ออก</strong> (เพราะเบราว์เซอร์/Node ไม่รู้จัก type) ได้เป็น <code>.js</code> ธรรมดาไปรันต่อ — type มีไว้ "ตรวจ" เท่านั้น ไม่อยู่ในผลลัพธ์ นี่เรียกว่า <strong>type erasure</strong> และนี่คือสิ่งที่ Lab ทำให้คุณเห็นสด ๆ</p>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p><strong>กติกาของ Lab:</strong> เขียน TypeScript ในช่องซ้าย — แผงขวาจะ transpile + รันให้ เห็น <code>console.log</code> ในแผง console และถ้ามี type error จะขึ้นคำเตือนสีแดงซ้อนทับ (แต่โค้ดยังรันได้ เพราะ transpile ลบ type ออก — เหมือน <code>tsc</code> ที่แยกตรวจ)</p></div>
+
+        <div class="ts-lab">
+          <div class="ts-bar">
+            <span class="ts-title">🧪 Lab 1.1 — type annotation แรก</span>
+            <span class="ts-mode">TS</span>
+            <button class="btn btn-sm btn-primary ts-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost ts-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost ts-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="ts-task"><b>โจทย์:</b> ① รันดูผล ② แก้อบบรรทัด <code>score = "A"</code> ให้ถูกต้อง (score ควรเป็น number) แล้วดูว่าคำเตือน type error หายไป ③ เพิ่มตัวแปร <code>isStudent: boolean</code> แล้ว log ออกมา</p>
+          <div class="ts-body">
+            <div class="ts-editor"><textarea class="ts-code" spellcheck="false">let student: string = "สมชาย";
+let score: number = 95;
+
+// ลองแก้บรรทัดนี้ให้ถูก type (score เป็น number ไม่ใช่ string)
+score = "A";
+
+console.log(student + " ได้คะแนน " + score);</textarea></div>
+            <div class="ts-preview"></div>
+          </div>
+          <p class="ts-hint">💡 สังเกต: แม้มี type error ผลลัพธ์ console ยังออก — เพราะ transpiler ลบ type ออกแล้วรัน JS ต่อ แต่คำเตือนสีแดงบอกคุณว่า "ตรงนี้อันตราย ควรแก้"</p>
+          <script type="text/plain" class="ts-solution-src">let student: string = "สมชาย";
+let score: number = 95;
+
+score = 100;            // ถูกต้อง: number → number
+let isStudent: boolean = true;
+
+console.log(student + " ได้คะแนน " + score);
+console.log("เป็นนักเรียน: " + isStudent);</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 1</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "TypeScript ต่างจาก JavaScript หลัก ๆ ตรงใด?",
+              "options": ["รันเร็วกว่าเสมอ", "มีระบบประเภทที่ตรวจความผิดพลาดก่อนรัน", "ใช้แทน HTML ได้", "ไม่ต้องใช้เบราว์เซอร์"],
+              "answer": 1,
+              "explain": "TS เพิ่ม type system ให้ตรวจข้อผิดพลาดได้ก่อนรัน (compile-time) ส่วน JS ตรวจตอนรัน (runtime)"
+            },
+            {
+              "q": "เมื่อ compile ไฟล์ .ts ออกมา จะได้ไฟล์ชนิดใดไปรันจริง?",
+              "options": [".html", ".css", ".js (โดย type ถูกลบออก)", ".py"],
+              "answer": 2,
+              "explain": "type มีไว้ตรวจเท่านั้น ตอน compile จะถูกลบออก (type erasure) เหลือเป็น JavaScript ธรรมดา"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 2 ================= -->
+      <section class="lesson" id="l2">
+        <div class="lesson-head">
+          <span class="lesson-num">2</span>
+          <h2>Basic Types</h2>
+          <span class="tag">พื้นฐาน</span>
+        </div>
+
+        <p>type พื้นฐานที่เจอบ่อย: <code>string</code>, <code>number</code>, <code>boolean</code> สำหรับค่าเดี่ยว และ <code>array</code>, <code>tuple</code>, <code>enum</code> สำหรับกลุ่มค่า นอกจากนี้ยังมี <code>any</code> (ปิดการตรวจ — ใช้เท่าที่จำเป็น) กับ <code>unknown</code> (ปลอดภัยกว่า any เพราะบังคับตรวจก่อนใช้)</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">ts</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="ts">// array: สองแบบที่ความหมายเหมือนกัน
+let scores: number[] = [90, 85, 92];
+let names: Array&lt;string&gt; = ["a", "b"];
+
+// tuple: อาร์เรย์ที่ "รู้ความยาวและ type แต่ละตำแหน่ง"
+let pair: [string, number] = ["อายุ", 22];
+
+// enum: ตั้งชื่อให้กลุ่มค่าคงที่
+enum Role { Admin, Editor, Viewer }
+let r: Role = Role.Editor;   // = 1
+
+console.log(scores, pair, r);</code></pre>
+        </div>
+
+        <div class="callout warn"><span class="c-icon">⚠️</span><p><code>any</code> ปิดการตรวจ type ทั้งหมด — ใช้มากไปก็เท่ากับเขียน JS ธรรมดาและเสียจุดเด่นของ TS ไป ควรใช้ <code>unknown</code> เมื่อไม่รู้ type ล่วงหน้า แล้วค่อย narrowing ก่อนใช้</p></div>
+
+        <div class="ts-lab">
+          <div class="ts-bar">
+            <span class="ts-title">🧪 Lab 2.1 — array, tuple, enum</span>
+            <span class="ts-mode">TS</span>
+            <button class="btn btn-sm btn-primary ts-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost ts-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost ts-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="ts-task"><b>โจทย์:</b> ① รันดูผล ② tuple <code>point</code> ตอนนี้ผิด type (ตำแหน่งที่สองควรเป็น number) — แก้ให้ถูก ③ เพิ่ม enum <code>Direction</code> { Up, Down, Left, Right } แล้ว log <code>Direction.Left</code></p>
+          <div class="ts-body">
+            <div class="ts-editor"><textarea class="ts-code" spellcheck="false">let fruits: string[] = ["apple", "mango", "durian"];
+
+// tuple [ชื่อ, คะแนน] — ตำแหน่งที่สองต้องเป็น number
+let point: [string, number] = ["สมใจ", "เก้าสิบ"];
+
+enum Status { Active, Inactive }
+
+console.log(fruits);
+console.log(point);
+console.log(Status.Active);</textarea></div>
+            <div class="ts-preview"></div>
+          </div>
+          <p class="ts-hint">💡 enum โดยไม่ใส่ค่า จะเริ่มที่ 0, 1, 2... อัตโนมัติ — <code>Status.Active</code> จึงเป็น 0</p>
+          <script type="text/plain" class="ts-solution-src">let fruits: string[] = ["apple", "mango", "durian"];
+
+let point: [string, number] = ["สมใจ", 90];
+
+enum Status { Active, Inactive }
+enum Direction { Up, Down, Left, Right }
+
+console.log(fruits);
+console.log(point);
+console.log(Status.Active);     // 0
+console.log(Direction.Left);    // 2</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 2</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "<code>tuple</code> ต่างจาก array ธรรมดาอย่างไร?",
+              "options": ["เก็บค่าได้มากกว่า", "รู้ type และจำนวนของแต่ละตำแหน่งตายตัว", "ใช้เก็บ object เท่านั้น", "เร็วกว่าเสมอ"],
+              "answer": 1,
+              "explain": "tuple ระบุ type เป็นลำดับตำแหน่ง เช่น [string, number] ต่างจาก array ที่ทุกตัวเป็น type เดียวกัน"
+            },
+            {
+              "q": "ถ้าไม่ต้องการปิดการตรวจ type แต่ยังไม่รู้ type ล่วงหน้า ควรใช้อะไรแทน <code>any</code>?",
+              "options": ["never", "unknown", "void", "object"],
+              "answer": 1,
+              "explain": "unknown ปลอดภัยกว่า any เพราะบังคับให้ตรวจ/narrowing type ก่อนนำไปใช้"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 3 ================= -->
+      <section class="lesson" id="l3">
+        <div class="lesson-head">
+          <span class="lesson-num">3</span>
+          <h2>Interfaces vs Type Aliases</h2>
+          <span class="tag">สำคัญ</span>
+        </div>
+
+        <p>เมื่อข้อมูลเป็น "โครง" (เช่น object ของผู้ใช้) เราตั้งชื่อโครงนั้นด้วย <code>interface</code> หรือ <code>type</code> — ทั้งคู่บอกว่า object นี้ต้องมีฟิลด์อะไรบ้าง type อะไร ทำให้ส่ง object ผิดรูปเข้าฟังก์ชันไม่ได้</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">ts</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="ts">interface User {
+  name: string;
+  age: number;
+  email?: string;   // ? = มีหรือไม่มีก็ได้ (optional)
+}
+
+function greet(u: User): string {
+  return "สวัสดี " + u.name;
+}
+
+console.log(greet({ name: "วี", age: 25 }));
+// greet({ name: "วี" })  ❌ ขาด age</code></pre>
+        </div>
+
+        <p>ความต่างที่จำไว้: <code>interface</code> <strong>ประกาศซ้ำเพื่อเติมฟิลด์ได้</strong> (declaration merging) เหมาะกับ "รูปทรงของ object/คลาส" ส่วน <code>type</code> ยืดหยุ่นกว่า — ตั้งชื่อให้ union, tuple หรือ type ที่คำนวณได้ (<code>type ID = string | number</code>) ในงานจริงส่วนใหญ่ใช้แทนกันได้ เลือกให้สม่ำเสมอในโปรเจกต์</p>
+
+        <div class="ts-lab">
+          <div class="ts-bar">
+            <span class="ts-title">🧪 Lab 3.1 — กำหนดรูปทรง object</span>
+            <span class="ts-mode">TS</span>
+            <button class="btn btn-sm btn-primary ts-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost ts-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost ts-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="ts-task"><b>โจทย์:</b> ① รันดูผล ② object <code>book</code> ขาดฟิลด์ <code>pages</code> ที่ interface บังคับ — เติมให้ครบเพื่อลบ type error ③ เพิ่มฟิลด์ optional <code>isbn?: string</code> เข้า interface แล้ว log มัน</p>
+          <div class="ts-body">
+            <div class="ts-editor"><textarea class="ts-code" spellcheck="false">interface Book {
+  title: string;
+  pages: number;
+}
+
+function summary(b: Book): string {
+  return b.title + " (" + b.pages + " หน้า)";
+}
+
+// ผิด: ขาด pages
+const book: Book = { title: "TypeScript เบื้องต้น" };
+
+console.log(summary(book));</textarea></div>
+            <div class="ts-preview"></div>
+          </div>
+          <p class="ts-hint">💡 ฟิลด์ที่ตามด้วย <code>?</code> คือ optional — จะใส่หรือไม่ใส่ก็ได้โดยไม่เกิด type error</p>
+          <script type="text/plain" class="ts-solution-src">interface Book {
+  title: string;
+  pages: number;
+  isbn?: string;
+}
+
+function summary(b: Book): string {
+  return b.title + " (" + b.pages + " หน้า)";
+}
+
+const book: Book = { title: "TypeScript เบื้องต้น", pages: 120, isbn: "978-xxx" };
+
+console.log(summary(book));
+console.log("ISBN: " + book.isbn);</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 3</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "เครื่องหมาย <code>?</code> หลังชื่อฟิลด์ใน interface หมายถึงอะไร?",
+              "options": ["ฟิลด์นั้นเป็น number", "ฟิลด์นั้นเป็น optional มีหรือไม่มีก็ได้", "ฟิลด์นั้นห้ามใช้", "ฟิลด์นั้นเป็น array"],
+              "answer": 1,
+              "explain": "? ทำให้ฟิลด์เป็น optional — object จะใส่หรือไม่ใส่ฟิลด์นั้นก็ได้โดยไม่ผิด type"
+            },
+            {
+              "q": "ข้อใดคือจุดเด่นของ <code>interface</code> เทียบกับ <code>type</code>?",
+              "options": ["รันเร็วกว่า", "ประกาศซ้ำชื่อเดิมเพื่อเติมฟิลด์ได้ (merging)", "ใช้กับ string ไม่ได้", "ไม่ต้องระบุ type"],
+              "answer": 1,
+              "explain": "interface รองรับ declaration merging — ประกาศชื่อซ้ำกันจะรวมฟิลด์เข้าด้วยกัน เหมาะกับรูปทรง object/คลาส"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 4 ================= -->
+      <section class="lesson" id="l4">
+        <div class="lesson-head">
+          <span class="lesson-num">4</span>
+          <h2>Functions &amp; Generics</h2>
+          <span class="tag">สำคัญ</span>
+        </div>
+
+        <p>ฟังก์ชันใน TS ระบุ type ของ <strong>พารามิเตอร์</strong> และ <strong>ค่าที่คืน</strong> ได้ — ถ้าคืนไม่ตรงหรือลืม return ก็เตือน และเมื่อฟังก์ชันต้องทำงานกับ "type ไหนก็ได้แต่ยังอยากรักษา type ไว้" เราใช้ <strong>Generics</strong> (<code>&lt;T&gt;</code>) เหมือนตัวแปรของ type</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">ts</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="ts">// ระบุ type พารามิเตอร์และค่าคืน
+function add(a: number, b: number): number {
+  return a + b;
+}
+
+// Generic T = "type อะไรก็ได้ที่ส่งเข้ามา" แต่คง type นั้นไว้
+function first&lt;T&gt;(arr: T[]): T | undefined {
+  return arr[0];
+}
+
+const n = first([10, 20, 30]);   // n: number
+const s = first(["a", "b"]);     // s: string
+console.log(add(2, 3), n, s);</code></pre>
+        </div>
+
+        <div class="callout info"><span class="c-icon">✅</span><p>ถ้าไม่เขียน type คืน TS จะ <strong>infer</strong> (เดา) ให้จาก return — เช่น <code>function add(a,b){return a+b}</code> เมื่อ a,b เป็น number มันรู้เองว่าคืน number ไม่ต้องเขียน <code>: number</code> ซ้ำ</p></div>
+
+        <div class="ts-lab">
+          <div class="ts-bar">
+            <span class="ts-title">🧪 Lab 4.1 — generic function</span>
+            <span class="ts-mode">TS</span>
+            <button class="btn btn-sm btn-primary ts-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost ts-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost ts-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="ts-task"><b>โจทย์:</b> ① รันดูผล ② ฟังก์ชัน <code>wrap</code> ควรเป็น generic ที่รับค่า type ใดก็ได้แล้วคืน array ที่มีค่านั้น 1 ตัว — เติม <code>&lt;T&gt;</code> และ type ให้ถูก ③ เรียก <code>wrap("hi")</code> และ <code>wrap(42)</code> แล้ว log</p>
+          <div class="ts-body">
+            <div class="ts-editor"><textarea class="ts-code" spellcheck="false">// ทำให้ wrap เป็น generic: รับ T คืน T[]
+function wrap(value): any {
+  return [value];
+}
+
+const a = wrap("hello");
+const b = wrap(7);
+
+console.log(a, b);</textarea></div>
+            <div class="ts-preview"></div>
+          </div>
+          <p class="ts-hint">💡 เมื่อเติม <code>&lt;T&gt;</code> แล้วเลิกใช้ <code>any</code> — TS จะ infer ว่า <code>a</code> เป็น <code>string[]</code> และ <code>b</code> เป็น <code>number[]</code> อัตโนมัติ</p>
+          <script type="text/plain" class="ts-solution-src">function wrap&lt;T&gt;(value: T): T[] {
+  return [value];
+}
+
+const a = wrap("hello");   // string[]
+const b = wrap(7);         // number[]
+
+console.log(a, b);</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 4</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "Generics (<code>&lt;T&gt;</code>) ช่วยแก้ปัญหาอะไร?",
+              "options": ["ทำให้โค้ดสั้นลงเสมอ", "เขียนฟังก์ชันที่ทำงานกับหลาย type โดยยังรักษา type นั้นไว้", "ลบ type ออกทั้งหมด", "ทำให้รันเร็วขึ้น"],
+              "answer": 1,
+              "explain": "Generic ทำให้ฟังก์ชันยืดหยุ่นรับได้หลาย type โดยไม่ต้องใช้ any และยังคง type safety ไว้"
+            },
+            {
+              "q": "ถ้าไม่ระบุ type ค่าคืนของฟังก์ชัน TypeScript จะทำอย่างไร?",
+              "options": ["error เสมอ", "infer (อนุมาน) type จากค่าที่ return", "ตั้งเป็น any อัตโนมัติ", "ตั้งเป็น void"],
+              "answer": 1,
+              "explain": "TS ทำ type inference — อนุมาน type ค่าคืนจาก return statement ได้เองในหลายกรณี"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 5 ================= -->
+      <section class="lesson" id="l5">
+        <div class="lesson-head">
+          <span class="lesson-num">5</span>
+          <h2>Union, Intersection &amp; Type Narrowing</h2>
+          <span class="tag">กลาง</span>
+        </div>
+
+        <p><strong>Union</strong> (<code>A | B</code>) = "เป็น A หรือ B ก็ได้" • <strong>Intersection</strong> (<code>A &amp; B</code>) = "เป็นทั้ง A และ B พร้อมกัน" (รวมฟิลด์) • และเมื่อค่าเป็น union เราใช้ <strong>narrowing</strong> (เช่น <code>typeof</code>, <code>in</code>) เพื่อบอก TS ว่า "ตรงนี้แน่ใจว่าเป็น type ไหน" จึงใช้ property ของ type นั้นได้</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">ts</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="ts">type ID = string | number;     // union
+
+function show(id: ID): string {
+  // narrowing: ตรวจ typeof ก่อนใช้เมธอดของ string
+  if (typeof id === "string") {
+    return id.toUpperCase();   // ตรงนี้ TS รู้ว่า id เป็น string
+  }
+  return "num:" + id;
+}
+
+// intersection: รวมสอง interface เข้าด้วยกัน
+type Named = { name: string };
+type Aged  = { age: number };
+type Person = Named &amp; Aged;
+
+const p: Person = { name: "นา", age: 30 };
+console.log(show("abc"), show(5), p);</code></pre>
+        </div>
+
+        <div class="ts-lab">
+          <div class="ts-bar">
+            <span class="ts-title">🧪 Lab 5.1 — narrowing ด้วย typeof</span>
+            <span class="ts-mode">TS</span>
+            <button class="btn btn-sm btn-primary ts-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost ts-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost ts-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="ts-task"><b>โจทย์:</b> ① รันดูผล (จะเห็น type error เพราะเรียก <code>.toFixed</code> โดยยังไม่ narrow) ② เพิ่ม <code>if (typeof x === "number")</code> ครอบบรรทัดที่ใช้ <code>.toFixed</code> เพื่อบอก TS ว่าตรงนั้นเป็น number ③ กรณี string ให้คืน <code>x.length</code></p>
+          <div class="ts-body">
+            <div class="ts-editor"><textarea class="ts-code" spellcheck="false">type NumOrStr = number | string;
+
+function describe(x: NumOrStr): string {
+  // ยังไม่ narrow → เรียก .toFixed ไม่ได้ (type error)
+  return "ค่า: " + x.toFixed(2);
+}
+
+console.log(describe(3.14159));
+console.log(describe("hello"));</textarea></div>
+            <div class="ts-preview"></div>
+          </div>
+          <p class="ts-hint">💡 หลัง <code>typeof x === "number"</code> ในบล็อกนั้น TS จะ "narrow" x ให้เหลือแค่ number — เรียก <code>.toFixed</code> ได้โดยไม่เตือน</p>
+          <script type="text/plain" class="ts-solution-src">type NumOrStr = number | string;
+
+function describe(x: NumOrStr): string {
+  if (typeof x === "number") {
+    return "ค่า: " + x.toFixed(2);   // x: number
+  }
+  return "ความยาว: " + x.length;     // x: string
+}
+
+console.log(describe(3.14159));
+console.log(describe("hello"));</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 5</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "<code>string | number</code> เรียกว่า type แบบใด?",
+              "options": ["Intersection", "Union", "Tuple", "Generic"],
+              "answer": 1,
+              "explain": "เครื่องหมาย | คือ union — ค่าเป็นได้มากกว่าหนึ่ง type"
+            },
+            {
+              "q": "Type narrowing ทำเพื่ออะไร?",
+              "options": ["ลบ type ออก", "บอก TS ว่าในขอบเขตนี้ค่าเป็น type ไหนแน่ จึงใช้ property ของ type นั้นได้", "แปลง type ถาวร", "ปิดการตรวจ type"],
+              "answer": 1,
+              "explain": "narrowing (เช่น typeof, in) ทำให้ TS ตีวง type ให้แคบลงภายในบล็อกนั้น จึงเข้าถึงเมธอด/property ได้ปลอดภัย"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 6 ================= -->
+      <section class="lesson" id="l6">
+        <div class="lesson-head">
+          <span class="lesson-num">6</span>
+          <h2>Utility Types</h2>
+          <span class="tag">กลาง</span>
+        </div>
+
+        <p>TS แถม "type สำเร็จรูป" ที่แปลง type เดิมเป็น type ใหม่ได้โดยไม่ต้องเขียนเอง — ใช้บ่อยมากในงานจริง: <code>Partial&lt;T&gt;</code> (ทำให้ทุกฟิลด์ optional), <code>Pick&lt;T, K&gt;</code> (เลือกบางฟิลด์), <code>Omit&lt;T, K&gt;</code> (ตัดบางฟิลด์ออก), <code>Record&lt;K, V&gt;</code> (object ที่ key เป็น K ค่าเป็น V)</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">ts</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="ts">interface User {
+  id: number;
+  name: string;
+  email: string;
+}
+
+// Partial: อัปเดตบางฟิลด์ได้ (ทั้งหมดกลายเป็น optional)
+function update(u: User, patch: Partial&lt;User&gt;): User {
+  return { ...u, ...patch };
+}
+
+// Pick: เลือกแค่บางฟิลด์
+type Preview = Pick&lt;User, "id" | "name"&gt;;
+
+// Omit: ตัดฟิลด์ออก
+type PublicUser = Omit&lt;User, "email"&gt;;
+
+// Record: map ของ key → value
+const counts: Record&lt;string, number&gt; = { a: 1, b: 2 };
+
+const u: User = { id: 1, name: "วี", email: "v@x.com" };
+console.log(update(u, { name: "วีระ" }), counts);</code></pre>
+        </div>
+
+        <div class="ts-lab">
+          <div class="ts-bar">
+            <span class="ts-title">🧪 Lab 6.1 — Partial &amp; Pick</span>
+            <span class="ts-mode">TS</span>
+            <button class="btn btn-sm btn-primary ts-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost ts-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost ts-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="ts-task"><b>โจทย์:</b> ① รันดูผล ② ตัวแปร <code>preview</code> ประกาศเป็น <code>Pick&lt;Product, "name"&gt;</code> แต่ดันใส่ <code>price</code> ไปด้วยจึง error — แก้ให้เหลือแค่ฟิลด์ที่ Pick อนุญาต ③ สร้าง type <code>Editable = Partial&lt;Product&gt;</code> แล้ว log object ที่ใส่แค่ <code>price</code> ตัวเดียว</p>
+          <div class="ts-body">
+            <div class="ts-editor"><textarea class="ts-code" spellcheck="false">interface Product {
+  name: string;
+  price: number;
+  stock: number;
+}
+
+// Pick แค่ name → ห้ามมี price
+const preview: Pick&lt;Product, "name"&gt; = { name: "แก้ว", price: 120 };
+
+console.log(preview);</textarea></div>
+            <div class="ts-preview"></div>
+          </div>
+          <p class="ts-hint">💡 <code>Partial&lt;T&gt;</code> มีประโยชน์มากกับฟอร์ม "แก้ไข" — ผู้ใช้ส่งมาแค่ฟิลด์ที่เปลี่ยน ก็ยังถูก type</p>
+          <script type="text/plain" class="ts-solution-src">interface Product {
+  name: string;
+  price: number;
+  stock: number;
+}
+
+const preview: Pick&lt;Product, "name"&gt; = { name: "แก้ว" };
+
+type Editable = Partial&lt;Product&gt;;
+const patch: Editable = { price: 99 };
+
+console.log(preview);
+console.log(patch);</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 6</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "<code>Partial&lt;T&gt;</code> ทำอะไรกับ type T?",
+              "options": ["ลบฟิลด์ทั้งหมด", "ทำให้ทุกฟิลด์เป็น optional", "เพิ่มฟิลด์ใหม่", "เปลี่ยนทุกฟิลด์เป็น string"],
+              "answer": 1,
+              "explain": "Partial ทำให้ฟิลด์ทุกตัวของ T กลายเป็น optional เหมาะกับการอัปเดตบางฟิลด์"
+            },
+            {
+              "q": "<code>Omit&lt;User, \"email\"&gt;</code> ให้ผลลัพธ์อย่างไร?",
+              "options": ["เลือกเฉพาะ email", "ได้ type User ที่ตัด email ออก", "ทำให้ email เป็น optional", "error"],
+              "answer": 1,
+              "explain": "Omit สร้าง type ใหม่โดยตัดฟิลด์ที่ระบุออก — ตรงข้ามกับ Pick ที่เลือกฟิลด์ไว้"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 7 ================= -->
+      <section class="lesson" id="l7">
+        <div class="lesson-head">
+          <span class="lesson-num">7</span>
+          <h2>Integration: TypeScript + React &amp; Node</h2>
+          <span class="tag">ประยุกต์</span>
+        </div>
+
+        <p>TS ไม่ได้ใช้เดี่ยว ๆ — มันประกบกับ React และ Node ได้เนียน เพราะทั้งคู่คือ JS เมื่อใช้ TS กับ React เราใส่ type ให้ <strong>props</strong> และ <strong>state</strong>; เมื่อใช้กับ Node/Express เราใส่ type ให้ <strong>request, response และข้อมูลจากฐานข้อมูล</strong> ผลคือ IDE เติมโค้ดได้แม่นและจับบั๊กก่อนรัน</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">ts</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="ts">// React: type ของ props
+interface ButtonProps {
+  label: string;
+  onClick: () =&gt; void;     // ฟังก์ชันไม่รับค่า ไม่คืนค่า
+}
+// function Button({ label, onClick }: ButtonProps) { ... }
+
+// Node/Express: type ของข้อมูล
+interface Todo {
+  id: number;
+  text: string;
+  done: boolean;
+}
+// app.get("/todos", (req, res): void =&gt; { res.json(todos as Todo[]) })
+
+// จำลอง logic แบบ typed (Lab รันส่วนนี้ได้)
+const todos: Todo[] = [
+  { id: 1, text: "เรียน TS", done: true },
+  { id: 2, text: "ต่อ React", done: false },
+];
+const left = todos.filter((t) =&gt; !t.done);
+console.log("งานค้าง:", left);</code></pre>
+        </div>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p>ในโปรเจกต์จริง React+TS ใช้ไฟล์ <code>.tsx</code> (มี JSX) และ Node+TS ต้อง compile ก่อนรันด้วย <code>tsc</code> หรือใช้ <code>ts-node</code> / <code>tsx</code> — Lab นี้รัน "ส่วน logic" ที่เป็น TS ล้วนให้ดู type ทำงาน (ส่วน JSX/เซิร์ฟเวอร์จริงดูในคอร์ส React และ Node)</p></div>
+
+        <div class="ts-lab">
+          <div class="ts-bar">
+            <span class="ts-title">🧪 Lab 7.1 — typed data logic</span>
+            <span class="ts-mode">TS</span>
+            <button class="btn btn-sm btn-primary ts-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost ts-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost ts-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="ts-task"><b>โจทย์:</b> ① รันดูผล ② ฟังก์ชัน <code>toggle</code> ควรคืน array ที่ item ถูกสลับ <code>done</code> — แต่ตอนนี้คืน <code>string</code> จึง type error: แก้ type ค่าคืนเป็น <code>Todo[]</code> และแก้ logic ให้ map สลับ done ของ id ที่ตรง ③ log ผลหลัง toggle id = 1</p>
+          <div class="ts-body">
+            <div class="ts-editor"><textarea class="ts-code" spellcheck="false">interface Todo { id: number; text: string; done: boolean; }
+
+const todos: Todo[] = [
+  { id: 1, text: "เขียน type", done: false },
+  { id: 2, text: "ทดสอบ", done: true },
+];
+
+// ผิด: ค่าคืนควรเป็น Todo[] ไม่ใช่ string
+function toggle(list: Todo[], id: number): string {
+  return "not implemented";
+}
+
+console.log(toggle(todos, 1));</textarea></div>
+            <div class="ts-preview"></div>
+          </div>
+          <p class="ts-hint">💡 การใส่ type ค่าคืนช่วยจับบั๊กแบบ "ลืม return ของจริง" ได้ตั้งแต่ก่อนรัน — นี่คือคุณค่าหลักของ TS ในงาน backend/frontend</p>
+          <script type="text/plain" class="ts-solution-src">interface Todo { id: number; text: string; done: boolean; }
+
+const todos: Todo[] = [
+  { id: 1, text: "เขียน type", done: false },
+  { id: 2, text: "ทดสอบ", done: true },
+];
+
+function toggle(list: Todo[], id: number): Todo[] {
+  return list.map((t) =&gt;
+    t.id === id ? { ...t, done: !t.done } : t
+  );
+}
+
+console.log(toggle(todos, 1));</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 7</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "เมื่อใช้ TypeScript กับ React เราควรใส่ type ให้สิ่งใดเป็นหลัก?",
+              "options": ["สี CSS", "props และ state", "ชื่อไฟล์", "จำนวน component"],
+              "answer": 1,
+              "explain": "การ type props/state ทำให้การส่งข้อมูลระหว่าง component ปลอดภัยและ IDE ช่วยเติมโค้ดได้แม่น"
+            },
+            {
+              "q": "ไฟล์ React ที่ใช้ JSX ร่วมกับ TypeScript มักใช้นามสกุลใด?",
+              "options": [".ts", ".tsx", ".jsx", ".js"],
+              "answer": 1,
+              "explain": ".tsx = TypeScript + JSX เพื่อให้ compiler รู้ว่าในไฟล์นี้มี syntax แบบ JSX"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 8 ================= -->
+      <section class="lesson" id="l8">
+        <div class="lesson-head">
+          <span class="lesson-num">8</span>
+          <h2>Lab Project: Todo แบบ Strictly Typed</h2>
+          <span class="tag">โปรเจกต์</span>
+        </div>
+
+        <p>รวมทุกอย่าง: interface ของข้อมูล, ฟังก์ชันที่ type ค่ารับ/คืน, และการ render DOM จาก state — ทั้งหมดอยู่ใต้การตรวจ type ลองเติมฟังก์ชัน <code>addTodo</code> และ <code>render</code> ให้ครบ แล้วดู todo list โผล่ในแผงขวาพร้อม console</p>
+
+        <div class="callout info"><span class="c-icon">✅</span><p>Lab นี้ใช้ <code>document</code> ใน iframe ได้จริง — ดังนั้นคุณเห็น UI todo โผล่ในแผงขวา (ไม่ใช่แค่ console) ลองคลิกปุ่ม "เพิ่ม" ดู</p></div>
+
+        <div class="ts-lab">
+          <div class="ts-bar">
+            <span class="ts-title">🧪 Lab 8.1 — Todo strictly typed (เรนเดอร์จริง)</span>
+            <span class="ts-mode">TS</span>
+            <button class="btn btn-sm btn-primary ts-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost ts-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost ts-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="ts-task"><b>โจทย์:</b> ① รันดู todo โผล่ในแผงขวา ② เติมฟังก์ชัน <code>addTodo(text)</code> ที่ push todo ใหม่ (id เพิ่มเอง) แล้ว render ใหม่ ③ ผูกปุ่ม "เพิ่ม" ให้เรียก <code>addTodo</code> ด้วยข้อความจาก input — สังเกตว่าถ้าส่ง type ผิดเข้า addTodo จะเกิด type error</p>
+          <div class="ts-body">
+            <div class="ts-editor"><textarea class="ts-code" spellcheck="false">interface Todo { id: number; text: string; done: boolean; }
+
+let todos: Todo[] = [
+  { id: 1, text: "เรียน TypeScript", done: true },
+  { id: 2, text: "ทำโปรเจกต์", done: false },
+];
+let nextId = 3;
+
+function render(): void {
+  const root = document.getElementById("root")!;
+  root.innerHTML =
+    "&lt;h3&gt;📝 Todo (" + todos.length + ")&lt;/h3&gt;" +
+    "&lt;ul&gt;" +
+    todos.map((t) =&gt;
+      "&lt;li&gt;" + (t.done ? "✅ " : "⬜ ") + t.text + "&lt;/li&gt;"
+    ).join("") +
+    "&lt;/ul&gt;" +
+    "&lt;input id='inp' placeholder='งานใหม่...' /&gt; " +
+    "&lt;button id='add'&gt;เพิ่ม&lt;/button&gt;";
+
+  document.getElementById("add")!.onclick = () =&gt; {
+    const inp = document.getElementById("inp") as HTMLInputElement;
+    addTodo(inp.value);
+    inp.value = "";
+  };
+}
+
+// เติมฟังก์ชันนี้: push todo ใหม่แล้ว render
+function addTodo(text: string): void {
+  // TODO: เพิ่ม todo { id: nextId++, text, done: false } แล้วเรียก render()
+}
+
+render();
+console.log("เริ่มต้น", todos.length, "รายการ");</textarea></div>
+            <div class="ts-preview"></div>
+          </div>
+          <p class="ts-hint">💡 <code>as HTMLInputElement</code> คือ type assertion — บอก TS ว่า "เรามั่นใจว่า element นี้เป็น input" จึงใช้ <code>.value</code> ได้</p>
+          <script type="text/plain" class="ts-solution-src">interface Todo { id: number; text: string; done: boolean; }
+
+let todos: Todo[] = [
+  { id: 1, text: "เรียน TypeScript", done: true },
+  { id: 2, text: "ทำโปรเจกต์", done: false },
+];
+let nextId = 3;
+
+function render(): void {
+  const root = document.getElementById("root")!;
+  root.innerHTML =
+    "&lt;h3&gt;📝 Todo (" + todos.length + ")&lt;/h3&gt;" +
+    "&lt;ul&gt;" +
+    todos.map((t) =&gt;
+      "&lt;li&gt;" + (t.done ? "✅ " : "⬜ ") + t.text + "&lt;/li&gt;"
+    ).join("") +
+    "&lt;/ul&gt;" +
+    "&lt;input id='inp' placeholder='งานใหม่...' /&gt; " +
+    "&lt;button id='add'&gt;เพิ่ม&lt;/button&gt;";
+
+  document.getElementById("add")!.onclick = () =&gt; {
+    const inp = document.getElementById("inp") as HTMLInputElement;
+    addTodo(inp.value);
+    inp.value = "";
+  };
+}
+
+function addTodo(text: string): void {
+  todos.push({ id: nextId++, text, done: false });
+  render();
+}
+
+render();
+console.log("เริ่มต้น", todos.length, "รายการ");</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 8</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "<code>as HTMLInputElement</code> เรียกว่าอะไรและใช้ทำไม?",
+              "options": ["การประกาศตัวแปร", "type assertion — บอก TS ว่าเรามั่นใจใน type ที่แคบกว่า", "การสร้าง interface", "generic"],
+              "answer": 1,
+              "explain": "type assertion (as) ใช้เมื่อเรารู้ type จริงที่แคบกว่าที่ TS infer ได้ เช่น element ที่ดึงมาเป็น input แน่นอน"
+            },
+            {
+              "q": "ทำไมการใส่ type ให้ state (todos: Todo[]) จึงช่วยลดบั๊กในโปรเจกต์นี้?",
+              "options": ["ทำให้สีสวยขึ้น", "ถ้า push ข้อมูลผิดรูปเข้า array จะถูกเตือนก่อนรัน", "ทำให้โหลดเร็วขึ้น", "ไม่ต้องใช้ฟังก์ชัน"],
+              "answer": 1,
+              "explain": "เมื่อ array ถูก type ไว้ การเพิ่ม/แก้ไขข้อมูลผิดรูปจะถูก compiler จับได้ทันที ลดบั๊กตอนรัน"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <div class="pager">
+        <a href="react-course.html"><small>← ก่อนหน้า</small><b>React</b></a>
+        <a class="next" href="tailwind-course.html"><small>ถัดไป →</small><b>TailwindCSS — Utility-first CSS</b></a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© <span id="year">2569</span> LearnWeb — <span class="credit"><span class="credit-label">สร้างจาก AI โดย</span><a class="gh-badge" href="https://github.com/WichayaR" target="_blank" rel="noopener" aria-label="GitHub ของ WichayaR"><svg class="gh-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>WichayaR</a></span></span></span>
+        <span><a href="tailwind-course.html">ไปบทถัดไป →</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="to-top" aria-label="กลับขึ้นด้านบน">↑</button>
+
+  <script src="js/main.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/ts-lab.js"></script>
+</body>
+</html>

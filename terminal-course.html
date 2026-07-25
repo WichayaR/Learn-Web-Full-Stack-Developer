@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terminal &amp; File System — LearnWeb เรียนเขียนเว็บภาษาไทย</title>
+  <meta name="description" content="เรียนใช้ Terminal และระบบไฟล์ภาษาไทย 6 บท ตั้งแต่คำสั่งพื้นฐานถึง pipe/grep พร้อม shell simulator ฝึกพิมพ์คำสั่งจริง">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem('learnweb-theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+</head>
+<body class="t-shell" data-page="shell">
+
+  <div id="read-progress"></div>
+
+  <nav class="navbar">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>LearnWeb<small>HTML • CSS • JS</small></span>
+      </a>
+            <div class="nav-actions">
+        <a class="nav-cta" href="html-course.html">🚀 เริ่มเรียน</a>
+
+        <button id="theme-toggle" class="theme-switch" role="switch" aria-checked="false" aria-label="สลับโหมดสว่าง/มืด">
+          <span class="ts-track">
+            <span class="ts-knob">
+              <svg class="ts-k-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22"/><line x1="4.9" y1="4.9" x2="6.7" y2="6.7"/><line x1="17.3" y1="17.3" x2="19.1" y2="19.1"/><line x1="2" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22" y2="12"/><line x1="4.9" y1="19.1" x2="6.7" y2="17.3"/><line x1="17.3" y1="6.7" x2="19.1" y2="4.9"/></g></svg>
+              <svg class="ts-k-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            </span>
+          </span>
+        </button>
+        <button id="menu-toggle" class="icon-btn" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <span class="crumb">🏠 <a href="index.html">หน้าแรก</a> → Terminal &amp; File System</span>
+      <h1><span class="logo-badge">&gt;_</span> Terminal &amp; File System</h1>
+      <p class="desc">ก่อนจะ <code>git commit</code> หรือ <code>npm install</code> ได้คล่อง คุณต้อง<strong>คุยกับเครื่องผ่าน terminal</strong> เป็นก่อน — หลักสูตรนี้สอนตั้งแต่เปิด terminal ขึ้นมา จนถึงนำทางไฟล์ สร้างโฟลเดอร์ และกรองข้อมูลด้วย pipe และที่พิเศษ: <strong>shell simulator</strong> ให้คุณพิมพ์คำสั่งจริงบนระบบไฟล์จำลองได้ทันที</p>
+    </div>
+  </header>
+
+  <div class="container course-layout">
+
+    <aside class="toc">
+      <div class="toc-title">สารบัญ (6 บท)</div>
+      <ul>
+        <li><a href="#l1"><span class="n">01</span> Terminal คืออะไร</a></li>
+        <li><a href="#l2"><span class="n">02</span> นำทางในระบบไฟล์</a></li>
+        <li><a href="#l3"><span class="n">03</span> สร้าง ย้าย ลบ + redirect</a></li>
+        <li><a href="#l4"><span class="n">04</span> ค้นหาและกรอง (grep/pipe)</a></li>
+        <li><a href="#l5"><span class="n">05</span> สิทธิ์และผู้ใช้</a></li>
+        <li><a href="#l6"><span class="n">06</span> สคริปต์และคำสั่งมีประโยชน์</a></li>
+      </ul>
+    </aside>
+
+    <main>
+
+      <!-- ================= บทที่ 1 ================= -->
+      <section class="lesson" id="l1">
+        <div class="lesson-head">
+          <span class="lesson-num">1</span>
+          <h2>Terminal คืออะไร — หน้าจอที่คุยด้วยข้อความ</h2>
+          <span class="tag">พื้นฐานมาก</span>
+        </div>
+
+        <p><strong>Terminal</strong> (หรือ command line / shell) คือโปรแกรมที่คุณ<strong>พิมพ์คำสั่งเป็นข้อความ</strong>แล้วเครื่องทำตาม — แทนที่จะคลิกไอคอนใน GUI คุณพิมพ์ <code>ls</code> เพื่อดูไฟล์, <code>cd</code> เพื่อเข้าโฟลเดอร์ นักพัฒนาใช้มันเพราะ<strong>เร็ว ทำซ้ำได้ และเขียนเป็นสคริปต์อัตโนมัติได้</strong> — ทุกเครื่องมือที่คุณเรียนมา (Git, Node, npm) ล้วนรันใน terminal</p>
+
+        <h3>โครงสร้างของหนึ่งคำสั่ง</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">terminal</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code>ls   -la   ~/documents
+└┬  └┬┘   └────┬────┘
+ command flag   argument
+ (ทำอะไร) (ตัวเลือก) (ทำกับอะไร)</code></pre>
+        </div>
+        <ul>
+          <li><strong>command</strong> — ชื่อคำสั่ง เช่น <code>ls</code>, <code>cd</code>, <code>mkdir</code></li>
+          <li><strong>flag/option</strong> — ปรับพฤติกรรม มักขึ้นต้น <code>-</code> (สั้น) หรือ <code>--</code> (ยาว) เช่น <code>-l</code>, <code>--help</code></li>
+          <li><strong>argument</strong> — เป้าหมาย เช่น ชื่อไฟล์/โฟลเดอร์</li>
+        </ul>
+        <p>บรรทัดที่ขึ้นต้นด้วย <code>$</code> หรือ <code>&gt;</code> คือ <strong>prompt</strong> — เครื่องบอกว่า "พร้อมรับคำสั่งแล้ว" ส่วนข้อความก่อนหน้ามักบอกผู้ใช้/โฟลเดอร์ปัจจุบัน</p>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p><strong>เปิด terminal จริงบนเครื่องคุณ:</strong> Windows → ค้นหา "Git Bash" หรือ "PowerShell" • macOS → Terminal (หรือ iTerm2) • Linux → Ctrl+Alt+T — ลองพิมพ์ <code>echo สวัสดี</code> แล้วกด Enter ดู! (Lab ด้านล่างเป็น simulator ฝึกได้ทันทีโดยไม่ต้องเปิดอะไร)</p></div>
+
+        <div class="shell-lab">
+          <div class="shell-bar">
+            <span class="shell-title">🧪 Lab 1.1 — คำสั่งแรกของคุณ</span>
+            <button class="btn btn-sm btn-primary shell-run">▶ รันสคริปต์</button>
+            <button class="btn btn-sm btn-ghost shell-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost shell-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="shell-task"><b>โจทย์:</b> พิมพ์ทีละคำสั่งในช่องด้านล่าง (กด Enter) หรือแก้ไขสคริปต์ซ้ายแล้วกด ▶ รัน: ① <code>help</code> ดูคำสั่งทั้งหมด ② <code>pwd</code> ดูที่อยู่ปัจจุบัน ③ <code>ls</code> ดูไฟล์ ④ <code>touch note.txt</code> สร้างไฟล์ใหม่ ⑤ <code>mkdir practice</code> สร้างโฟลเดอร์</p>
+          <div class="shell-out"></div>
+          <p class="shell-hint">💡 ช่องซ้ายคือ "สคริปต์" (รันทีละบรรทัด) ช่องพิมพ์ด้านล่างคือ "interactive" — ทั้งคู่ใช้ระบบไฟล์เดียวกัน</p>
+          <textarea class="shell-code" spellcheck="false"># ลองรันสคริปต์นี้ แล้วดูผลทางขวา
+help
+pwd
+ls
+</textarea>
+          <script type="application/json" class="shell-scenario">
+          {
+            "intro": "ยินดีต้อนรับ! คุณอยู่ใน ~/ (home) — มีไฟล์ readme.txt ให้ลอง cat ดู",
+            "start": { "readme.txt": { "t": "f", "x": "ยินดีต้อนรับสู่ terminal 🐚" } },
+            "tasks": [
+              { "desc": "สร้างไฟล์ note.txt (touch note.txt)", "check": "isfile:note.txt" },
+              { "desc": "สร้างโฟลเดอร์ practice (mkdir practice)", "check": "isdir:practice" }
+            ]
+          }
+          </script>
+          <script type="text/plain" class="shell-solution-src">help
+pwd
+ls
+touch note.txt
+mkdir practice
+ls
+</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 1</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "ในคำสั่ง <code>ls -la ~/docs</code> ส่วน <code>-la</code> เรียกว่าอะไร?",
+              "options": ["argument", "flag/option", "prompt", "path"],
+              "answer": 1,
+              "explain": "-la คือ flag (ตัวเลือก) ที่ปรับพฤติกรรมของ ls — ส่วน ~/docs คือ argument (เป้าหมาย)"
+            },
+            {
+              "q": "ทำไมนักพัฒนาจึงนิยมใช้ terminal แทน GUI?",
+              "options": ["ดูเท่กว่า", "เร็ว ทำซ้ำได้ และเขียนเป็นสคริปต์อัตโนมัติได้", "GUI ใช้ไม่ได้บนเซิร์ฟเวอร์เสมอ", "ถูกกว่า"],
+              "answer": 1,
+              "explain": "terminal แปลงการทำงานเป็นข้อความที่บันทึก/ทำซ้ำ/อัตโนมัติได้ — นี่คือเหตุผลที่ Git, Node, deploy ล้วนใช้มัน"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 2 ================= -->
+      <section class="lesson" id="l2">
+        <div class="lesson-head">
+          <span class="lesson-num">2</span>
+          <h2>นำทางในระบบไฟล์ — pwd, ls, cd และ path</h2>
+          <span class="tag">พื้นฐาน</span>
+        </div>
+
+        <p>ระบบไฟล์คือ<strong>ต้นไม้ของโฟลเดอร์</strong> และคุณ "ยืน" อยู่ที่โฟลเดอร์หนึ่งเสมอ (current directory) สามคำสั่งหลัก:</p>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">terminal</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code>pwd              # print working directory — ฉันอยู่ไหน
+ls               # list — ดูว่ามีอะไรในโฟลเดอร์นี้
+ls -l            # แบบละเอียด (สิทธิ์, ขนาด, วันเวลา)
+cd documents     # เข้าโฟลเดอร์ documents
+cd ..            # ถอยออก 1 ชั้น (parent)
+cd ~             # กลับ home (หรือ cd เฉย ๆ)
+cd /             # ไป root (รากของระบบ)</code></pre>
+        </div>
+
+        <h3>Path: relative vs absolute</h3>
+        <ul>
+          <li><strong>absolute</strong> — เริ่มจาก <code>/</code> (ราก) ชี้ชัดเสมอ เช่น <code>/home/user/documents</code></li>
+          <li><strong>relative</strong> — เทียบจากที่ที่ยืนอยู่ เช่น <code>documents</code>, <code>../downloads</code></li>
+          <li><code>.</code> = โฟลเดอร์ปัจจุบัน • <code>..</code> = โฟลเดอร์แม่ • <code>~</code> = home ของคุณ</li>
+        </ul>
+
+        <div class="callout info"><span class="c-icon">📌</span><p><strong>Tab completion:</strong> ใน terminal จริง พิมพ์ <code>cd doc</code> แล้วกด <kbd>Tab</kbd> — มันจะเติม <code>documents</code> ให้เอง! ประหยัดเวลาและกันพิมพ์ผิด — ลองใช้ให้เป็นนิสัย</p></div>
+
+        <div class="shell-lab">
+          <div class="shell-bar">
+            <span class="shell-title">🧪 Lab 2.1 — เดินเล่นในต้นไม้โฟลเดอร์</span>
+            <button class="btn btn-sm btn-primary shell-run">▶ รันสคริปต์</button>
+            <button class="btn btn-sm btn-ghost shell-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost shell-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="shell-task"><b>โจทย์:</b> โครงสร้างมี <code>documents/2024/report.txt</code> และ <code>downloads/</code> — ① <code>cd documents</code> ② <code>cd 2024</code> (ตรวจว่าถึง report) ③ <code>cd ~</code> กลับ home ④ <code>cd downloads</code> — ดู prompt ทางซ้ายเปลี่ยนตามที่อยู่</p>
+          <div class="shell-out"></div>
+          <textarea class="shell-code" spellcheck="false">cd documents
+ls
+cd 2024
+ls
+</textarea>
+          <script type="application/json" class="shell-scenario">
+          {
+            "intro": "ลอง cd เข้า-ออก โฟลเดอร์ — ดู prompt เปลี่ยนตามที่อยู่",
+            "start": {
+              "documents": { "t": "d", "c": { "2024": { "t": "d", "c": { "report.txt": { "t": "f", "x": "รายงานประจำปี" } } }, "notes.txt": { "t": "f", "x": "จดบันทึก" } } },
+              "downloads": { "t": "d", "c": {} }
+            },
+            "tasks": [
+              { "desc": "เข้า documents (cd documents)", "check": "cwd:documents" },
+              { "desc": "เข้า documents/2024 (cd 2024)", "check": "cwd:documents/2024" },
+              { "desc": "เข้า downloads จาก home (cd ~ แล้ว cd downloads)", "check": "cwd:downloads" }
+            ]
+          }
+          </script>
+          <script type="text/plain" class="shell-solution-src">cd documents
+cd 2024
+ls
+cd ~
+cd downloads
+pwd
+</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 2</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "<code>cd ..</code> ทำอะไร?",
+              "options": ["ไป root", "ถอยออก 1 ชั้น (ไปโฟลเดอร์แม่)", "ไป home", "ลบโฟลเดอร์"],
+              "answer": 1,
+              "explain": ".. แทนโฟลเดอร์แม่ — cd .. จึงถอยขึ้น 1 ชั้น ส่วน cd ~ ไป home, cd / ไป root"
+            },
+            {
+              "q": "path แบบ absolute ต่างจาก relative อย่างไร?",
+              "options": ["absolute ยาวกว่าเสมอ", "absolute เริ่มจาก / ชี้ชัดไม่ขึ้นกับที่ยืนอยู่, relative เทียบจากโฟลเดอร์ปัจจุบัน", "relative ใช้ไม่ได้บน Windows", "ไม่ต่างกัน"],
+              "answer": 1,
+              "explain": "absolute = ที่อยู่เต็มจากราก (มั่นคง) • relative = เทียบจากที่ปัจจุบัน (สั้นแต่ขึ้นกับบริบท)"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 3 ================= -->
+      <section class="lesson" id="l3">
+        <div class="lesson-head">
+          <span class="lesson-num">3</span>
+          <h2>สร้าง ย้าย ลบ + redirect (&gt; &gt;&gt;)</h2>
+          <span class="tag">พื้นฐาน</span>
+        </div>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">terminal</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code>mkdir project            # สร้างโฟลเดอร์
+mkdir -p a/b/c           # -p สร้างซ้อนหลายชั้นทีเดียว
+touch index.html         # สร้างไฟล์ว่าง (หรืออัปเดตเวลา)
+cat note.txt             # ดูเนื้อหาไฟล์
+echo "สวัสดี" &gt; hi.txt    # เขียน "สวัสดี" ลง hi.txt (ทับของเดิม)
+echo "เพิ่ม" &gt;&gt; hi.txt    # เพิ่มต่อท้าย (ไม่ทับ)
+cp a.txt b.txt           # คัดลอก
+mv a.txt c.txt           # ย้าย / เปลี่ยนชื่อ
+rm note.txt              # ลบไฟล์
+rm -r project            # ลบโฟลเดอร์ทั้งก้อน (ระวัง!)</code></pre>
+        </div>
+
+        <div class="callout warn"><span class="c-icon">⚠️</span><p><strong>rm ไม่มีถังขยะ!</strong> ลบแล้วลบเลย กู้ยาก — โดยเฉพาะ <code>rm -rf</code> ที่ลบซ้อนแบบไม่ถาม ก่อนรันให้ <code>pwd</code> + <code>ls</code> ดูให้แน่ใจก่อนเสมอว่าอยู่ถูกที่</p></div>
+
+        <h3>Redirect — ส่งผลลัพธ์ไปแทนที่จอ</h3>
+        <p>ปกติคำสั่งพิมพ์ผลออกจอ (stdout) — แต่คุณ "เบี่ยง" มันไปลงไฟล์ได้: <code>&gt;</code> ทับ/สร้างไฟล์, <code>&gt;&gt;</code> ต่อท้าย</p>
+
+        <div class="shell-lab">
+          <div class="shell-bar">
+            <span class="shell-title">🧪 Lab 3.1 — สร้างโครงสร้างโปรเจกต์ + เขียนไฟล์</span>
+            <button class="btn btn-sm btn-primary shell-run">▶ รันสคริปต์</button>
+            <button class="btn btn-sm btn-ghost shell-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost shell-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="shell-task"><b>โจทย์:</b> เริ่มจากโฟลเดอร์ว่าง — ① <code>mkdir src</code> ② เขียน <code>&lt;h1&gt;Hi&lt;/h1&gt;</code> ลง <code>src/index.html</code> ด้วย <code>echo ... &gt;</code> ③ <code>mkdir -p assets/img</code> สร้างซ้อน ④ ตรวจด้วย <code>cat src/index.html</code> และ <code>tree</code></p>
+          <div class="shell-out"></div>
+          <p class="shell-hint">💡 <code>tree</code> แสดงโครงสร้างโฟลเดอร์เป็นแผนผัง — ใช้ดูภาพรวมได้ชัดเจนมาก</p>
+          <textarea class="shell-code" spellcheck="false">mkdir src
+echo "<h1>Hi</h1>" > src/index.html
+cat src/index.html
+</textarea>
+          <script type="application/json" class="shell-scenario">
+          {
+            "intro": "สร้างโครงสร้างโปรเจกต์จากศูนย์ — เริ่มจากโฟลเดอร์ว่าง",
+            "start": {},
+            "tasks": [
+              { "desc": "สร้างโฟลเดอร์ src", "check": "isdir:src" },
+              { "desc": "สร้าง src/index.html ที่มี <h1>", "check": "contains:src/index.html:<h1>" },
+              { "desc": "สร้าง assets/img ซ้อนกัน (mkdir -p)", "check": "isdir:assets/img" }
+            ]
+          }
+          </script>
+          <script type="text/plain" class="shell-solution-src">mkdir src
+echo "<h1>Hi</h1>" > src/index.html
+mkdir -p assets/img
+touch assets/logo.png
+cat src/index.html
+tree
+</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 3</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "<code>echo \"x\" &gt; f.txt</code> ต่างจาก <code>echo \"x\" &gt;&gt; f.txt</code> อย่างไร?",
+              "options": ["ไม่ต่างกัน", "> ทับเนื้อหาเดิม, >> ต่อท้ายของเดิม", ">> ทับ, > ต่อท้าย", "> ลบไฟล์"],
+              "answer": 1,
+              "explain": "> สร้าง/ทับไฟล์ด้วยเนื้อหาใหม่ ส่วน >> เพิ่มต่อท้ายโดยไม่ลบของเดิม"
+            },
+            {
+              "q": "<code>mv a.txt b.txt</code> ในโฟลเดอร์เดียวกัน ทำอะไร?",
+              "options": ["คัดลอก", "เปลี่ยนชื่อ a.txt เป็น b.txt", "ลบ a.txt", "ย้ายไป root"],
+              "answer": 1,
+              "explain": "mv = move — ถ้าอยู่โฟลเดอร์เดียวกันคือการเปลี่ยนชื่อ ถ้าคนละโฟลเดอร์คือการย้าย"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 4 ================= -->
+      <section class="lesson" id="l4">
+        <div class="lesson-head">
+          <span class="lesson-num">4</span>
+          <h2>ค้นหาและกรอง — grep, pipe, wildcard</h2>
+          <span class="tag">ปานกลาง</span>
+        </div>
+
+        <p>พลังจริงของ terminal อยู่ที่การ<strong>ต่อคำสั่งเข้าด้วยกัน</strong> เหมือนสายพานการผลิต</p>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">terminal</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code>grep "ERROR" log.txt        # ค้นหาบรรทัดที่มี "ERROR" ในไฟล์
+grep -i "error" log.txt     # -i ไม่สนตัวพิมพ์ใหญ่/เล็ก
+grep -r "TODO" .            # -r ค้นหาทุกไฟล์ในโฟลเดอร์นี้
+
+# pipe (|): ส่ง output ของคำสั่งซ้าย เป็น input ของคำสั่งขวา
+cat log.txt | grep "ERROR"  # เหมือน grep ERROR log.txt
+cat log.txt | grep "ERROR" | wc -l   # นับว่ามี ERROR กี่บรรทัด
+
+# wildcard: * = อะไรก็ได้
+ls *.txt                    # ไฟล์ .txt ทั้งหมด
+rm *.log                    # ลบทุก .log (ระวัง!)</code></pre>
+        </div>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p><strong>pipe คือปรัชญา Unix:</strong> "ทำอย่างหนึ่งให้ดี แล้วต่อเข้าด้วยกัน" — คำสั่งเล็ก ๆ (cat, grep, wc, sort, head) เมื่อต่อด้วย <code>|</code> จะแก้ปัญหาซับซ้อนได้โดยไม่ต้องเขียนโปรแกรม</p></div>
+
+        <div class="shell-lab">
+          <div class="shell-bar">
+            <span class="shell-title">🧪 Lab 4.1 — กรอง log ด้วย grep + pipe + redirect</span>
+            <button class="btn btn-sm btn-primary shell-run">▶ รันสคริปต์</button>
+            <button class="btn btn-sm btn-ghost shell-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost shell-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="shell-task"><b>โจทย์:</b> มี <code>log.txt</code> ผสม INFO/ERROR/WARN — ① <code>grep ERROR log.txt</code> ดูบรรทัด error ② บันทึกผลลง <code>errors.txt</code> ด้วย redirect ③ สร้าง <code>info.txt</code> จาก <code>grep INFO log.txt &gt; info.txt</code> ④ ลอง <code>cat log.txt | grep WARN</code> แบบ pipe</p>
+          <div class="shell-out"></div>
+          <textarea class="shell-code" spellcheck="false">grep ERROR log.txt
+grep ERROR log.txt > errors.txt
+cat errors.txt
+</textarea>
+          <script type="application/json" class="shell-scenario">
+          {
+            "intro": "กรองบรรทัดที่ต้องการจาก log — ฝึก grep, pipe, redirect",
+            "start": { "log.txt": { "t": "f", "x": "INFO: server started\nERROR: db connection failed\nINFO: user login\nWARN: low memory\nERROR: timeout\nINFO: request ok" } },
+            "tasks": [
+              { "desc": "สร้าง errors.txt ที่มีเฉพาะบรรทัด ERROR", "check": "contains:errors.txt:ERROR" },
+              { "desc": "สร้าง info.txt ที่มีเฉพาะบรรทัด INFO", "check": "contains:info.txt:INFO" }
+            ]
+          }
+          </script>
+          <script type="text/plain" class="shell-solution-src">grep ERROR log.txt > errors.txt
+grep INFO log.txt > info.txt
+cat log.txt | grep WARN
+cat errors.txt
+</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 4</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "เครื่องหมาย pipe <code>|</code> ทำหน้าที่อะไร?",
+              "options": ["เขียนลงไฟล์", "ส่ง output ของคำสั่งซ้ายเป็น input ของคำสั่งขวา", "รันสองคำสั่งพร้อมกัน", "ลบผลลัพธ์"],
+              "answer": 1,
+              "explain": "pipe เชื่อมคำสั่งเป็นสายพาน — cat file | grep x | wc -l คือ \"อ่าน → กรอง → นับ\" ต่อเนื่องกัน"
+            },
+            {
+              "q": "<code>ls *.txt</code> เครื่องหมาย * หมายถึงอะไร?",
+              "options": ["ตัวอักษรเดียว", "อะไรก็ได้ (wildcard) — จับคู่ทุกชื่อที่ลงท้าย .txt", "ยกเว้น .txt", "ซ้ำคำสั่ง"],
+              "answer": 1,
+              "explain": "* คือ wildcard แทนอักขระกี่ตัวก็ได้ — *.txt จึงหมายถึงทุกไฟล์ที่ลงท้ายด้วย .txt"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 5 ================= -->
+      <section class="lesson" id="l5">
+        <div class="lesson-head">
+          <span class="lesson-num">5</span>
+          <h2>สิทธิ์และผู้ใช้ — chmod, sudo, ตัวแปรสภาพแวดล้อม</h2>
+          <span class="tag">ปานกลาง</span>
+        </div>
+
+        <p>ทุกไฟล์/โฟลเดอร์มี<strong>สิทธิ์ (permission)</strong> 3 ระดับ × 3 กลุ่ม: อ่าน (r) / เขียน (w) / รัน (x) สำหรับ <strong>เจ้าของ (user) / กลุ่ม (group) / คนอื่น (other)</strong></p>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">terminal</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code>ls -l                # ดูสิทธิ์ เช่น -rwxr-xr--
+#                     │└┬┘└┬┘└┬┘
+#                     │ u   g   o   (user/group/other)
+
+chmod +x run.sh      # เพิ่มสิทธิ์ "รัน" ให้ run.sh
+chmod 755 run.sh     # ตั้งสิทธิ์เป็นตัวเลข (rwx r-x r-x)
+chmod 644 note.txt   # rw- r-- r-- (ไฟล์ทั่วไป)
+
+whoami               # ฉันคือใคร
+sudo apt update      # รันคำสั่งด้วยสิทธิ์ admin (superuser) — ระบบจะขอรหัสผ่าน
+echo $HOME           # ดูตัวแปรสภาพแวดล้อม (HOME, PATH, USER...)</code></pre>
+        </div>
+
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th>ตัวเลข</th><th>สิทธิ์</th><th>ความหมาย</th></tr></thead>
+          <tbody>
+            <tr><td>7</td><td>rwx</td><td>อ่าน+เขียน+รัน</td></tr>
+            <tr><td>5</td><td>r-x</td><td>อ่าน+รัน</td></tr>
+            <tr><td>4</td><td>r--</td><td>อ่านอย่างเดียว</td></tr>
+            <tr><td>0</td><td>---</td><td>ไม่มีสิทธิ์</td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="callout warn"><span class="c-icon">⚠️</span><p><strong>sudo = superuser do</strong> — มันให้สิทธิ์สูงสุด ทำอะไรก็ได้รวมถึงลบระบบทั้งเครื่อง (<code>sudo rm -rf /</code> คือตำนานหายนะ) ใช้เฉพาะเมื่อจำเป็นและเข้าใจคำสั่งนั้นจริง ๆ</p></div>
+
+        <h3>ตัวแปรสภาพแวดล้อม (environment variables)</h3>
+        <p>คือค่าที่ระบบ/โปรแกรมอ่านได้ทั่ว เช่น <code>PATH</code> (บอกว่าหาคำสั่งที่ไหน), <code>HOME</code>, และค่าที่คุณตั้งเองเพื่อเก็บการตั้งค่า/ความลับ (เชื่อมกับ <code>.env</code> ในบท Node ที่ 8)</p>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 5</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "<code>chmod +x run.sh</code> ทำอะไร?",
+              "options": ["ลบไฟล์", "เพิ่มสิทธิ์ให้ run.sh รันได้ (execute)", "เปลี่ยนชื่อ", "เข้ารหัสไฟล์"],
+              "answer": 1,
+              "explain": "+x เพิ่มสิทธิ์ execute — จำเป็นก่อนรันสคริปต์ shell ด้วย ./run.sh"
+            },
+            {
+              "q": "ทำไมต้องระวัง <code>sudo</code>?",
+              "options": ["มันช้า", "มันให้สิทธิ์สูงสุด ทำอะไรก็ได้รวมถึงทำลายระบบ — ใช้เฉพาะเมื่อจำเป็น", "มันใช้ได้บน Windows เท่านั้น", "มันลบตัวแปร"],
+              "answer": 1,
+              "explain": "sudo = สิทธิ์ root — พลังมากจึงอันตราย ต้องแน่ใจว่าคำสั่งที่รันถูกต้องก่อนกด Enter"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 6 ================= -->
+      <section class="lesson" id="l6">
+        <div class="lesson-head">
+          <span class="lesson-num">6</span>
+          <h2>สคริปต์ shell และคำสั่งที่ควรรู้จัก</h2>
+          <span class="tag">ระดับกลาง • บทส่งท้าย</span>
+        </div>
+
+        <p>เมื่อคุณพิมพ์ชุดคำสั่งเดิมซ้ำ ๆ — <strong>เขียนมันลงไฟล์สคริปต์</strong> แล้วรันทีเดียว:</p>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">bash</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code>#!/bin/bash                # shebang — บอกว่าใช้ shell ไหนรัน
+# setup.sh — เตรียมโปรเจกต์
+echo "กำลังสร้างโครงสร้าง..."
+mkdir -p src assets
+touch src/index.html src/style.css src/script.js
+echo "เสร็จ! โครงสร้าง:"
+tree</code></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">terminal</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code>chmod +x setup.sh          # ทำให้รันได้
+./setup.sh                 # รันสคริปต์</code></pre>
+        </div>
+
+        <h3>คำสั่ง/เทคนิคที่ควรรู้จัก</h3>
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th>คำสั่ง/เทคนิค</th><th>ประโยชน์</th></tr></thead>
+          <tbody>
+            <tr><td><code>history</code></td><td>ดูคำสั่งที่เคยพิมพ์ (กด ↑ ก็เรียกคำสั่งเก่าได้)</td></tr>
+            <tr><td><code>clear</code> / Ctrl+L</td><td>ล้างจอให้โล่ง</td></tr>
+            <tr><td><code>man ls</code></td><td>คู่มือคำสั่ง (manual) — อ่านเมื่อสงสัย flag</td></tr>
+            <tr><td><code>cmd1 &amp;&amp; cmd2</code></td><td>รัน cmd2 <em>เฉพาะเมื่อ</em> cmd1 สำเร็จ</td></tr>
+            <tr><td><code>cmd1 ; cmd2</code></td><td>รันทั้งสองโดยไม่สนผล</td></tr>
+            <tr><td>Ctrl+C</td><td>หยุดคำสั่งที่กำลังรัน</td></tr>
+            <tr><td>Tab</td><td>เติมชื่อไฟล์/คำสั่งอัตโนมัติ</td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="shell-lab">
+          <div class="shell-bar">
+            <span class="shell-title">🧪 Lab 6.1 — รันสคริปต์สร้างโปรเจกต์เว็บ</span>
+            <button class="btn btn-sm btn-primary shell-run">▶ รันสคริปต์</button>
+            <button class="btn btn-sm btn-ghost shell-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost shell-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="shell-task"><b>โจทย์:</b> สคริปต์ซ้ายคือสิ่งที่ <code>setup.sh</code> จะทำ — กด ▶ รัน แล้วดูมันสร้างโฟลเดอร์ <code>mysite/</code> พร้อม <code>index.html</code>, <code>style.css</code>, <code>script.css</code> และ <code>README.md</code> เสร็จแล้วตรวจด้วย <code>tree mysite</code> ในช่องพิมพ์</p>
+          <div class="shell-out"></div>
+          <textarea class="shell-code" spellcheck="false">mkdir mysite
+touch mysite/index.html
+touch mysite/style.css
+touch mysite/script.js
+echo "# My Site" > mysite/README.md
+tree mysite
+</textarea>
+          <script type="application/json" class="shell-scenario">
+          {
+            "intro": "จำลองการรันสคริปต์เตรียมโปรเจกต์ — รันแล้วตรวจโครงสร้างด้วย tree",
+            "start": {},
+            "tasks": [
+              { "desc": "สร้างโฟลเดอร์ mysite", "check": "isdir:mysite" },
+              { "desc": "สร้าง mysite/index.html", "check": "isfile:mysite/index.html" },
+              { "desc": "สร้าง mysite/style.css และ script.js", "check": "isfile:mysite/script.js" },
+              { "desc": "สร้าง mysite/README.md ที่มีข้อความ", "check": "contains:mysite/README.md:My Site" }
+            ]
+          }
+          </script>
+          <script type="text/plain" class="shell-solution-src">mkdir mysite
+touch mysite/index.html
+touch mysite/style.css
+touch mysite/script.js
+echo "# My Site" > mysite/README.md
+tree mysite
+</script>
+        </div>
+
+        <div class="callout info"><span class="c-icon">🎉</span><p><strong>จบหลักสูตร Terminal &amp; File System แล้ว!</strong> ตอนนี้คุณคุยกับเครื่องเป็น — พิมพ์นำทาง สร้าง/ลบไฟล์ กรองข้อมูล และอ่านสคริปต์ออก ความสามารถนี้คือฐานของ Git และ Node ที่คุณเรียนมาแล้ว (และจะคล่องขึ้นมากเมื่อกลับไปลองบนเครื่องจริง) ไปต่อที่ <a href="system-course.html">System &amp; Business Design</a> เพื่อเรียน "คิดก่อนโค้ด" กัน!</p></div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — บทส่งท้ายหลักสูตร</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "บรรทัดแรก <code>#!/bin/bash</code> ในสคริปต์เรียกว่าอะไรและทำหน้าที่ใด?",
+              "options": ["คอมเมนต์ธรรมดา", "shebang — บอกระบบว่าใช้ shell/interpreter ไหนรันสคริปต์นี้", "คำสั่งลบไฟล์", "ตัวแปร"],
+              "answer": 1,
+              "explain": "shebang (#!) บอก OS ว่าจะรันไฟล์นี้ด้วยโปรแกรมใด — #!/bin/bash = ใช้ bash, #!/usr/bin/env node = ใช้ node"
+            },
+            {
+              "q": "<code>npm install &amp;&amp; npm start</code> เครื่องหมาย && หมายถึงอะไร?",
+              "options": ["รันพร้อมกัน", "รัน npm start เฉพาะเมื่อ npm install สำเร็จ", "รัน npm start ก่อน", "ลบผลลัพธ์ install"],
+              "answer": 1,
+              "explain": "&& = AND — คำสั่งขวาจะรันก็ต่อเมื่อคำสั่งซ้ายสำเร็จ (exit code 0) เหมาะกับงานที่ต้องเรียงลำดับและพึ่งพากัน"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <div class="pager">
+        <a href="cs-course.html"><small>← ก่อนหน้า</small><b>คอมพิวเตอร์และอินเทอร์เน็ต</b></a>
+        <a class="next" href="system-course.html"><small>บทเรียนถัดไป →</small><b>System &amp; Business Design</b></a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© <span id="year">2569</span> LearnWeb — <span class="credit"><span class="credit-label">สร้างจาก AI โดย</span><a class="gh-badge" href="https://github.com/WichayaR" target="_blank" rel="noopener" aria-label="GitHub ของ WichayaR"><svg class="gh-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>WichayaR</a></span></span></span>
+        <span><a href="system-course.html">ไป System &amp; Business Design →</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="to-top" aria-label="กลับขึ้นด้านบน">↑</button>
+
+  <script src="js/main.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/shell-lab.js"></script>
+</body>
+</html>

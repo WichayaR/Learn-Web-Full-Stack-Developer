@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Node.js — LearnWeb เรียนเขียนเว็บภาษาไทย</title>
+  <meta name="description" content="เรียน Node.js ภาษาไทย 8 บท ตั้งแต่ event loop ถึงสร้าง HTTP server และเชื่อมฐานข้อมูล พร้อม simulator ฝึกในเบราว์เซอร์">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem('learnweb-theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+</head>
+<body class="t-node" data-page="node">
+
+  <div id="read-progress"></div>
+
+  <nav class="navbar">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>LearnWeb<small>HTML • CSS • JS</small></span>
+      </a>
+            <div class="nav-actions">
+        <a class="nav-cta" href="html-course.html">🚀 เริ่มเรียน</a>
+
+        <button id="theme-toggle" class="theme-switch" role="switch" aria-checked="false" aria-label="สลับโหมดสว่าง/มืด">
+          <span class="ts-track">
+            <span class="ts-knob">
+              <svg class="ts-k-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22"/><line x1="4.9" y1="4.9" x2="6.7" y2="6.7"/><line x1="17.3" y1="17.3" x2="19.1" y2="19.1"/><line x1="2" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22" y2="12"/><line x1="4.9" y1="19.1" x2="6.7" y2="17.3"/><line x1="17.3" y1="6.7" x2="19.1" y2="4.9"/></g></svg>
+              <svg class="ts-k-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            </span>
+          </span>
+        </button>
+        <button id="menu-toggle" class="icon-btn" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <span class="crumb">🏠 <a href="index.html">หน้าแรก</a> → Node.js</span>
+      <h1><span class="logo-badge">🟢</span> Node.js — JavaScript ฝั่งเซิร์ฟเวอร์</h1>
+      <p class="desc">ตลอดหลักสูตรที่ผ่านมา JavaScript ทำงานใน<strong>เบราว์เซอร์</strong> — แต่ <strong>Node.js</strong> พา JS ออกมาวิ่งบน<strong>เซิร์ฟเวอร์</strong> ได้ ทำให้คุณสร้าง backend, API, และเชื่อมฐานข้อมูลด้วยภาษาเดียวที่เรียนมา และนี่คือชิ้นสุดท้ายของฝั่ง server ก่อนไปต่อ React</p>
+    </div>
+  </header>
+
+  <div class="container course-layout">
+
+    <aside class="toc">
+      <div class="toc-title">สารบัญ (8 บท)</div>
+      <ul>
+        <li><a href="#l1"><span class="n">01</span> Node.js คืออะไร</a></li>
+        <li><a href="#l2"><span class="n">02</span> Module system</a></li>
+        <li><a href="#l3"><span class="n">03</span> npm และ package.json</a></li>
+        <li><a href="#l4"><span class="n">04</span> Event Loop</a></li>
+        <li><a href="#l5"><span class="n">05</span> HTTP server แรก</a></li>
+        <li><a href="#l6"><span class="n">06</span> Express framework</a></li>
+        <li><a href="#l7"><span class="n">07</span> Node + Database</a></li>
+        <li><a href="#l8"><span class="n">08</span> โครงสร้างและ deploy</a></li>
+      </ul>
+    </aside>
+
+    <main>
+
+      <!-- ================= บทที่ 1 ================= -->
+      <section class="lesson" id="l1">
+        <div class="lesson-head">
+          <span class="lesson-num">1</span>
+          <h2>Node.js คืออะไร — JS ที่ออกจากเบราว์เซอร์</h2>
+          <span class="tag">พื้นฐานมาก</span>
+        </div>
+
+        <p>JavaScript ในเบราว์เซอร์ถูก "ขัง" ไว้: มันแตะไฟล์ในเครื่องไม่ได้, ไม่มี <code>document</code> ถ้าไม่มีหน้าเว็บ, และทำงานเท่าที่เบราว์เซอร์อนุญาต — <strong>Node.js</strong> คือ runtime ที่เอา engine V8 (ตัวเดียวกับ Chrome) มารัน JS <em>นอกรั้วเบราว์เซอร์</em> บนเครื่อง/เซิร์ฟเวอร์โดยตรง</p>
+
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th></th><th>JS ในเบราว์เซอร์</th><th>JS ใน Node.js</th></tr></thead>
+          <tbody>
+            <tr><td><code>document</code>, <code>window</code></td><td>✅ มี</td><td>❌ ไม่มี (ไม่มีหน้าเว็บ)</td></tr>
+            <tr><td>อ่าน/เขียนไฟล์</td><td>❌ ไม่ได้</td><td>✅ <code>fs</code></td></tr>
+            <tr><td>สร้าง server</td><td>❌ ไม่ได้</td><td>✅ <code>http</code></td></tr>
+            <tr><td>ตัวแปรระบบ/args</td><td>จำกัด</td><td>✅ <code>process</code></td></tr>
+            <tr><td>console, Array, Object...</td><td>✅</td><td>✅ (ภาษา JS เหมือนกันเป๊ะ)</td></tr>
+          </tbody>
+        </table></div>
+
+        <p>นั่นหมายความว่า <strong>ตรรกะภาษาที่คุณเรียนมาทั้งหมด (ตัวแปร, ลูป, ฟังก์ชัน, async/await, array methods) ใช้ได้ใน Node ทันที</strong> — ที่เพิ่มมาคือ "ของเล่นใหม่" อย่างการอ่านไฟล์และสร้างเซิร์ฟเวอร์</p>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p>Lab ด้านล่างคือ <strong>Node simulator</strong> ที่รันโค้ดในสภาพแวดล้อมจำลอง (จับ <code>console.log</code> ให้ดูที่แผง Console) — เขียนได้เหมือนรันบนเครื่องจริง ลองใช้ <code>process</code> จำลองดู</p></div>
+
+        <div class="node-lab" data-mode="console">
+          <div class="node-bar">
+            <span class="node-title">🧪 Lab 1.1 — โค้ด JS เดิม ในโลกของ Node</span>
+            <span class="node-mode">console</span>
+            <button class="btn btn-sm btn-primary node-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost node-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost node-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="node-task"><b>โจทย์:</b> ① รันโค้ดที่คำนวณและ log ผลลัพธ์ (ภาษา JS ที่คุณรู้แล้ว) ② ลองใช้ <code>process.env.NODE_ENV</code> จำลอง ③ สังเกตว่า <em>ไม่มี</em> <code>document</code> — ลอง uncomment บรรทัดสุดท้ายดู error ที่เกิดขึ้น</p>
+          <div class="node-body">
+            <div class="node-editor"><textarea class="node-code" spellcheck="false">// ภาษา JS เดิม ใช้ได้ทันทีใน Node
+const prices = [120, 250, 80, 300];
+const total = prices.reduce((s, p) => s + p, 0);
+console.log("รวม:", total, "บาท");
+console.log("เฉลี่ย:", Math.round(total / prices.length));
+
+// ตัวแปรสภาพแวดล้อม (จำลอง)
+console.log("ENV:", process.env.NODE_ENV);
+
+// document ไม่มีใน Node — ลอง uncomment ดู error
+// console.log(document.title);
+</textarea></div>
+            <div class="node-out"></div>
+          </div>
+          <p class="node-hint">💡 error "document is not defined" คือสัญญาณว่าคุณกำลังอยู่ใน Node ไม่ใช่เบราว์เซอร์ — นี่คือความต่างที่สำคัญที่สุด</p>
+          <script type="text/plain" class="node-solution-src">const prices = [120, 250, 80, 300];
+const total = prices.reduce((s, p) => s + p, 0);
+console.log("รวม:", total, "บาท");
+console.log("เฉลี่ย:", Math.round(total / prices.length));
+console.log("ENV:", process.env.NODE_ENV);
+
+try {
+  console.log(document.title);
+} catch (e) {
+  console.log("❌ ใน Node ไม่มี document:", e.message);
+}
+</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 1</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "ข้อใดคือความต่างที่สำคัญที่สุดของ JS ใน Node.js เทียบกับในเบราว์เซอร์?",
+              "options": ["ใช้คนละภาษา", "Node ไม่มี document/window แต่มี fs/process และสร้าง server ได้", "Node รันช้ากว่าเสมอ", "Node ใช้ได้เฉพาะบน Windows"],
+              "answer": 1,
+              "explain": "ภาษา JS เหมือนกัน แต่ \"สภาพแวดล้อม\" ต่างกัน — Node ไม่มี DOM แต่มี API ระดับระบบ/เซิร์ฟเวอร์แทน"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 2 ================= -->
+      <section class="lesson" id="l2">
+        <div class="lesson-head">
+          <span class="lesson-num">2</span>
+          <h2>Module system — แบ่งโค้ดเป็นชิ้น</h2>
+          <span class="tag">พื้นฐาน</span>
+        </div>
+
+        <p>พอโปรเจกต์ใหญ่ขึ้น การยัดทุกอย่างในไฟล์เดียวคือหายนะ — Node ให้คุณแบ่งโค้ดเป็น<strong>โมดูล</strong> (ไฟล์) แล้วส่งค่าข้ามไฟล์ด้วย <code>export</code> / <code>import</code> (หรือ <code>module.exports</code> / <code>require</code> แบบเก่า)</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">// math.js — ไฟล์ที่ "ส่งออก"
+export function add(a, b) { return a + b; }
+export const PI = 3.14159;
+
+// app.js — ไฟล์ที่ "นำเข้า"
+import { add, PI } from "./math.js";
+console.log(add(2, 3));   // 5</code></pre>
+        </div>
+        <p>แก่นของโมดูลคือ <strong>encapsulation</strong>: แต่ละไฟล์ซ่อนรายละเอียดข้างใน เปิดเผยเฉพาะสิ่งที่จำเป็น — เหมือนบท CSS ที่ 11 ที่คุณจัดระเบียบด้วย BEM แต่คราวนี้จัดระเบียบ "โค้ด" ข้ามไฟล์</p>
+
+        <div class="callout info"><span class="c-icon">📌</span><p>Node มี 2 ระบบ: <strong>CommonJS</strong> (<code>require</code>/<code>module.exports</code> — แบบดั้งเดิม) และ <strong>ES Modules</strong> (<code>import</code>/<code>export</code> — แบบใหม่ ใช้ <code>"type":"module"</code> ใน package.json หรือไฟล์ <code>.mjs</code>) — งานใหม่แนะนำ ES Modules</p></div>
+
+        <div class="node-lab" data-mode="console">
+          <div class="node-bar">
+            <span class="node-title">🧪 Lab 2.1 — แนวคิด module (จำลองในไฟล์เดียว)</span>
+            <span class="node-mode">console</span>
+            <button class="btn btn-sm btn-primary node-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost node-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost node-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="node-task"><b>โจทย์:</b> ในไฟล์เดียวเราจำลอง module ด้วย object ที่ "export" เฉพาะบางฟังก์ชัน ① สร้าง module <code>cart</code> ที่มี <code>add</code>, <code>total</code> แต่ซ่อน array ข้างใน (private) ② เรียกใช้จาก "app" — สังเกตว่า app แตะ <code>items</code> ตรง ๆ ไม่ได้</p>
+          <div class="node-body">
+            <div class="node-editor"><textarea class="node-code" spellcheck="false">// --- math module (จำลอง) ---
+const cart = (function () {
+  const items = [];          // private — ข้างนอกแตะไม่ได้
+  return {
+    add: (name, price) => items.push({ name, price }),
+    total: () => items.reduce((s, i) => s + i.price, 0),
+    count: () => items.length,
+  };
+})();
+
+// --- app ---
+cart.add("เสื้อ", 290);
+cart.add("หมวก", 190);
+console.log("จำนวน:", cart.count());
+console.log("รวม:", cart.total());
+// console.log(cart.items);   // undefined — ซ่อนไว้สำเร็จ
+</textarea></div>
+            <div class="node-out"></div>
+          </div>
+          <script type="text/plain" class="node-solution-src">const cart = (function () {
+  const items = [];
+  return {
+    add: (name, price) => items.push({ name, price }),
+    total: () => items.reduce((s, i) => s + i.price, 0),
+    count: () => items.length,
+  };
+})();
+
+cart.add("เสื้อ", 290);
+cart.add("หมวก", 190);
+console.log("จำนวน:", cart.count());
+console.log("รวม:", cart.total());
+console.log("items จากข้างนอก:", cart.items);  // undefined
+</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 2</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "ประโยชน์หลักของ module system คืออะไร?",
+              "options": ["ทำให้โค้ดรันเร็วขึ้น", "แบ่งโค้ดเป็นไฟล์ ซ่อนรายละเอียดภายใน เปิดเผยเฉพาะสิ่งที่จำเป็น (encapsulation)", "บังคับโดย Node", "ทำให้ไม่ต้องใช้ตัวแปร"],
+              "answer": 1,
+              "explain": "module = หน่วยจัดระเบียบโค้ด — export เฉพาะ API ที่ต้องการให้ใช้ ซ่อน implementation ไว้ข้างใน"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 3 ================= -->
+      <section class="lesson" id="l3">
+        <div class="lesson-head">
+          <span class="lesson-num">3</span>
+          <h2>npm และ package.json</h2>
+          <span class="tag">พื้นฐาน • มี Lab</span>
+        </div>
+
+        <p><strong>npm</strong> (node package manager) คือสองอย่างในหนึ่ง: ① ตัวจัดการแพ็กเกจ (ดาวน์โหลด library จาก registry ใหญ่ที่สุดในโลก) ② registry ของ library เหล่านั้น — อยากได้ Express, lodash, axios? สั่งติดตั้งได้เลย ไม่ต้องเขียนเอง</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">terminal</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code>npm init -y                 # สร้าง package.json ด้วยค่าเริ่มต้น
+npm install express         # ติดตั้ง express (เพิ่มเข้า dependencies + โหลดลง node_modules)
+npm install -D nodemon      # -D = devDependency (ใช้ตอนพัฒนาเท่านั้น)
+npm start                   # รันสคริปต์ "start" ที่กำหนดใน package.json</code></pre>
+        </div>
+
+        <h3>package.json — บัตรประจำตัวโปรเจกต์</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">json</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">{
+  "name": "my-api",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "dependencies": {          // library ที่แอปต้องใช้ตอนรันจริง
+    "express": "^4.19.2"
+  }
+}</code></pre>
+        </div>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p><strong>node_modules ใหญ่จนน่าตกใจ</strong> — อย่า commit โฟลเดอร์นี้ขึ้น Git! ใส่ใน <code>.gitignore</code> (บท Git ที่ 3) แล้วคนอื่นแค่ <code>npm install</code> ก็ดึงกลับมาได้ครบจาก package.json</p></div>
+
+        <div class="node-lab" data-mode="npm">
+          <div class="node-bar">
+            <span class="node-title">🧪 Lab 3.1 — จำลอง npm</span>
+            <span class="node-mode">npm</span>
+            <button class="btn btn-sm btn-primary node-run">↺ ล้าง</button>
+            <button class="btn btn-sm btn-ghost node-solution">💡 รันเฉลย</button>
+          </div>
+          <p class="node-task"><b>โจทย์:</b> พิมพ์คำสั่งในเทอร์มินัลทีละบรรทัด (กด Enter): ① <code>npm init -y</code> สร้าง package.json ② <code>npm install express</code> ③ <code>npm install lodash dotenv</code> — ดู package.json และ node_modules ก่อร่างขึ้นทางขวา</p>
+          <div class="node-body">
+            <div class="node-editor"><textarea class="node-code" spellcheck="false"># ลองพิมพ์ในเทอร์มินัลทางขวา:
+npm init -y
+npm install express
+npm install lodash dotenv
+npm ls
+</textarea></div>
+            <div class="node-out"></div>
+          </div>
+          <p class="node-hint">💡 registry จำลองมี: express, lodash, axios, dotenv, cors, morgan — ลอง install ตัวที่ไม่มีดูข้อความ 404</p>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 3</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "ทำไมไม่ควร commit โฟลเดอร์ node_modules ขึ้น Git?",
+              "options": ["มันใหญ่และสร้างใหม่ได้จาก package.json ด้วย npm install", "Git ไม่รองรับโฟลเดอร์นี้", "ทำให้โค้ดช้า", "npm ห้าม"],
+              "answer": 0,
+              "explain": "node_modules สร้างซ้ำได้เสมอจาก package.json — เก็บมันไว้ทำให้ repo ใหญ่เทอะทะและอาจขัดแย้งข้ามเครื่อง ใส่ใน .gitignore แทน"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 4 ================= -->
+      <section class="lesson" id="l4">
+        <div class="lesson-head">
+          <span class="lesson-num">4</span>
+          <h2>Event Loop — หัวใจที่ทำให้ Node รับงานได้เป็นหมื่น</h2>
+          <span class="tag">ปานกลาง • สำคัญมาก</span>
+        </div>
+
+        <p>Node รัน JS <strong>เธรดเดียว</strong> (single-threaded) — แล้วทำไมรับผู้ใช้พร้อมกันเป็นพันได้โดยไม่ค้าง? คำตอบคือ <strong>event loop</strong> + งานแบบ non-blocking</p>
+        <p>แนวคิด: Node ไม่ "รอ" งานที่ช้า (อ่านไฟล์, รอเครือข่าย, query DB) ให้เสร็จ — มัน<strong>โยนงานนั้นไปให้ระบบ/Web API ทำ</strong> แล้วกลับไปรับงานอื่นต่อทันที พองานช้าเสร็จ มันจะส่ง callback กลับเข้าคิว รอ event loop มาหยิบเมื่อ stack ว่าง</p>
+
+        <div class="diagram">
+          <div class="d-box">Call Stack<small>รันโค้ด (ทีละอย่าง)</small></div>
+          <div class="d-arrow">→<small>งาน async</small></div>
+          <div class="d-box">Web API / OS<small>รอ I/O ให้เสร็จ</small></div>
+          <div class="d-arrow">→<small>เสร็จแล้ว</small></div>
+          <div class="d-box">Callback Queue<small>รอคิว</small></div>
+          <div class="d-arrow">→<small>event loop</small></div>
+          <div class="d-box">Call Stack<small>ว่าง → หยิบมารัน</small></div>
+        </div>
+
+        <div class="callout info"><span class="c-icon">📌</span><p>นี่คือเหตุผลที่ <code>setTimeout(fn, 0)</code> ไม่รันทันที — callback ต้องรอให้สคริปต์หลัก (call stack) ว่างก่อน event loop ถึงจะหยิบมันมา — ลองดูใน visualizer ด้านล่าง</p></div>
+
+        <div class="node-lab" data-mode="evloop" data-evloop="timeout">
+          <div class="node-bar">
+            <span class="node-title">🧪 Lab 4.1 — เห็น event loop ทำงานทีละขั้น</span>
+            <span class="node-mode">event loop</span>
+            <button class="btn btn-sm btn-primary node-run">↺ เริ่มใหม่</button>
+          </div>
+          <p class="node-task"><b>โจทย์:</b> โค้ดซ้ายคือ <code>log('A'); setTimeout(()=>log('B'),0); log('C');</code> — กด <strong>ถัดไป ▶</strong> หรือ <strong>▶ เล่นอัตโนมัติ</strong> แล้วดู Call Stack / Web API / Callback Queue ขยับ พร้อมคำอธิบายแต่ละขั้น ทายไว้ก่อนไหมว่าลำดับ output คืออะไร?</p>
+          <div class="node-body">
+            <div class="node-editor"><textarea class="node-code" spellcheck="false"></textarea></div>
+            <div class="node-out"></div>
+          </div>
+          <p class="node-hint">💡 คำตอบ: A, C, B — เพราะ setTimeout ส่ง callback ออกไปรอคิว แม้ delay = 0 ก็ต้องรอ stack ว่างก่อน</p>
+        </div>
+
+        <h3>จาก callback → Promise → async/await</h3>
+        <p>สมัยก่อนงาน async เขียนเป็น callback ซ้อนกัน ("callback hell") — ปัจจุบันใช้ <code>async/await</code> (บท JS ที่ 12) ที่อ่านเหมือนโค้ด sync แต่จริง ๆ ยังทำงานบน event loop เหมือนเดิม:</p>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">import { readFile } from "fs/promises";
+
+async function load() {
+  const data = await readFile("users.json", "utf-8");  // ไม่บล็อก! Node ไปรับงานอื่นระหว่างรอ
+  console.log("อ่านเสร็จ:", data.length, "ตัวอักษร");
+}
+load();
+console.log("บรรทัดนี้รันก่อนอ่านเสร็จ!");</code></pre>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 4</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "Node.js รับงานพร้อมกันจำนวนมากได้อย่างไรทั้งที่เป็น single-thread?",
+              "options": ["สร้างเธรดใหม่ทุกงาน", "ใช้ event loop + non-blocking I/O: โยนงานช้าออกไปรอ แล้วกลับมาทำเมื่อเสร็จ", "รันหลาย CPU พร้อมกัน", "บีบอัดโค้ดให้เร็วขึ้น"],
+              "answer": 1,
+              "explain": "Node ไม่รอ I/O ให้เสร็จคา stack — มันลงทะเบียน callback แล้วไปทำอย่างอื่นต่อ event loop จะเรียก callback เมื่องานเสร็จ"
+            },
+            {
+              "q": "ลำดับ output ของ log('1'); setTimeout(()=>log('2'),0); log('3'); คืออะไร?",
+              "options": ["1, 2, 3", "1, 3, 2", "2, 1, 3", "3, 2, 1"],
+              "answer": 1,
+              "explain": "setTimeout(...,0) ส่ง callback เข้าคิว รอ stack ว่าง — '3' จึงออกก่อน '2'"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 5 ================= -->
+      <section class="lesson" id="l5">
+        <div class="lesson-head">
+          <span class="lesson-num">5</span>
+          <h2>สร้าง HTTP server แรก</h2>
+          <span class="tag">ปานกลาง • มี Lab</span>
+        </div>
+
+        <p>นี่คือจุดที่ทุกอย่างในบท <a href="cs-course.html">คอมพิวเตอร์และอินเทอร์เน็ต</a> (HTTP, request/response, status code) กลับมามีชีวิต — คุณกำลังจะ<strong>สร้างเซิร์ฟเวอร์</strong>ที่รับ request และคืน response เอง</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">import http from "http";
+
+const server = http.createServer((req, res) => {
+  // req = คำขอจากผู้ใช้งาน (method, url, headers...)
+  // res = คำตอบที่คุณจะส่งกลับ
+  if (req.url === "/") {
+    res.statusCode = 200;
+    res.setHeader("Content-Type", "text/html; charset=utf-8");
+    res.end("&lt;h1&gt;สวัสดีจาก Node!&lt;/h1&gt;");
+  } else if (req.url === "/api/time") {
+    res.setHeader("Content-Type", "application/json");
+    res.end(JSON.stringify({ now: new Date().toISOString() }));
+  } else {
+    res.statusCode = 404;
+    res.end("ไม่พบหน้านี้");
+  }
+});
+
+server.listen(3000, () => console.log("เซิร์ฟเวอร์ทำงานที่ http://localhost:3000"));</code></pre>
+        </div>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p>Lab ด้านล่างคือ <strong>server simulator</strong>: คุณเขียน <code>function handler(req, res)</code> แล้วกด "ส่ง request" (เลือก method + path) — simulator จะเรียก handler ของคุณด้วย req จำลอง แล้วแสดง response ที่คุณคืน (status + body) เหมือนเซิร์ฟเวอร์จริง!</p></div>
+
+        <div class="node-lab" data-mode="http">
+          <div class="node-bar">
+            <span class="node-title">🧪 Lab 5.1 — เซิร์ฟเวอร์ของคุณ ตอบ request ได้</span>
+            <span class="node-mode">http</span>
+            <button class="btn btn-sm btn-primary node-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost node-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost node-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="node-task"><b>โจทย์:</b> เขียน handler ที่ ① <code>GET /</code> → 200 + "สวัสดี" ② <code>GET /api/time</code> → 200 + JSON <code>{"now": ...}</code> (อย่าลืม setHeader Content-Type) ③ path อื่น → 404 — แล้วกด "ส่ง ▶" ด้วย path ต่าง ๆ ดู response ทางขวา</p>
+          <div class="node-body">
+            <div class="node-editor"><textarea class="node-code" spellcheck="false">function handler(req, res) {
+  console.log("ได้รับ:", req.method, req.path);
+
+  if (req.path === "/") {
+    res.statusCode = 200;
+    res.end("สวัสดีจากเซิร์ฟเวอร์ของคุณ!");
+    return;
+  }
+
+  // TODO: เพิ่ม /api/time (คืน JSON) และ 404 สำหรับ path อื่น
+  res.statusCode = 404;
+  res.end("ไม่พบ");
+}
+</textarea></div>
+            <div class="node-out"></div>
+          </div>
+          <p class="node-hint">💡 เปลี่ยน path ในแถบ "ส่ง request" เป็น <code>/api/time</code> หรือ <code>/nope</code> แล้วกดส่ง เพื่อทดสอบทุกกรณี</p>
+          <script type="text/plain" class="node-solution-src">function handler(req, res) {
+  console.log("ได้รับ:", req.method, req.path);
+
+  if (req.path === "/") {
+    res.statusCode = 200;
+    res.end("สวัสดีจากเซิร์ฟเวอร์ของคุณ!");
+  } else if (req.path === "/api/time") {
+    res.statusCode = 200;
+    res.setHeader("Content-Type", "application/json");
+    res.end(JSON.stringify({ now: new Date().toISOString() }));
+  } else {
+    res.statusCode = 404;
+    res.end("ไม่พบหน้านี้: " + req.path);
+  }
+}
+</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 5</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "ใน handler ของเซิร์ฟเวอร์ <code>res.end(...)</code> ทำหน้าที่อะไร?",
+              "options": ["ปิดเซิร์ฟเวอร์", "ส่ง body ของ response กลับให้ผู้เรียก และจบการตอบครั้งนี้", "ลบ request", "รีสตาร์ท event loop"],
+              "answer": 1,
+              "explain": "res.end() ส่งข้อมูลกลับและปิด response — ถ้าไม่เรียก ผู้เรียกจะค้างรอไปเรื่อย ๆ"
+            },
+            {
+              "q": "จะคืนข้อมูลแบบ JSON ต้อง set header ใด?",
+              "options": ["Content-Type: text/html", "Content-Type: application/json", "Accept: json", "Type: json"],
+              "answer": 1,
+              "explain": "Content-Type: application/json บอกผู้รับว่า body เป็น JSON — คู่กับ JSON.stringify(...) เสมอ"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 6 ================= -->
+      <section class="lesson" id="l6">
+        <div class="lesson-head">
+          <span class="lesson-num">6</span>
+          <h2>Express — เขียนเซิร์ฟเวอร์ให้ง่ายขึ้น</h2>
+          <span class="tag">ปานกลาง</span>
+        </div>
+
+        <p><code>http</code> ของ Node ทำงานได้แต่ต้องเขียน if/else เช็ก path เองทุกเส้นทาง — <strong>Express</strong> คือ framework ที่นิยมที่สุด ทำให้การกำหนด route, อ่านข้อมูล, และใช้ middleware ง่ายและอ่านง่ายกว่าเดิมมาก</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">import express from "express";
+const app = express();
+app.use(express.json());   // middleware: แปลง body JSON ให้อัตโนมัติ
+
+// route กำหนดชัด ๆ ไม่ต้อง if/else เอง
+app.get("/", (req, res) => res.send("สวัสดี"));
+
+app.get("/users/:id", (req, res) => {
+  res.json({ id: req.params.id });   // :id = ค่าจาก path
+});
+
+app.post("/users", (req, res) => {
+  const { name } = req.body;         // ข้อมูลที่ส่งมาใน body
+  res.status(201).json({ ok: true, name });
+});
+
+app.use((req, res) => res.status(404).send("ไม่พบ"));  // จับทุกทางที่เหลือ
+
+app.listen(3000, () => console.log("พร้อมที่ :3000"));</code></pre>
+        </div>
+
+        <h3>Middleware — โซ่ของการประมวลผล</h3>
+        <p>middleware คือฟังก์ชันที่ request วิ่งผ่านเป็นทอด ๆ ก่อนถึง route — ใช้ทำ logging, ตรวจ authentication, แปลง body ฯลฯ แต่ละตัวเรียก <code>next()</code> เพื่อส่งต่อให้ตัวถัดไป:</p>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">app.use((req, res, next) => {
+  console.log(req.method, req.path, "—", new Date().toLocaleTimeString());
+  next();   // ส่งต่อให้ middleware/route ถัดไป
+});</code></pre>
+        </div>
+
+        <div class="node-lab" data-mode="http">
+          <div class="node-bar">
+            <span class="node-title">🧪 Lab 6.1 — เขียน mini-router แบบที่ Express ย่อให้</span>
+            <span class="node-mode">http</span>
+            <button class="btn btn-sm btn-primary node-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost node-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost node-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="node-task"><b>โจทย์:</b> นี่คือสิ่งที่ Express ทำข้างใน! เขียน handler ที่ route ① <code>GET /users</code> → JSON รายชื่อ ② <code>GET /users/42</code> → ดึงเลข 42 จาก path (ลอง <code>req.path.split('/')</code>) คืน <code>{"id":"42"}</code> ③ อื่น ๆ → 404 — ลองส่ง <code>/users/7</code> ดู</p>
+          <div class="node-body">
+            <div class="node-editor"><textarea class="node-code" spellcheck="false">const users = [
+  { id: 1, name: "สมชาย" },
+  { id: 2, name: "สมหญิง" },
+];
+
+function handler(req, res) {
+  res.setHeader("Content-Type", "application/json");
+
+  if (req.path === "/users") {
+    res.end(JSON.stringify(users));
+    return;
+  }
+
+  // TODO: /users/:id → ดึง id จาก path
+  // const parts = req.path.split("/"); ...
+
+  res.statusCode = 404;
+  res.end(JSON.stringify({ error: "ไม่พบ" }));
+}
+</textarea></div>
+            <div class="node-out"></div>
+          </div>
+          <script type="text/plain" class="node-solution-src">const users = [
+  { id: 1, name: "สมชาย" },
+  { id: 2, name: "สมหญิง" },
+];
+
+function handler(req, res) {
+  res.setHeader("Content-Type", "application/json");
+
+  if (req.path === "/users") {
+    res.end(JSON.stringify(users));
+    return;
+  }
+
+  const m = req.path.match(/^\/users\/(\d+)$/);
+  if (m) {
+    const found = users.find((u) => u.id === Number(m[1]));
+    if (found) return res.end(JSON.stringify(found));
+  }
+
+  res.statusCode = 404;
+  res.end(JSON.stringify({ error: "ไม่พบ" }));
+}
+</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 6</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "middleware ใน Express ทำหน้าที่อะไร?",
+              "options": ["ตกแต่งหน้าเว็บ", "เป็นฟังก์ชันที่ request วิ่งผ่านเป็นทอด ๆ ก่อนถึง route (เช่น log, auth, แปลง body)", "เก็บฐานข้อมูล", "คอมไพล์ JSX"],
+              "answer": 1,
+              "explain": "middleware = จุดดัก request/response กลางทาง — เรียก next() เพื่อส่งต่อ ใช้ทำ cross-cutting concerns ได้สะอาด"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 7 ================= -->
+      <section class="lesson" id="l7">
+        <div class="lesson-head">
+          <span class="lesson-num">7</span>
+          <h2>Node + Database — วงจร full-stack</h2>
+          <span class="tag">ระดับกลาง</span>
+        </div>
+
+        <p>นี่คือภาพรวมที่ทุกบทมาบรรจบกัน: <strong>เบราว์เซอร์ → (HTTP) → Node/Express → (SQL) → Database</strong> — เซิร์ฟเวอร์รับคำขอ ดึง/แก้ข้อมูลในฐานข้อมูล (บท SQL) แล้วคืน JSON ให้เบราว์เซอร์</p>
+
+        <div class="diagram">
+          <div class="d-box">React/เบราว์เซอร์<small>fetch('/api/products')</small></div>
+          <div class="d-arrow">→<small>HTTP GET</small></div>
+          <div class="d-box">Node + Express<small>route handler</small></div>
+          <div class="d-arrow">→<small>SELECT ...</small></div>
+          <div class="d-box">Database<small>คืนแถวข้อมูล</small></div>
+        </div>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">// สมมติ db คือ connection ไปยัง SQLite/PostgreSQL (บท SQL)
+app.get("/api/products", async (req, res) => {
+  try {
+    const rows = await db.all("SELECT id, name, price FROM products");
+    res.json(rows);                      // คืน JSON ให้เบราว์เซอร์
+  } catch (err) {
+    res.status(500).json({ error: "ดึงข้อมูลไม่สำเร็จ" });
+  }
+});
+
+app.post("/api/products", async (req, res) => {
+  const { name, price } = req.body;
+  await db.run("INSERT INTO products (name, price) VALUES (?, ?)", [name, price]);  // parameterized!
+  res.status(201).json({ ok: true });
+});</code></pre>
+        </div>
+
+        <div class="callout warn"><span class="c-icon">⚠️</span><p>สังเกต <code>VALUES (?, ?)</code> — นี่คือ <strong>parameterized query</strong> ที่คุณเรียนในบท SQL ที่ 9 เพื่อป้องกัน SQL injection ค่าจาก <code>req.body</code> (ซึ่งมาจากผู้ใช้ = เชื่อไม่ได้) ต้องส่งผ่าน placeholder เสมอ ห้ามต่อ string</p></div>
+
+        <div class="node-lab" data-mode="http">
+          <div class="node-bar">
+            <span class="node-title">🧪 Lab 7.1 — API ที่ "query" ข้อมูลแล้วคืน JSON</span>
+            <span class="node-mode">http</span>
+            <button class="btn btn-sm btn-primary node-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost node-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost node-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="node-task"><b>โจทย์:</b> จำลอง API: มี array <code>db</code> (แทนตาราง) ① <code>GET /api/products</code> → คืนทั้งหมด ② <code>GET /api/products?category=เสื้อผ้า</code> → กรองตาม query (ลอง parse จาก <code>req.path</code>) ③ อื่น → 404 — ลองส่ง <code>/api/products?category=รองเท้า</code></p>
+          <div class="node-body">
+            <div class="node-editor"><textarea class="node-code" spellcheck="false">const db = [
+  { id: 1, name: "เสื้อ", category: "เสื้อผ้า", price: 290 },
+  { id: 2, name: "กางเกง", category: "เสื้อผ้า", price: 890 },
+  { id: 3, name: "รองเท้า", category: "รองเท้า", price: 1290 },
+];
+
+function handler(req, res) {
+  res.setHeader("Content-Type", "application/json");
+
+  // TODO: แยก path กับ query (ส่วนหลัง ?)
+  // ถ้ามี category → กรอง db ด้วย filter
+  // ถ้า /api/products ล้วน ๆ → คืนทั้งหมด
+
+  res.statusCode = 404;
+  res.end(JSON.stringify({ error: "ไม่พบ endpoint" }));
+}
+</textarea></div>
+            <div class="node-out"></div>
+          </div>
+          <script type="text/plain" class="node-solution-src">const db = [
+  { id: 1, name: "เสื้อ", category: "เสื้อผ้า", price: 290 },
+  { id: 2, name: "กางเกง", category: "เสื้อผ้า", price: 890 },
+  { id: 3, name: "รองเท้า", category: "รองเท้า", price: 1290 },
+];
+
+function handler(req, res) {
+  res.setHeader("Content-Type", "application/json");
+
+  const [path, query = ""] = req.path.split("?");
+  if (path === "/api/products") {
+    const params = new URLSearchParams(query);
+    const cat = params.get("category");
+    const result = cat ? db.filter((p) => p.category === cat) : db;
+    return res.end(JSON.stringify(result));
+  }
+
+  res.statusCode = 404;
+  res.end(JSON.stringify({ error: "ไม่พบ endpoint" }));
+}
+</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 7</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "ในวงจร full-stack เซิร์ฟเวอร์ Node คืนข้อมูลให้เบราว์เซอร์ในรูปแบบใดเป็นหลัก?",
+              "options": ["HTML เสมอ", "JSON (ผ่าน res.json / JSON.stringify)", "ไฟล์รูปภาพเท่านั้น", "SQL query"],
+              "answer": 1,
+              "explain": "API สมัยใหม่คืน JSON — เบราว์เซอร์ (เช่น React) รับไป render เอง แยก frontend ออกจาก backend ชัดเจน"
+            },
+            {
+              "q": "ค่าจาก req.body ที่ผู้ใช้ส่งมา ควรใส่ลง SQL อย่างไร?",
+              "options": ["ต่อ string ตรง ๆ", "ผ่าน parameterized query (placeholder ?) เสมอ เพื่อกัน SQL injection", "เข้ารหัสก่อนต่อ", "ไม่ต้องทำอะไร"],
+              "answer": 1,
+              "explain": "ข้อมูลจากผู้ใช้ = เชื่อไม่ได้ — ใช้ placeholder ให้ DB แยกค่าออกจากคำสั่ง ป้องกัน injection"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 8 ================= -->
+      <section class="lesson" id="l8">
+        <div class="lesson-head">
+          <span class="lesson-num">8</span>
+          <h2>โครงสร้างโปรเจกต์และ deploy</h2>
+          <span class="tag">ระดับกลาง • บทส่งท้าย</span>
+        </div>
+
+        <h3>จัดโฟลเดอร์ให้เป็นระเบียบ</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">text</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code>my-api/
+├── src/
+│   ├── server.js        # จุดเริ่ม: สร้าง app + listen
+│   ├── routes/          # รวม route ทั้งหมด
+│   │   └── products.js
+│   ├── db.js            # การเชื่อมต่อฐานข้อมูล
+│   └── middleware/      # auth, error handler...
+├── .env                 # ความลับ (DB_URL, API_KEY) — ห้าม commit!
+├── .gitignore           # node_modules, .env
+└── package.json</code></pre>
+        </div>
+
+        <h3>ตัวแปรสภาพแวดล้อม — เก็บความลับให้ปลอดภัย</h3>
+        <p>อย่า hardcode รหัสผ่าน/URL ฐานข้อมูลในโค้ด — ใช้ <code>.env</code> + <code>process.env</code> (อ่านผ่าน library <code>dotenv</code>):</p>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">import "dotenv/config";
+const port = process.env.PORT || 3000;          // ค่าจาก .env หรือค่าสำรอง
+const dbUrl = process.env.DATABASE_URL;         // ความลับ ไม่อยู่ในโค้ด</code></pre>
+        </div>
+
+        <h3>Deploy เซิร์ฟเวอร์ขึ้นออนไลน์</h3>
+        <p>ต่างจากเว็บ static (GitHub Pages) — เซิร์ฟเวอร์ Node ต้องรันตลอดเวลาบนเครื่องที่เปิด 24 ชม. ตัวเลือกยอดนิยม:</p>
+        <ul>
+          <li><strong>Railway / Render / Fly.io</strong> — deploy จาก GitHub ได้โดยตรง มี free tier เหมาะเริ่ม</li>
+          <li><strong>VPS</strong> (DigitalOcean, Linode) — เช่าเครื่องเอง คุมได้หมด แต่ต้องตั้งเอง</li>
+          <li><strong>Serverless</strong> (Vercel/Netlify Functions, AWS Lambda) — รันโค้ดเป็นฟังก์ชันต่อ request ไม่ต้องดูแลเครื่อง</li>
+        </ul>
+
+        <div class="callout info"><span class="c-icon">🎯</span><p><strong>ภาพรวม full-stack ที่คุณมีแล้ว:</strong> HTML/CSS/JS (frontend) + React (UI แบบ component) + Node/Express (backend/API) + SQL (ข้อมูล) + Git (จัดการโค้ด) + ความเข้าใจอินเทอร์เน็ต/HTTP — นี่คือ stack ที่ใช้สร้างเว็บจริงได้ทั้งตัว!</p></div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — บทส่งท้ายหลักสูตร Node.js</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "ทำไมไม่ควร hardcode รหัสผ่าน/DB URL ในโค้ด?",
+              "options": ["ทำให้โค้ดยาว", "ถ้าโค้ดหลุด/ขึ้น GitHub ความลับจะหลุดด้วย — ควรใช้ .env + process.env", "Node ไม่รองรับ", "ทำให้รันช้า"],
+              "answer": 1,
+              "explain": "ความลับต้องอยู่นอกโค้ด (ใน .env ที่ gitignore) — อ่านผ่าน process.env ตอนรัน"
+            },
+            {
+              "q": "เว็บ static (HTML/CSS/JS ล้วน) กับเซิร์ฟเวอร์ Node ต่างกันเรื่อง hosting อย่างไร?",
+              "options": ["ไม่ต่าง", "static วางไฟล์บน GitHub Pages ได้, แต่ Node ต้องรันบนเครื่อง/บริการที่เปิดตลอด (Railway/Render/VPS)", "Node ใช้ GitHub Pages ได้ดีกว่า", "static ต้องเช่า VPS เท่านั้น"],
+              "answer": 1,
+              "explain": "static = ไฟล์คงที่ ส่งได้เลย, Node = โปรแกรมที่ต้องรันค้างไว้รับ request — จึงต้องการ host คนละแบบ"
+            }
+          ]
+          </script>
+        </div>
+
+        <div class="callout info"><span class="c-icon">🎉</span><p><strong>จบหลักสูตร Node.js แล้ว!</strong> ตอนนี้คุณสร้าง backend/API และเชื่อมฐานข้อมูลได้ — เหลือชิ้นสุดท้ายของ full-stack คือ <strong>React</strong> ที่จะพา frontend ก้าวจาก "หน้าเว็บนิ่ง" สู่ "แอปที่ตอบสนองแบบ component" ไปต่อเลย!</p></div>
+      </section>
+
+      <div class="pager">
+        <a href="sql-course.html"><small>← ก่อนหน้า</small><b>SQL &amp; Database</b></a>
+        <a class="next" href="react-course.html"><small>บทเรียนถัดไป →</small><b>React — UI แบบ component</b></a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© <span id="year">2569</span> LearnWeb — <span class="credit"><span class="credit-label">สร้างจาก AI โดย</span><a class="gh-badge" href="https://github.com/WichayaR" target="_blank" rel="noopener" aria-label="GitHub ของ WichayaR"><svg class="gh-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>WichayaR</a></span></span></span>
+        <span><a href="react-course.html">ไปหลักสูตร React →</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="to-top" aria-label="กลับขึ้นด้านบน">↑</button>
+
+  <script src="js/main.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/node-lab.js"></script>
+</body>
+</html>

@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LearnWeb — เรียนสร้างเว็บไซต์ด้วย HTML CSS JavaScript (ภาษาไทย)</title>
+  <meta name="description" content="เรียนเขียนเว็บภาษาไทย ครบทั้ง HTML, CSS และ JavaScript พร้อม Lab ลงมือทำจริงและแบบทดสอบวัดระดับ ฟรี">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* ตั้งธีมก่อนเรนเดอร์ กันหน้าจอกระพริบ (bootstrap ตัวเดียวที่อนุญาตให้อยู่ใน HTML) */
+    document.documentElement.dataset.theme =
+      localStorage.getItem('learnweb-theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+</head>
+<body class="t-home" data-page="home">
+
+  <div id="read-progress"></div>
+
+  <!-- ========== Navbar ========== -->
+  <nav class="navbar">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>LearnWeb<small>HTML • CSS • JS</small></span>
+      </a>
+            <div class="nav-actions">
+        <a class="nav-cta" href="html-course.html">🚀 เริ่มเรียน</a>
+
+        <button id="theme-toggle" class="theme-switch" role="switch" aria-checked="false" aria-label="สลับโหมดสว่าง/มืด">
+          <span class="ts-track">
+            <span class="ts-knob">
+              <svg class="ts-k-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22"/><line x1="4.9" y1="4.9" x2="6.7" y2="6.7"/><line x1="17.3" y1="17.3" x2="19.1" y2="19.1"/><line x1="2" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22" y2="12"/><line x1="4.9" y1="19.1" x2="6.7" y2="17.3"/><line x1="17.3" y1="6.7" x2="19.1" y2="4.9"/></g></svg>
+              <svg class="ts-k-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            </span>
+          </span>
+        </button>
+        <button id="menu-toggle" class="icon-btn" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== Hero ========== -->
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-badge"><span class="dot"></span> เรียนฟรี • ภาษาไทย • ไม่ต้องมีพื้นฐาน</span>
+        <h1>สร้างเว็บด้วยตัวเอง<br>เริ่มจาก <span class="hl-html">&lt;HTML&gt;</span> <span class="hl-css">{ CSS }</span> <span class="hl-js">JS()</span></h1>
+        <p class="hero-lead">
+          เว็บไซต์สอนเขียนเว็บภาษาไทย เนื้อหาครบตั้งแต่ศูนย์ถึงขั้นสูง
+          ทุกบทมี <strong>Lab ให้ลงมือเขียนโค้ดแล้วเห็นผลทันที</strong>
+          พร้อมแบบทดสอบวัดระดับพร้อมคำอธิบายทุกข้อ
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="html-course.html">🚀 เริ่มบทเรียนแรก</a>
+          <a class="btn btn-ghost" href="assessment.html">ลองทำแบบทดสอบ</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>133</b><span>บทเรียน 16 หลักสูตร</span></div>
+          <div class="stat"><b>115</b><span>Lab และโปรเจกต์</span></div>
+          <div class="stat"><b>80</b><span>ข้อสอบพร้อมเฉลย</span></div>
+          <div class="stat"><b>24</b><span>แหล่งเรียนรู้ต่อ</span></div>
+        </div>
+      </div>
+
+      <!-- mock editor ที่พิมพ์โค้ดให้ดูสด ๆ -->
+      <div class="hero-editor reveal">
+        <div class="editor-window">
+          <div class="editor-titlebar">
+            <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+            <div class="editor-tabs">
+              <span class="editor-tab active">index.html</span>
+              <span class="editor-tab">style.css</span>
+              <span class="editor-tab">script.js</span>
+            </div>
+          </div>
+          <div class="editor-body"><code id="hero-code"></code></div>
+        </div>
+        <div class="hero-preview">
+          <div class="hero-preview-bar">
+            <span>🔒</span><span class="url">localhost:3000/my-first-page</span><span>↻</span>
+          </div>
+          <iframe id="hero-preview-frame" title="ตัวอย่างผลลัพธ์หน้าเว็บ"></iframe>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== เส้นทางเรียนรู้ ========== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-kicker">Learning Path</div>
+        <h2>เส้นทางเรียนรู้ 3 ขั้นตอน</h2>
+        <p>เรียงตามลำดับที่นักพัฒนาเว็บทุกคนต้องผ่าน — เริ่มจากโครงสร้าง ตามด้วยความสวยงาม แล้วปิดท้ายด้วยการสั่งงาน</p>
+      </div>
+
+      <div class="roadmap">
+        <article class="track reveal" style="--track-c: var(--html)">
+          <div class="track-num">&lt;/&gt;</div>
+          <div>
+            <h3>ขั้นที่ 1 · <span>HTML</span> — โครงสร้างของหน้าเว็บ</h3>
+            <p>เรียนรู้การวางโครงเอกสาร หัวข้อ ย่อหน้า ลิงก์ รูปภาพ ตาราง และฟอร์ม เปรียบเหมือนการขึ้นโครงกระดูกให้เว็บไซต์</p>
+            <ul class="chips">
+              <li class="chip">โครงสร้างเอกสาร</li><li class="chip">แท็กและแอตทริบิวต์</li>
+              <li class="chip">ข้อความ</li><li class="chip">ลิสต์และลิงก์</li>
+              <li class="chip">รูปภาพ</li><li class="chip">ตาราง</li>
+              <li class="chip">ฟอร์ม</li><li class="chip">Semantic HTML</li>
+              <li class="chip">Accessibility</li><li class="chip">SEO และ meta</li>
+            </ul>
+            <div class="track-meta">
+              <span class="lessons-count">📖 <b>10</b> บทเรียน</span>
+              <a class="btn btn-sm btn-ghost" href="html-course.html">เริ่มเรียน HTML →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="track reveal" style="--track-c: var(--css)">
+          <div class="track-num">{ }</div>
+          <div>
+            <h3>ขั้นที่ 2 · <span>CSS</span> — ความสวยงามและการจัดวาง</h3>
+            <p>เปลี่ยนโครงกระดูกให้กลายเป็นหน้าเว็บสวย ๆ ด้วยสี ฟอนต์ การจัดตำแหน่ง Flexbox, Grid และทำให้รองรับทุกขนาดจอ</p>
+            <ul class="chips">
+              <li class="chip">Selectors</li><li class="chip">สีและหน่วย</li>
+              <li class="chip">Box Model</li><li class="chip">Typography</li>
+              <li class="chip">Position</li><li class="chip">Flexbox</li>
+              <li class="chip">Grid</li><li class="chip">Responsive</li>
+              <li class="chip">Pseudo-elements</li><li class="chip">calc/clamp</li><li class="chip">BEM</li>
+            </ul>
+            <div class="track-meta">
+              <span class="lessons-count">📖 <b>11</b> บทเรียน</span>
+              <a class="btn btn-sm btn-ghost" href="css-course.html">เริ่มเรียน CSS →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="track t-js-card reveal" style="--track-c: var(--js)">
+          <div class="track-num">JS</div>
+          <div>
+            <h3>ขั้นที่ 3 · <span>JavaScript</span> — สั่งงานและโต้ตอบกับผู้ใช้</h3>
+            <p>ทำให้เว็บ "ขยับได้" ด้วยตัวแปร เงื่อนไข ลูป ฟังก์ชัน ไปจนถึงการแก้ไขหน้าเว็บผ่าน DOM และรับเหตุการณ์จากผู้ใช้งาน</p>
+            <ul class="chips">
+              <li class="chip">ตัวแปร</li><li class="chip">เงื่อนไข</li>
+              <li class="chip">ลูป</li><li class="chip">ฟังก์ชัน</li>
+              <li class="chip">Array</li><li class="chip">Object</li>
+              <li class="chip">DOM</li><li class="chip">Events</li>
+              <li class="chip">JSON และ Error</li><li class="chip">ES6+</li>
+              <li class="chip">fetch/API</li><li class="chip">localStorage</li>
+            </ul>
+            <div class="track-meta">
+              <span class="lessons-count">📖 <b>13</b> บทเรียน</span>
+              <a class="btn btn-sm btn-ghost" href="js-course.html">เริ่มเรียน JavaScript →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Level 2: พื้นฐานและเครื่องมือ ========== -->
+  <section class="section" style="padding-top: 0">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-kicker">Level 2</div>
+        <h2>ไปให้ไกลกว่า "สร้างเว็บเป็น"</h2>
+        <p>นักพัฒนาที่เก่งไม่ใช่แค่เขียนโค้ดได้ แต่เข้าใจว่าระบบทำงานอย่างไร และใช้เครื่องมือได้แบบมืออาชีพ</p>
+      </div>
+
+      <div class="roadmap">
+        <article class="track reveal" style="--track-c: #0e9384">
+          <div class="track-num">💻</div>
+          <div>
+            <h3><span>คอมพิวเตอร์และอินเทอร์เน็ต</span> — ภาพใหญ่ใต้หน้าเว็บ</h3>
+            <p>ตั้งแต่เลข 0 กับ 1 ในเครื่อง แพ็กเก็ตที่วิ่งข้ามโลก HTTP, DNS จนถึง HTTPS — ความรู้ที่ทำให้ทุกบทเรียนต่อจากนี้มีความหมาย</p>
+            <ul class="chips">
+              <li class="chip">ไบนารี</li><li class="chip">แพ็กเก็ต/IP</li>
+              <li class="chip">Client-Server</li><li class="chip">HTTP</li>
+              <li class="chip">DNS</li><li class="chip">HTTPS</li>
+            </ul>
+            <div class="track-meta">
+              <span class="lessons-count">📖 <b>7</b> บทเรียน</span>
+              <a class="btn btn-sm btn-ghost" href="cs-course.html">เริ่มเรียน →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="track reveal" style="--track-c: #475569">
+          <div class="track-num">&gt;_</div>
+          <div>
+            <h3><span>Terminal &amp; File System</span> — คุยกับเครื่องเป็น</h3>
+            <p>ก่อนจะ git หรือ npm ได้คล่อง ต้องใช้ terminal เป็นก่อน — นำทางไฟล์ สร้าง/ลบ โฟลเดอร์ กรองข้อมูลด้วย pipe ฝึกกับ <strong>shell simulator</strong> ที่พิมพ์คำสั่งจริงบนระบบไฟล์จำลอง</p>
+            <ul class="chips">
+              <li class="chip">cd/ls/pwd</li><li class="chip">mkdir/rm/mv</li>
+              <li class="chip">grep/pipe</li><li class="chip">redirect</li>
+              <li class="chip">chmod</li><li class="chip">shell script</li>
+            </ul>
+            <div class="track-meta">
+              <span class="lessons-count">📖 <b>6</b> บทเรียน</span>
+              <a class="btn btn-sm btn-ghost" href="terminal-course.html">เริ่มเรียน →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="track reveal" style="--track-c: #f05033">
+          <div class="track-num">🔀</div>
+          <div>
+            <h3><span>Git &amp; GitHub</span> — เครื่องมือที่นักพัฒนาทุกคนต้องใช้</h3>
+            <p>บันทึกประวัติโค้ดทุกเวอร์ชัน ทำงานเป็นทีมได้ ฝึกกับ <strong>Git terminal จำลองในเว็บ</strong> และปิดท้ายด้วย deploy เว็บนี้ขึ้นอินเทอร์เน็ตจริงฟรี!</p>
+            <ul class="chips">
+              <li class="chip">init/add/commit</li><li class="chip">branch/merge</li>
+              <li class="chip">push/pull</li><li class="chip">Pull Request</li>
+              <li class="chip">GitHub Pages</li><li class="chip">Terminal จำลอง</li>
+            </ul>
+            <div class="track-meta">
+              <span class="lessons-count">📖 <b>8</b> บทเรียน</span>
+              <a class="btn btn-sm btn-ghost" href="git-course.html">เริ่มเรียน →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="track reveal" style="--track-c: #6366f1">
+          <div class="track-num">🧠</div>
+          <div>
+            <h3><span>System &amp; Business Design</span> — คิดก่อนโค้ด</h3>
+            <p>นักพัฒนาที่เก่งคิดเป็นระบบก่อนลงมือ — Business Model Canvas, Use Case Diagram, ER Diagram และแปลง ER เป็นตาราง SQL จริง ฝึกกับ <strong>BMC ที่เติมได้</strong> และ <strong>Use Case builder</strong> ที่วาด diagram สด</p>
+            <ul class="chips">
+              <li class="chip">BMC</li><li class="chip">Use Case</li>
+              <li class="chip">ER Diagram</li><li class="chip">ER → SQL</li>
+              <li class="chip">Flowchart</li><li class="chip">การคิดเป็นระบบ</li>
+            </ul>
+            <div class="track-meta">
+              <span class="lessons-count">📖 <b>6</b> บทเรียน</span>
+              <a class="btn btn-sm btn-ghost" href="system-course.html">เริ่มเรียน →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="track reveal" style="--track-c: #059669">
+          <div class="track-num">🗄️</div>
+          <div>
+            <h3><span>SQL &amp; Database</span> — ภาษาของข้อมูล</h3>
+            <p>ดึง กรอง รวม และเชื่อมข้อมูลด้วย SQL พร้อม <strong>Lab ที่เขียน SQL ได้จริงในเบราว์เซอร์</strong> เห็นตารางและโครงสร้างอัปเดตสดตามคำสั่ง — ทักษะหลังบ้านที่ทุกแอปจริงต้องมี</p>
+            <ul class="chips">
+              <li class="chip">SELECT/WHERE</li><li class="chip">JOIN</li>
+              <li class="chip">GROUP BY</li><li class="chip">CREATE/INSERT</li>
+              <li class="chip">คีย์และความสัมพันธ์</li><li class="chip">SQL Injection</li>
+            </ul>
+            <div class="track-meta">
+              <span class="lessons-count">📖 <b>9</b> บทเรียน</span>
+              <a class="btn btn-sm btn-ghost" href="sql-course.html">เริ่มเรียน →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="track reveal" style="--track-c: #16a34a">
+          <div class="track-num">🍃</div>
+          <div>
+            <h3><span>MongoDB</span> — ฐานข้อมูลแบบเอกสาร (NoSQL)</h3>
+            <p>เก็บข้อมูลเป็น document แบบ JSON ที่ยืดหยุ่น เหมาะกับโครงสร้างที่เปลี่ยนบ่อยหรือซ้อนกัน ฝึกกับ <strong>mongo simulator</strong> ที่รัน find/insert/aggregate ได้จริง เห็น collections อัปเดตสด</p>
+            <ul class="chips">
+              <li class="chip">document model</li><li class="chip">find/operators</li>
+              <li class="chip">update/delete</li><li class="chip">aggregate</li>
+              <li class="chip">embed vs reference</li><li class="chip">Mongoose</li>
+            </ul>
+            <div class="track-meta">
+              <span class="lessons-count">📖 <b>8</b> บทเรียน</span>
+              <a class="btn btn-sm btn-ghost" href="mongo-course.html">เริ่มเรียน →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="track reveal" style="--track-c: #4f8a3d">
+          <div class="track-num">🟢</div>
+          <div>
+            <h3><span>Node.js</span> — JavaScript ฝั่งเซิร์ฟเวอร์</h3>
+            <p>พา JS ออกจากเบราว์เซอร์มาสร้าง backend, API และเชื่อมฐานข้อมูล ฝึกกับ <strong>Node simulator</strong> ที่รันโค้ด จำลอง HTTP server รับ request จริง เห็น event loop ขยับทีละขั้น และ npm ในเทอร์มินัล</p>
+            <ul class="chips">
+              <li class="chip">event loop</li><li class="chip">modules</li>
+              <li class="chip">npm</li><li class="chip">http server</li>
+              <li class="chip">Express</li><li class="chip">API + DB</li>
+            </ul>
+            <div class="track-meta">
+              <span class="lessons-count">📖 <b>8</b> บทเรียน</span>
+              <a class="btn btn-sm btn-ghost" href="node-course.html">เริ่มเรียน →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="track reveal" style="--track-c: #0891b2">
+          <div class="track-num">⚛️</div>
+          <div>
+            <h3><span>React</span> — สร้าง UI แบบ component</h3>
+            <p>เปลี่ยนจากการแก้ DOM ด้วยมือ เป็นบอก "หน้าตาควรเป็นอย่างไร" จาก state แล้วให้ React จัดการเอง ฝึกกับ <strong>React playground</strong> ที่เขียน JSX แล้วเห็น component render และตอบสนองจริง</p>
+            <ul class="chips">
+              <li class="chip">component/JSX</li><li class="chip">props</li>
+              <li class="chip">useState</li><li class="chip">useEffect</li>
+              <li class="chip">events</li><li class="chip">fetch API</li>
+            </ul>
+            <div class="track-meta">
+              <span class="lessons-count">📖 <b>8</b> บทเรียน</span>
+              <a class="btn btn-sm btn-ghost" href="react-course.html">เริ่มเรียน →</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Level 3: Modern & AI-Native Stack ========== -->
+  <section class="section" style="padding-top: 0">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-kicker">Level 3</div>
+        <h2>Modern &amp; AI-Native Stack</h2>
+        <p>เมื่อพื้นฐานแน่นแล้ว ไปต่อด้วยเครื่องมือที่ทีมมืออาชีพใช้จริง — TypeScript เพิ่มความปลอดภัยให้โค้ด, Tailwind เร่งการจัดสไตล์, Next.js รวมหน้าบ้าน-หลังบ้าน, ปิดท้ายด้วยความปลอดภัยของเว็บ และการสร้างแอปที่คุยกับ AI ได้</p>
+      </div>
+
+      <div class="roadmap">
+        <article class="track reveal" style="--track-c: var(--ts)">
+          <div class="track-num">📘</div>
+          <div>
+            <h3><span>TypeScript</span> — JavaScript ที่มีประเภทข้อมูล</h3>
+            <p>เพิ่ม type system ให้จับความผิดพลาดได้ก่อนรัน บริษัทขนาดใหญ่จึงเลือกใช้ ฝึกกับ <strong>TS playground ที่ transpile + รันจริง</strong> พร้อมแผง console และคำเตือน type error สด</p>
+            <ul class="chips">
+              <li class="chip">type system</li><li class="chip">interface/type</li>
+              <li class="chip">generics</li><li class="chip">union/narrowing</li>
+              <li class="chip">utility types</li><li class="chip">TS + React/Node</li>
+            </ul>
+            <div class="track-meta">
+              <span class="lessons-count">📖 <b>8</b> บทเรียน</span>
+              <a class="btn btn-sm btn-ghost" href="ts-course.html">เริ่มเรียน →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="track reveal" style="--track-c: var(--tailwind)">
+          <div class="track-num">🎨</div>
+          <div>
+            <h3><span>TailwindCSS</span> — เขียนสไตล์ด้วย utility class</h3>
+            <p>ประกอบหน้าเว็บจาก class สำเร็จรูปตรงใน HTML — เร็ว สม่ำเสมอ และ responsive ง่าย ฝึกกับ <strong>Lab ที่เขียน class แล้วเห็นผลเรนเดอร์จริง</strong> (โหลด Tailwind จาก CDN อัตโนมัติ)</p>
+            <ul class="chips">
+              <li class="chip">utility-first</li><li class="chip">spacing/color</li>
+              <li class="chip">flex/grid</li><li class="chip">responsive</li>
+              <li class="chip">hover/dark</li><li class="chip">@apply/config</li>
+            </ul>
+            <div class="track-meta">
+              <span class="lessons-count">📖 <b>7</b> บทเรียน</span>
+              <a class="btn btn-sm btn-ghost" href="tailwind-course.html">เริ่มเรียน →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="track reveal" style="--track-c: var(--next)">
+          <div class="track-num">▲</div>
+          <div>
+            <h3><span>Next.js</span> — Full-stack React framework</h3>
+            <p>React ที่เรนเดอร์ฝั่งเซิร์ฟเวอร์ได้ มี routing จากโฟลเดอร์, Server/Client Components, data fetching และ deploy ง่าย ฝึกกับ <strong>Lab จำลองกลไก</strong> App Router, cache, Server Actions และ route handler</p>
+            <ul class="chips">
+              <li class="chip">SSR/SSG</li><li class="chip">App Router</li>
+              <li class="chip">Server/Client</li><li class="chip">caching</li>
+              <li class="chip">Server Actions</li><li class="chip">Vercel</li>
+            </ul>
+            <div class="track-meta">
+              <span class="lessons-count">📖 <b>8</b> บทเรียน</span>
+              <a class="btn btn-sm btn-ghost" href="next-course.html">เริ่มเรียน →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="track reveal" style="--track-c: var(--auth)">
+          <div class="track-num">🔒</div>
+          <div>
+            <h3><span>Auth &amp; Security</span> — ล็อกอินให้ปลอดภัย</h3>
+            <p>ทำให้ผู้ใช้ล็อกอินได้เป็นเพียงครึ่งเดียว — อีกครึ่งคือกันไม่ให้ใครสวมรอย ครอบคลุม Session/JWT, password hashing, OAuth และช่องโหว่ XSS/CSRF/CORS ฝึก <strong>"โจมตีและป้องกัน" ใน Lab</strong></p>
+            <ul class="chips">
+              <li class="chip">Session/JWT</li><li class="chip">hashing/salt</li>
+              <li class="chip">OAuth</li><li class="chip">httpOnly cookie</li>
+              <li class="chip">XSS/CSRF</li><li class="chip">CORS</li>
+            </ul>
+            <div class="track-meta">
+              <span class="lessons-count">📖 <b>8</b> บทเรียน</span>
+              <a class="btn btn-sm btn-ghost" href="auth-course.html">เริ่มเรียน →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="track reveal" style="--track-c: var(--ai)">
+          <div class="track-num">🤖</div>
+          <div>
+            <h3><span>AI &amp; Protocols</span> — สร้างแอปที่คุยกับ AI ได้</h3>
+            <p>จากโปรโตคอล streaming/WebSocket สู่การเชื่อมต่อ LLM, การจัด context/RAG และมาตรฐาน MCP ที่ให้ AI เรียกเครื่องมือและฐานข้อมูลได้ ฝึกกับ <strong>chatbot simulator</strong> ที่เห็น streaming + tool-call ครบวงจร</p>
+            <ul class="chips">
+              <li class="chip">SSE/WebSocket</li><li class="chip">LLM API</li>
+              <li class="chip">streaming</li><li class="chip">context/RAG</li>
+              <li class="chip">MCP</li><li class="chip">AI security</li>
+            </ul>
+            <div class="track-meta">
+              <span class="lessons-count">📖 <b>8</b> บทเรียน</span>
+              <a class="btn btn-sm btn-ghost" href="ai-course.html">เริ่มเรียน →</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="cta-banner reveal">
+          <div>
+            <h3>🏁 เส้นทาง full-stack + AI ครบแล้ว!</h3>
+            <p>16 หลักสูตร ครอบคลุมตั้งแต่บิตแรกในเครื่อง การคิดออกแบบระบบ ฐานข้อมูลทั้งสองแบบ แอปที่คุยกับเซิร์ฟเวอร์จริง ไปจนถึงการสร้างแอปที่ต่อกับ AI — ได้เวลาพิสูจน์ฝีมือด้วยโปรเจกต์ของคุณเอง</p>
+          </div>
+          <div style="display:flex;gap:.8rem;flex-wrap:wrap">
+            <a class="btn btn-primary" href="projects.html">ทำโปรเจกต์จริง →</a>
+            <a class="btn btn-ghost" href="assessment.html">วัดระดับ 80 ข้อ</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ฟีเจอร์ ========== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-kicker">ทำไมต้องที่นี่</div>
+        <h2>เรียนแบบลงมือทำ ไม่ใช่แค่อ่าน</h2>
+        <p>ทุกแนวคิดมีตัวอย่างโค้ดให้ดู มี Lab ให้ลองแก้ แล้วเห็นผลลัพธ์ทันทีข้าง ๆ กัน</p>
+      </div>
+
+      <div class="features">
+        <div class="feature-card tall reveal">
+          <span class="f-icon">🧪</span>
+          <h3>Lab เขียนโค้ดสด เห็นผลทันที</h3>
+          <p>ไม่ต้องติดตั้งโปรแกรมอะไรเลย — เขียนโค้ดในช่องซ้าย กดรัน แล้วดูผลลัพธ์ในช่องขวาได้ทันที โหมด JavaScript มีแผง Console ให้ดูผลลัพธ์ของ <code>console.log()</code> ด้วย</p>
+          <ul class="feature-list">
+            <li>แก้ไขโค้ดแล้วรันอัตโนมัติ ไม่ต้องสลับหน้าต่าง</li>
+            <li>มีโค้ดเฉลยให้เปิดดูทุก Lab เมื่อทำไม่ออก</li>
+            <li>โจทย์ค่อย ๆ ยากขึ้นตามลำดับบทเรียน</li>
+          </ul>
+        </div>
+        <div class="feature-side">
+          <div class="feature-card reveal">
+            <span class="f-icon">🌗</span>
+            <h3>โหมดสว่าง / มืด</h3>
+            <p>ถนอมสายตาตอนเรียนดึก ๆ ระบบจำโหมดที่คุณเลือกไว้ให้เอง และตั้งค่าตามเครื่องให้อัตโนมัติครั้งแรก</p>
+          </div>
+          <div class="feature-card reveal">
+            <span class="f-icon">📝</span>
+            <h3>แบบทดสอบพร้อมคำอธิบาย</h3>
+            <p>ทำข้อสอบ 80 ข้อ 8 วิชา รู้ผลทันทีพร้อมเฉลยละเอียดทุกข้อ ระบบจดจำคะแนนดีที่สุดของคุณไว้ให้</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Project Workshop ========== -->
+  <section class="section">
+    <div class="container workshop-grid">
+      <div class="reveal">
+        <div class="section-kicker">Project Workshop</div>
+        <h2>เรียนแล้วต้องได้ "ของจริง"</h2>
+        <p class="muted" style="max-width:26rem">เปลี่ยนความรู้เป็นชิ้นงาน 7 ชิ้น เรียงจากง่ายไปท้าทาย ทำเสร็จในเว็บนี้เลย — มีโค้ดตั้งต้นให้ค่อย ๆ เติม ติดตรงไหนค่อยเปิดเฉลย</p>
+        <a class="btn btn-primary" href="projects.html">เข้าเวิร์กชอป →</a>
+      </div>
+      <div class="workshop-list reveal">
+        <a class="workshop-item" style="--track-c: var(--css)" href="projects.html#p1">
+          <span class="w-emoji">🪪</span>
+          <span class="w-name">การ์ดโปรไฟล์ส่วนตัว<small>HTML + CSS • ~30 นาที</small></span>
+          <span class="diff"><i class="on"></i><i></i><i></i></span>
+          <span class="w-go">→</span>
+        </a>
+        <a class="workshop-item" style="--track-c: var(--js)" href="projects.html#p2">
+          <span class="w-emoji">🧮</span>
+          <span class="w-name">เครื่องคิดเลข<small>CSS Grid + JavaScript • ~1 ชั่วโมง</small></span>
+          <span class="diff"><i class="on"></i><i class="on"></i><i></i></span>
+          <span class="w-go">→</span>
+        </a>
+        <a class="workshop-item" style="--track-c: var(--html)" href="projects.html#p3">
+          <span class="w-emoji">📝</span>
+          <span class="w-name">To-do ที่จำได้<small>JavaScript + localStorage • ~1 ชั่วโมง</small></span>
+          <span class="diff"><i class="on"></i><i class="on"></i><i></i></span>
+          <span class="w-go">→</span>
+        </a>
+        <a class="workshop-item" style="--track-c: #0e9384" href="projects.html#p4">
+          <span class="w-emoji">⛅</span>
+          <span class="w-name">แอปพยากรณ์อากาศ<small>fetch + API จริง • ~1.5 ชั่วโมง</small></span>
+          <span class="diff"><i class="on"></i><i class="on"></i><i class="on"></i></span>
+          <span class="w-go">→</span>
+        </a>
+        <a class="workshop-item" style="--track-c: var(--ts)" href="projects.html#p5">
+          <span class="w-emoji">📘</span>
+          <span class="w-name">Todo แบบ Strictly Typed<small>TypeScript • ~1 ชั่วโมง</small></span>
+          <span class="diff"><i class="on"></i><i class="on"></i><i></i></span>
+          <span class="w-go">→</span>
+        </a>
+        <a class="workshop-item" style="--track-c: var(--tailwind)" href="projects.html#p6">
+          <span class="w-emoji">🎨</span>
+          <span class="w-name">Landing Page แบบ Tailwind<small>TailwindCSS • ~1 ชั่วโมง</small></span>
+          <span class="diff"><i class="on"></i><i class="on"></i><i></i></span>
+          <span class="w-go">→</span>
+        </a>
+        <a class="workshop-item" style="--track-c: var(--ai)" href="projects.html#p7">
+          <span class="w-emoji">🤖</span>
+          <span class="w-name">AI Chatbot ผู้ช่วย<small>LLM + MCP + streaming • ~2 ชั่วโมง</small></span>
+          <span class="diff"><i class="on"></i><i class="on"></i><i class="on"></i></span>
+          <span class="w-go">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA ========== -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-banner reveal">
+        <div>
+          <h3>พร้อมวัดระดับหรือยัง?</h3>
+          <p>ทำแบบทดสอบ 10 ข้อต่อวิชา รู้จุดแข็งจุดอ่อนทันที พร้อมคำอธิบายทุกข้อ</p>
+        </div>
+        <a class="btn btn-primary" href="assessment.html">ไปทำแบบทดสอบ →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Footer ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html" style="margin-bottom:.8rem">
+            <span class="brand-mark">&lt;/&gt;</span>
+            <span>LearnWeb<small>HTML • CSS • JS</small></span>
+          </a>
+          <p>เว็บไซต์สอนพื้นฐานการสร้างเว็บไซค์เพื่อผู้เริ่มต้นทุกคน<br>
+          <span class="tri"><i style="background:var(--html)"></i><i style="background:var(--css)"></i><i style="background:var(--js)"></i></span>
+          เรียนสนุก เข้าใจง่าย ลงมือทำได้ทันที</p>
+        </div>
+        <div>
+          <h4>บทเรียน</h4>
+          <ul>
+            <li><a href="html-course.html">หลักสูตร HTML (10 บท)</a></li>
+            <li><a href="css-course.html">หลักสูตร CSS (11 บท)</a></li>
+            <li><a href="js-course.html">หลักสูตร JavaScript (13 บท)</a></li>
+            <li><a href="cs-course.html">คอมพิวเตอร์และอินเทอร์เน็ต (7 บท)</a></li>
+            <li><a href="git-course.html">Git &amp; GitHub (8 บท)</a></li>
+            <li><a href="sql-course.html">SQL &amp; Database (9 บท)</a></li>
+            <li><a href="mongo-course.html">MongoDB (8 บท)</a></li>
+            <li><a href="node-course.html">Node.js (8 บท)</a></li>
+            <li><a href="react-course.html">React (8 บท)</a></li>
+            <li><a href="terminal-course.html">Terminal &amp; File System (6 บท)</a></li>
+            <li><a href="system-course.html">System &amp; Business Design (6 บท)</a></li>
+            <li><a href="ts-course.html">TypeScript (8 บท)</a></li>
+            <li><a href="tailwind-course.html">TailwindCSS (7 บท)</a></li>
+            <li><a href="next-course.html">Next.js (8 บท)</a></li>
+            <li><a href="auth-course.html">Auth &amp; Security (8 บท)</a></li>
+            <li><a href="ai-course.html">AI &amp; Protocols (8 บท)</a></li>
+            <li><a href="projects.html">Project Workshop (7 โปรเจกต์)</a></li>
+            <li><a href="resources.html">แหล่งเรียนรู้ต่อ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>ทดสอบความรู้</h4>
+          <ul>
+            <li><a href="assessment.html">แบบทดสอบ HTML</a></li>
+            <li><a href="assessment.html">แบบทดสอบ CSS</a></li>
+            <li><a href="assessment.html">แบบทดสอบ JavaScript</a></li>
+            <li><a href="assessment.html">แบบทดสอบ TypeScript</a></li>
+            <li><a href="assessment.html">แบบทดสอบ Next.js</a></li>
+            <li><a href="assessment.html">แบบทดสอบ TailwindCSS</a></li>
+            <li><a href="assessment.html">แบบทดสอบ Auth &amp; Security</a></li>
+            <li><a href="assessment.html">แบบทดสอบ AI &amp; Protocols</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2569</span> LearnWeb — <span class="credit"><span class="credit-label">สร้างจาก AI โดย</span><a class="gh-badge" href="https://github.com/WichayaR" target="_blank" rel="noopener" aria-label="GitHub ของ WichayaR"><svg class="gh-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>WichayaR</a></span></span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="to-top" aria-label="กลับขึ้นด้านบน">↑</button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

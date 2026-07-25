@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MongoDB — LearnWeb เรียนเขียนเว็บภาษาไทย</title>
+  <meta name="description" content="เรียน MongoDB และ NoSQL ภาษาไทย 8 บท ตั้งแต่ document model ถึง aggregate pipeline พร้อม simulator รันคำสั่ง mongo จริงในเบราว์เซอร์">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem('learnweb-theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+</head>
+<body class="t-mongo" data-page="mongo">
+
+  <div id="read-progress"></div>
+
+  <nav class="navbar">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>LearnWeb<small>HTML • CSS • JS</small></span>
+      </a>
+            <div class="nav-actions">
+        <a class="nav-cta" href="html-course.html">🚀 เริ่มเรียน</a>
+
+        <button id="theme-toggle" class="theme-switch" role="switch" aria-checked="false" aria-label="สลับโหมดสว่าง/มืด">
+          <span class="ts-track">
+            <span class="ts-knob">
+              <svg class="ts-k-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22"/><line x1="4.9" y1="4.9" x2="6.7" y2="6.7"/><line x1="17.3" y1="17.3" x2="19.1" y2="19.1"/><line x1="2" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22" y2="12"/><line x1="4.9" y1="19.1" x2="6.7" y2="17.3"/><line x1="17.3" y1="6.7" x2="19.1" y2="4.9"/></g></svg>
+              <svg class="ts-k-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            </span>
+          </span>
+        </button>
+        <button id="menu-toggle" class="icon-btn" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <span class="crumb">🏠 <a href="index.html">หน้าแรก</a> → MongoDB</span>
+      <h1><span class="logo-badge">🍃</span> MongoDB — ฐานข้อมูลแบบเอกสาร (NoSQL)</h1>
+      <p class="desc">ถ้า SQL เก็บข้อมูลเป็น<strong>ตาราง</strong>ที่โครงสร้างตายตัว <strong>MongoDB</strong> เก็บเป็น<strong>เอกสาร (document)</strong> แบบ JSON ที่ยืดหยุ่น — เหมาะกับข้อมูลที่โครงสร้างเปลี่ยนบ่อยหรือซ้อนกัน และที่พิเศษ: <strong>simulator ด้านล่างรันคำสั่ง <code>db.collection.find/insert/aggregate</code> ได้จริง</strong> ในเบราว์เซอร์ เห็น collections อัปเดตสด</p>
+    </div>
+  </header>
+
+  <div class="container course-layout">
+
+    <aside class="toc">
+      <div class="toc-title">สารบัญ (8 บท)</div>
+      <ul>
+        <li><a href="#l1"><span class="n">01</span> NoSQL และ document model</a></li>
+        <li><a href="#l2"><span class="n">02</span> insert — เพิ่มเอกสาร</a></li>
+        <li><a href="#l3"><span class="n">03</span> find และ query operators</a></li>
+        <li><a href="#l4"><span class="n">04</span> update และ delete</a></li>
+        <li><a href="#l5"><span class="n">05</span> projection, sort, limit, count</a></li>
+        <li><a href="#l6"><span class="n">06</span> Aggregate pipeline</a></li>
+        <li><a href="#l7"><span class="n">07</span> ออกแบบ document</a></li>
+        <li><a href="#l8"><span class="n">08</span> MongoDB ในเว็บจริง</a></li>
+      </ul>
+    </aside>
+
+    <main>
+
+      <!-- ================= บทที่ 1 ================= -->
+      <section class="lesson" id="l1">
+        <div class="lesson-head">
+          <span class="lesson-num">1</span>
+          <h2>NoSQL และ document model</h2>
+          <span class="tag">พื้นฐานมาก</span>
+        </div>
+
+        <p>ใน SQL (บทก่อน) ข้อมูลอยู่ใน<strong>ตาราง</strong>ที่มีคอลัมน์ตายตัว ทุกแถวโครงสร้างเหมือนกัน และต้องกำหนด schema ล่วงหน้า — <strong>MongoDB</strong> เป็นฐานข้อมูลแบบ <strong>NoSQL</strong> ที่เก็บข้อมูลเป็น<strong>เอกสาร (document)</strong> หน้าตาเหมือน object/JSON:</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">json</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">{
+  "_id": 1001,
+  "name": "สมชาย",
+  "age": 21,
+  "major": "CS",
+  "scores": [80, 95, 70],          // array ซ้อนได้
+  "address": { "city": "กรุงเทพ" }  // object ซ้อนได้
+}</code></pre>
+        </div>
+
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th>SQL</th><th>MongoDB</th></tr></thead>
+          <tbody>
+            <tr><td>database</td><td>database</td></tr>
+            <tr><td>table</td><td><strong>collection</strong></td></tr>
+            <tr><td>row</td><td><strong>document</strong></td></tr>
+            <tr><td>column</td><td><strong>field</strong></td></tr>
+            <tr><td>schema ตายตัว</td><td>ยืดหยุ่น (แต่ละ doc ต่างกันได้)</td></tr>
+          </tbody>
+        </table></div>
+
+        <p>เอกสารใน collection เดียวกัน<strong>ไม่จำเป็นต้องมี field เหมือนกัน</strong> — เพิ่ม field ใหม่ให้บางเอกสารได้โดยไม่ต้อง "ALTER TABLE" ทั้งคอลเลกชัน นี่คือความยืดหยุ่นที่ทำให้ MongoDB เหมาะกับงานที่โครงสร้างเปลี่ยนบ่อย</p>
+
+        <div class="callout info"><span class="c-icon">📌</span><p>ทุกเอกสารมี <code>_id</code> เป็น primary key อัตโนมัติ (ถ้าไม่ใส่ Mongo สร้างให้) — เหมือน PK ใน SQL แต่เป็นค่าเดียวต่อเอกสาร</p></div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 1</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "ใน MongoDB \"table\" ของ SQL เทียบเท่ากับอะไร?",
+              "options": ["document", "collection", "field", "database"],
+              "answer": 1,
+              "explain": "table → collection, row → document, column → field — จำคู่เทียบนี้ไว้จะแปลความรู้จาก SQL ได้ทันที"
+            },
+            {
+              "q": "ข้อได้เปรียบสำคัญของ document model เทียบกับตาราง SQL คืออะไร?",
+              "options": ["เร็วกว่าเสมอ", "แต่ละเอกสารมีโครงสร้างต่างกันได้ ยืดหยุ่น ไม่ต้องแก้ schema ทั้งคอลเลกชัน", "ใช้หน่วยความจำน้อยกว่า", "ไม่ต้องมี primary key"],
+              "answer": 1,
+              "explain": "schema-less (ยืดหยุ่น) คือจุดขาย — เพิ่ม field ให้บาง doc ได้เลย เหมาะกับข้อมูลที่วิวัฒนาการเร็ว"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 2 ================= -->
+      <section class="lesson" id="l2">
+        <div class="lesson-head">
+          <span class="lesson-num">2</span>
+          <h2>insert — เพิ่มเอกสารเข้า collection</h2>
+          <span class="tag">พื้นฐาน • มี Lab</span>
+        </div>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">// เพิ่มทีละเอกสาร
+db.users.insertOne({ name: "สมชาย", age: 21 });
+
+// เพิ่มหลายเอกสารพร้อมกัน
+db.users.insertMany([
+  { name: "สมหญิง", age: 19, major: "Art" },
+  { name: "วิชัย", age: 23, major: "CS" }
+]);
+
+// collection ถูกสร้างอัตโนมัติตอน insert ครั้งแรก (ไม่ต้อง CREATE TABLE)
+db.users.find();   // ดูทั้งหมดที่ใส่ไป</code></pre>
+        </div>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p>สังเกตว่า<strong>ไม่ต้องสร้าง collection ล่วงหน้า</strong> — พอ insert เอกสารแรก collection ก็เกิดเอง ต่างจาก SQL ที่ต้อง CREATE TABLE ก่อน แผง "🍃 collections" ทางขวาจะแสดง collection พร้อมจำนวน doc อัปเดตสด</p></div>
+
+        <div class="mongo-lab">
+          <div class="mongo-bar">
+            <span class="mongo-title">🧪 Lab 2.1 — สร้าง collection แรก</span>
+            <span class="mongo-mode">mongo</span>
+            <button class="btn btn-sm btn-primary mongo-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost mongo-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost mongo-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="mongo-task"><b>โจทย์:</b> เริ่มจากฐานข้อมูลว่าง — ① <code>insertMany</code> สินค้า 3 ชิ้น (มี name, price, category) ② <code>find()</code> ดูทั้งหมด ③ สังเกตแผง collections ทางขวาที่โผล่มาพร้อมจำนวน doc</p>
+          <div class="mongo-body">
+            <div class="mongo-editor"><textarea class="mongo-code" spellcheck="false">// ฐานข้อมูลเริ่มว่าง — สร้าง collection ด้วยการ insert
+db.products.insertMany([
+  { name: "เสื้อยืด", price: 290, category: "เสื้อผ้า" }
+  // เพิ่มอีก 2 ชิ้นตรงนี้
+]);
+
+db.products.find();
+</textarea></div>
+            <div class="mongo-out"></div>
+          </div>
+          <p class="mongo-task" style="padding-top:.3rem">💡 พิมพ์แล้วรันอัตโนมัติ หรือ <kbd>Ctrl</kbd>+<kbd>Enter</kbd> — ผลลัพธ์แสดงเป็นตาราง (ถ้าเป็น array) หรือ JSON</p>
+          <script type="application/json" class="mongo-init">{}</script>
+          <script type="text/plain" class="mongo-solution-src">db.products.insertMany([
+  { name: "เสื้อยืด", price: 290, category: "เสื้อผ้า" },
+  { name: "กางเกงยีนส์", price: 890, category: "เสื้อผ้า" },
+  { name: "รองเท้าผ้าใบ", price: 1290, category: "รองเท้า" }
+]);
+
+db.products.find();
+</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 2</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "ต้อง CREATE collection ก่อน insert ใน MongoDB หรือไม่?",
+              "options": ["ต้องเสมอ", "ไม่ต้อง — collection ถูกสร้างอัตโนมัติตอน insert ครั้งแรก", "ต้องเฉพาะ production", "ขึ้นกับเวอร์ชัน"],
+              "answer": 1,
+              "explain": "Mongo สร้าง collection ให้เองตอนมีเอกสารแรก — ลดขั้นตอน boilerplate เทียบกับ SQL"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 3 ================= -->
+      <section class="lesson" id="l3">
+        <div class="lesson-head">
+          <span class="lesson-num">3</span>
+          <h2>find และ query operators</h2>
+          <span class="tag">พื้นฐาน • มี Lab</span>
+        </div>
+
+        <p><code>find(filter)</code> คือหัวใจของการดึงข้อมูล — filter เป็น object ที่ระบุเงื่อนไข โดย field ธรรมดา = เท่ากัน, และใช้ <strong>operators</strong> (ขึ้นต้น <code>$</code>) สำหรับเงื่อนไขอื่น:</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">db.students.find({ major: "CS" });              // เท่ากับ
+db.students.find({ age: { $gt: 20 } });          // มากกว่า ($gte, $lt, $lte, $ne)
+db.students.find({ major: { $in: ["CS","Biz"] }});// อยู่ในชุด
+db.students.find({ name: { $regex: "^สม" } });   // ตรง pattern
+db.students.find({ "address.city": "กรุงเทพ" });  // field ซ้อน (dot notation)
+db.students.find({ scores: { $gt: 90 } });       // array: มี element ใด > 90
+db.students.find({ scores: { $elemMatch: { $gte: 90 } } });
+db.students.find({ $or: [{ age: { $lt: 20 } }, { major: "Biz" }] });</code></pre>
+        </div>
+
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th>Operator</th><th>ความหมาย</th></tr></thead>
+          <tbody>
+            <tr><td><code>$eq $ne</code></td><td>เท่า / ไม่เท่า</td></tr>
+            <tr><td><code>$gt $gte $lt $lte</code></td><td>มากกว่า / มากกว่าหรือเท่า / น้อยกว่า / น้อยกว่าหรือเท่า</td></tr>
+            <tr><td><code>$in $nin</code></td><td>อยู่ใน / ไม่อยู่ใน ชุดค่า</td></tr>
+            <tr><td><code>$exists</code></td><td>field มีอยู่หรือไม่</td></tr>
+            <tr><td><code>$regex</code></td><td>ตรงกับ regular expression</td></tr>
+            <tr><td><code>$or $and $not</code></td><td>รวมเงื่อนไขเชิงตรรกะ</td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="mongo-lab">
+          <div class="mongo-bar">
+            <span class="mongo-title">🧪 Lab 3.1 — กรองข้อมูลด้วย operators</span>
+            <span class="mongo-mode">mongo</span>
+            <button class="btn btn-sm btn-primary mongo-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost mongo-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost mongo-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="mongo-task"><b>โจทย์:</b> มี collection <code>students</code> ให้แล้ว — ลองทีละคำสั่ง: ① อายุมากกว่า 20 ② major อยู่ใน ["CS","Biz"] ③ อยู่กรุงเทพ (dot notation) ④ มีคะแนนใดเกิน 90 (query บน array) ⑤ ชื่อขึ้นด้วย "สม" ($regex)</p>
+          <div class="mongo-body">
+            <div class="mongo-editor"><textarea class="mongo-code" spellcheck="false">// ลองแก้ filter แล้วดูผล
+db.students.find({ age: { $gt: 20 } });
+</textarea></div>
+            <div class="mongo-out"></div>
+          </div>
+          <script type="application/json" class="mongo-init">{
+            "students": [
+              {"_id":1,"name":"สมชาย","age":21,"major":"CS","scores":[80,95,70],"address":{"city":"กรุงเทพ"}},
+              {"_id":2,"name":"สมหญิง","age":19,"major":"Art","scores":[88,72],"address":{"city":"เชียงใหม่"}},
+              {"_id":3,"name":"วิชัย","age":23,"major":"CS","scores":[60,91,85],"address":{"city":"กรุงเทพ"}},
+              {"_id":4,"name":"มาลี","age":20,"major":"Biz","scores":[95,98],"address":{"city":"ภูเก็ต"}},
+              {"_id":5,"name":"ธนา","age":22,"major":"CS","scores":[55,64],"address":{"city":"เชียงใหม่"}}
+            ]
+          }</script>
+          <script type="text/plain" class="mongo-solution-src">// อายุ > 20
+db.students.find({ age: { $gt: 20 } });
+
+// major อยู่ในชุด
+db.students.find({ major: { $in: ["CS", "Biz"] } });
+
+// dot notation
+db.students.find({ "address.city": "กรุงเทพ" });
+
+// array: มีคะแนนใด > 90
+db.students.find({ scores: { $gt: 90 } });
+
+// regex: ชื่อขึ้นด้วย สม
+db.students.find({ name: { $regex: "^สม" } });
+</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 3</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "จะ query field ที่ซ้อนใน object (เช่น city ใน address) เขียนอย่างไร?",
+              "options": ["find({address: {city: ...}}) เท่านั้น", "ใช้ dot notation: find({\"address.city\": ...})", "ต้อง aggregate เท่านั้น", "ทำไม่ได้"],
+              "answer": 1,
+              "explain": "dot notation \"a.b.c\" เข้าถึง field ซ้อนได้ทั้งใน filter, projection, sort — ใช้บ่อยมาก"
+            },
+            {
+              "q": "<code>{scores: {$gt: 90}}</code> เมื่อ scores เป็น array หมายความว่าอะไร?",
+              "options": ["array ทั้งอันต้อง > 90", "มี element ใดใน array ที่ > 90 ก็ match", "นับจำนวน element", "เปรียบเทียบความยาว array"],
+              "answer": 1,
+              "explain": "operator เปรียบเทียบกับ field ที่เป็น array จะ match ถ้ามี element ใดตรงเงื่อนไข (พฤติกรรมเดียวกับ SQL = ANY)"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 4 ================= -->
+      <section class="lesson" id="l4">
+        <div class="lesson-head">
+          <span class="lesson-num">4</span>
+          <h2>update และ delete</h2>
+          <span class="tag">พื้นฐาน • มี Lab</span>
+        </div>
+
+        <p>การแก้ไขใช้ <strong>update operators</strong> เพื่อบอกว่า "เปลี่ยนอะไร" (แทนที่จะส่งเอกสารทั้งอันมาทับ):</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">// แก้ field (set), บวกค่า (inc), เพิ่มเข้า array (push)
+db.students.updateOne(
+  { name: "สมชาย" },                 // filter: หาใคร
+  { $set: { major: "DS" },           // ตั้งค่า field
+    $inc: { age: 1 },                // บวก 1
+    $push: { scores: 99 } }          // เพิ่มเข้า array
+);
+
+db.students.updateMany({ age: { $lt: 20 } }, { $set: { junior: true } });
+
+// ลบ
+db.students.deleteOne({ name: "ธนา" });
+db.students.deleteMany({ scores: { $lt: 60 } });</code></pre>
+        </div>
+
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th>Update operator</th><th>ทำ</th></tr></thead>
+          <tbody>
+            <tr><td><code>$set</code></td><td>ตั้ง/เพิ่ม field</td></tr>
+            <tr><td><code>$inc</code></td><td>บวกค่าตัวเลข</td></tr>
+            <tr><td><code>$push</code></td><td>เพิ่ม element เข้า array</td></tr>
+            <tr><td><code>$unset</code></td><td>ลบ field ออก</td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="callout warn"><span class="c-icon">⚠️</span><p>เช่นเดียวกับ SQL: <code>updateMany</code>/<code>deleteMany</code> <strong>ไม่มี filter = กระทบทุกเอกสาร</strong> — ตรวจ filter ให้ดีก่อนรัน (ใน Lab ลองลบ filter ดูว่าจะเกิดอะไร)</p></div>
+
+        <div class="mongo-lab">
+          <div class="mongo-bar">
+            <span class="mongo-title">🧪 Lab 4.1 — แก้ไขและลบ</span>
+            <span class="mongo-mode">mongo</span>
+            <button class="btn btn-sm btn-primary mongo-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost mongo-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost mongo-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="mongo-task"><b>โจทย์:</b> ① <code>$set</code> major ของสมชายเป็น "DS" ② <code>$push</code> คะแนน 100 เข้า scores ของมาลี ③ <code>$inc</code> age ของทุกคน +1 (updateMany) ④ <code>deleteOne</code> ลบธนา ⑤ <code>find()</code> ดูผลรวม</p>
+          <div class="mongo-body">
+            <div class="mongo-editor"><textarea class="mongo-code" spellcheck="false">db.students.updateOne(
+  { name: "สมชาย" },
+  { $set: { major: "DS" } }
+);
+
+db.students.find();
+</textarea></div>
+            <div class="mongo-out"></div>
+          </div>
+          <script type="application/json" class="mongo-init">{
+            "students": [
+              {"_id":1,"name":"สมชาย","age":21,"major":"CS","scores":[80,95,70]},
+              {"_id":2,"name":"สมหญิง","age":19,"major":"Art","scores":[88,72]},
+              {"_id":4,"name":"มาลี","age":20,"major":"Biz","scores":[95,98]},
+              {"_id":5,"name":"ธนา","age":22,"major":"CS","scores":[55,64]}
+            ]
+          }</script>
+          <script type="text/plain" class="mongo-solution-src">db.students.updateOne({ name: "สมชาย" }, { $set: { major: "DS" } });
+db.students.updateOne({ name: "มาลี" }, { $push: { scores: 100 } });
+db.students.updateMany({}, { $inc: { age: 1 } });
+db.students.deleteOne({ name: "ธนา" });
+db.students.find();
+</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 4</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "ทำไมการ update จึงใช้ operator อย่าง $set/$inc แทนส่งเอกสารทั้งอัน?",
+              "options": ["บังคับโดย syntax", "เพื่อแก้เฉพาะ field ที่ต้องการ โดยไม่ทับ field อื่นหาย และสื่อความหมายชัด", "เร็วกว่าเสมอ 10 เท่า", "Mongo ไม่รับเอกสารเต็ม"],
+              "answer": 1,
+              "explain": "update operators แก้แบบเจาะจง — $set ตั้งค่า, $inc บวก, $push เพิ่ม array โดย field ที่ไม่เอ่ยถึงคงเดิม"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 5 ================= -->
+      <section class="lesson" id="l5">
+        <div class="lesson-head">
+          <span class="lesson-num">5</span>
+          <h2>projection, sort, limit, count</h2>
+          <span class="tag">ปานกลาง • มี Lab</span>
+        </div>
+
+        <p>หลัง <code>find</code> คุณ "แต่ง" ผลลัพธ์ต่อได้ — และใน mongo shell จริงมัน chain กันเป็นเส้น:</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">// projection: เลือก field ที่จะคืน (1=เอา, 0=ตัด) — เป็น arg ตัวที่ 2 ของ find
+db.students.find({}, { name: 1, major: 1, _id: 0 });
+
+// chain: sort + limit + skip
+db.students.find({ major: "CS" })
+           .sort({ age: -1 })     // -1 = มาก→น้อย, 1 = น้อย→มาก
+           .limit(2)
+           .skip(0);
+
+// นับ
+db.students.countDocuments({ major: "CS" });</code></pre>
+        </div>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p>simulator นี้รองรับ chain <code>.sort().limit().skip().count()</code> เหมือน mongo shell จริง — ลองเขียนต่อกันเป็นเส้นดูได้เลย</p></div>
+
+        <div class="mongo-lab">
+          <div class="mongo-bar">
+            <span class="mongo-title">🧪 Lab 5.1 — แต่งผลลัพธ์</span>
+            <span class="mongo-mode">mongo</span>
+            <button class="btn btn-sm btn-primary mongo-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost mongo-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost mongo-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="mongo-task"><b>โจทย์:</b> ① projection เอาแค่ name, age (ตัด _id) ② chain: หา CS → sort อายุมาก→น้อย → limit 2 ③ countDocuments ที่ major = "CS"</p>
+          <div class="mongo-body">
+            <div class="mongo-editor"><textarea class="mongo-code" spellcheck="false">// projection
+db.students.find({}, { name: 1, age: 1, _id: 0 });
+</textarea></div>
+            <div class="mongo-out"></div>
+          </div>
+          <script type="application/json" class="mongo-init">{
+            "students": [
+              {"_id":1,"name":"สมชาย","age":21,"major":"CS","scores":[80,95,70]},
+              {"_id":2,"name":"สมหญิง","age":19,"major":"Art","scores":[88,72]},
+              {"_id":3,"name":"วิชัย","age":23,"major":"CS","scores":[60,91,85]},
+              {"_id":4,"name":"มาลี","age":20,"major":"Biz","scores":[95,98]},
+              {"_id":5,"name":"ธนา","age":22,"major":"CS","scores":[55,64]}
+            ]
+          }</script>
+          <script type="text/plain" class="mongo-solution-src">db.students.find({}, { name: 1, age: 1, _id: 0 });
+
+db.students.find({ major: "CS" }).sort({ age: -1 }).limit(2);
+
+db.students.countDocuments({ major: "CS" });
+</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 5</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "ใน projection <code>{name:1, _id:0}</code> หมายความว่าอะไร?",
+              "options": ["เอาทุก field", "เอาเฉพาะ name และตัด _id ออก", "เรียงตาม name", "ลบ name"],
+              "answer": 1,
+              "explain": "1 = รวม field นั้น, 0 = ตัดออก — _id โผล่มาโดยอัตโนมัติต้องบอก _id:0 ถ้าไม่อยากได้"
+            },
+            {
+              "q": "<code>.sort({age:-1})</code> เครื่องหมาย -1 หมายถึงอะไร?",
+              "options": ["เรียงน้อย→มาก", "เรียงมาก→น้อย (desc)", "สุ่ม", "ลบ 1 แถว"],
+              "answer": 1,
+              "explain": "-1 = descending (มาก→น้อย), 1 = ascending (น้อย→มาก)"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 6 ================= -->
+      <section class="lesson" id="l6">
+        <div class="lesson-head">
+          <span class="lesson-num">6</span>
+          <h2>Aggregate pipeline — ประมวลผลเป็นสายพาน</h2>
+          <span class="tag">ระดับกลาง • มี Lab</span>
+        </div>
+
+        <p><code>aggregate</code> คือเครื่องมือทรงพลังที่สุดของ Mongo — ส่งเอกสารผ่าน<strong>สายพานของ stages</strong> แต่ละขั้นแปลง/กรอง/รวมผล แล้วส่งต่อขั้นถัดไป (คล้าย pipe <code>|</code> ใน terminal ที่คุณเรียนมา!):</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">db.students.aggregate([
+  { $match: { major: "CS" } },                 // 1) กรอง (เหมือน find)
+  { $group: {                                   // 2) รวมกลุ่ม
+      _id: "$address.city",                     //    จัดกลุ่มตาม city
+      n: { $sum: 1 },                           //    นับ
+      avgAge: { $avg: "$age" } } },             //    ค่าเฉลี่ย
+  { $sort: { n: -1 } }                          // 3) เรียง
+]);</code></pre>
+        </div>
+
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th>Stage</th><th>ทำ</th></tr></thead>
+          <tbody>
+            <tr><td><code>$match</code></td><td>กรองเอกสาร (ควรวางแรกเพื่อประสิทธิภาพ)</td></tr>
+            <tr><td><code>$group</code></td><td>รวมกลุ่ม + คำนวณ ($sum $avg $min $max $first)</td></tr>
+            <tr><td><code>$sort</code></td><td>เรียง</td></tr>
+            <tr><td><code>$project</code></td><td>เลือก/reshape field</td></tr>
+            <tr><td><code>$limit / $skip</code></td><td>จำกัด/ข้าม</td></tr>
+            <tr><td><code>$count</code></td><td>นับรวมเป็น field เดียว</td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="mongo-lab">
+          <div class="mongo-bar">
+            <span class="mongo-title">🧪 Lab 6.1 — สรุปผลด้วย aggregate</span>
+            <span class="mongo-mode">mongo</span>
+            <button class="btn btn-sm btn-primary mongo-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost mongo-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost mongo-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="mongo-task"><b>โจทย์:</b> ① นับจำนวนนักเรียนแยกตามเมือง ($group ตาม $address.city + $sum:1) ② หาอายุเฉลี่ยแยกตาม major ($avg) ③ pipeline: $match CS → $group นับ → $sort</p>
+          <div class="mongo-body">
+            <div class="mongo-editor"><textarea class="mongo-code" spellcheck="false">db.students.aggregate([
+  { $group: { _id: "$address.city", n: { $sum: 1 } } }
+]);
+</textarea></div>
+            <div class="mongo-out"></div>
+          </div>
+          <script type="application/json" class="mongo-init">{
+            "students": [
+              {"_id":1,"name":"สมชาย","age":21,"major":"CS","address":{"city":"กรุงเทพ"}},
+              {"_id":2,"name":"สมหญิง","age":19,"major":"Art","address":{"city":"เชียงใหม่"}},
+              {"_id":3,"name":"วิชัย","age":23,"major":"CS","address":{"city":"กรุงเทพ"}},
+              {"_id":4,"name":"มาลี","age":20,"major":"Biz","address":{"city":"ภูเก็ต"}},
+              {"_id":5,"name":"ธนา","age":22,"major":"CS","address":{"city":"เชียงใหม่"}}
+            ]
+          }</script>
+          <script type="text/plain" class="mongo-solution-src">// นับแยกเมือง
+db.students.aggregate([
+  { $group: { _id: "$address.city", n: { $sum: 1 } } }
+]);
+
+// อายุเฉลี่ยแยก major
+db.students.aggregate([
+  { $group: { _id: "$major", avgAge: { $avg: "$age" } } }
+]);
+
+// pipeline: match → group → sort
+db.students.aggregate([
+  { $match: { major: "CS" } },
+  { $group: { _id: "$address.city", n: { $sum: 1 } } },
+  { $sort: { n: -1 } }
+]);
+</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 6</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "ใน $group ค่า <code>_id: \"$major\"</code> ทำหน้าที่อะไร?",
+              "options": ["ลบ field major", "จัดกลุ่มเอกสารตามค่าของ major (กลุ่มละค่า _id หนึ่งค่า)", "เรียงตาม major", "กรอง major"],
+              "answer": 1,
+              "explain": "_id ใน $group คือ \"กุญแจจัดกลุ่ม\" — เอกสารที่มีค่า $major เหมือนกันจะถูกรวมเป็นกลุ่มเดียว แล้วคำนวณ $sum/$avg ต่อกลุ่ม"
+            },
+            {
+              "q": "ทำไมควรวาง $match ไว้เป็น stage แรก?",
+              "options": ["บังคับโดย syntax", "เพื่อลดจำนวนเอกสารก่อน stage ถัดไป → เร็วกว่าและประหยัดทรัพยากร", "เพื่อให้สวย", "ไม่สำคัญ"],
+              "answer": 1,
+              "explain": "$match ต้น ๆ ตัดเอกสารที่ไม่เกี่ยวออกก่อน ทำให้ $group/$sort ทำงานกับข้อมูลน้อยลง — หลักเดียวกับกรองก่อน join ใน SQL"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 7 ================= -->
+      <section class="lesson" id="l7">
+        <div class="lesson-head">
+          <span class="lesson-num">7</span>
+          <h2>ออกแบบ document — embed หรือ reference?</h2>
+          <span class="tag">ระดับกลาง • มี Lab</span>
+        </div>
+
+        <p>ใน SQL คุณถูกบังคับให้ "normalize" (แยกตาราง) — แต่ใน Mongo คุณ<strong>เลือกได้</strong>ว่าจะ<strong>ฝัง (embed)</strong> ข้อมูลซ้อนในเอกสารเดียว หรือ<strong>อ้างอิง (reference)</strong> ข้าม collection การเลือกถูก = query ง่ายและเร็ว</p>
+
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th></th><th>Embed (ฝังซ้อน)</th><th>Reference (อ้างอิง)</th></tr></thead>
+          <tbody>
+            <tr><td>หน้าตา</td><td>object/array ซ้อนใน doc</td><td>เก็บ id ไปชี้ doc อีก collection</td></tr>
+            <tr><td>เหมาะเมื่อ</td><td>ข้อมูลใช้ร่วมกันเสมอ, ไม่โตไม่จำกัด</td><td>ข้อมูลใหญ่/แชร์ข้ามหลายที่/เปลี่ยนบ่อย</td></tr>
+            <tr><td>ข้อดี</td><td>อ่านครั้งเดียวได้ครบ (ไม่ต้อง join)</td><td>ไม่ซ้ำ, อัปเดตที่เดียว</td></tr>
+            <tr><td>ข้อเสีย</td><td>ซ้ำ, เอกสารบวม</td><td>ต้อง query หลายครั้ง (หรือ $lookup)</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>ตัวอย่าง: ออเดอร์ + รายการสินค้า</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">// แบบ embed: items ซ้อนใน order (อ่านออเดอร์+ของได้ทันที)
+{ _id: 1, customer: "สมชาย",
+  items: [ { name: "เสื้อ", price: 290, qty: 2 },
+           { name: "หมวก", price: 190, qty: 1 } ] }
+
+// query: ออเดอร์ที่มีสินค้าราคา > 1000
+db.orders.find({ "items.price": { $gt: 1000 } });
+db.orders.find({ items: { $elemMatch: { price: { $gt: 1000 }, qty: { $gte: 2 } } } });</code></pre>
+        </div>
+
+        <div class="callout info"><span class="c-icon"></span><p><strong>เทียบกับ SQL:</strong> embed ≈ การ "denormalize" รวมข้อมูลไว้ด้วยกัน, reference ≈ การแยกตาราง + foreign key (บท SQL ที่ 5) — Mongo ให้คุณเลือกตาม "รูปแบบการอ่าน/เขียนจริง" ของแอป</p></div>
+
+        <div class="mongo-lab">
+          <div class="mongo-bar">
+            <span class="mongo-title">🧪 Lab 7.1 — query ข้อมูลที่ฝังซ้อน</span>
+            <span class="mongo-mode">mongo</span>
+            <button class="btn btn-sm btn-primary mongo-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost mongo-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost mongo-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="mongo-task"><b>โจทย์:</b> <code>orders</code> ฝัง <code>items</code> ไว้ในเอกสาร — ① หาออเดอร์ที่มีสินค้าราคา > 1000 (dot notation) ② หาออเดอร์ที่มี item ที่ทั้งราคา > 200 <em>และ</em> qty >= 2 พร้อมกัน ($elemMatch) ③ เพิ่ม item เข้าออเดอร์ที่ 1 ด้วย $push</p>
+          <div class="mongo-body">
+            <div class="mongo-editor"><textarea class="mongo-code" spellcheck="false">// dot notation บน array ของ object
+db.orders.find({ "items.price": { $gt: 1000 } });
+</textarea></div>
+            <div class="mongo-out"></div>
+          </div>
+          <script type="application/json" class="mongo-init">{
+            "orders": [
+              {"_id":1,"customer":"สมชาย","items":[{"name":"เสื้อ","price":290,"qty":2},{"name":"รองเท้า","price":1290,"qty":1}]},
+              {"_id":2,"customer":"สมหญิง","items":[{"name":"หมวก","price":190,"qty":3},{"name":"กระเป๋า","price":650,"qty":1}]},
+              {"_id":3,"customer":"วิชัย","items":[{"name":"รองเท้า","price":1290,"qty":2}]}
+            ]
+          }</script>
+          <script type="text/plain" class="mongo-solution-src">db.orders.find({ "items.price": { $gt: 1000 } });
+
+db.orders.find({ items: { $elemMatch: { price: { $gt: 200 }, qty: { $gte: 2 } } } });
+
+db.orders.updateOne({ _id: 1 }, { $push: { items: { name: "เข็มขัด", price: 450, qty: 1 } } });
+db.orders.find({ _id: 1 });
+</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 7</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "เมื่อไรควร \"embed\" ข้อมูลซ้อนในเอกสารเดียว?",
+              "options": ["เสมอ", "เมื่อข้อมูลถูกใช้ร่วมกันเสมอและไม่โตไม่จำกัด — อ่านครั้งเดียวได้ครบ", "ไม่เคยควร embed", "เฉพาะข้อมูลตัวเลข"],
+              "answer": 1,
+              "explain": "embed เหมาะกับ \"เป็นของกันและกัน\" ที่มักดึงพร้อมกัน — ลดการ query หลายครั้ง แต่ระวังเอกสารบวม/ซ้ำ"
+            },
+            {
+              "q": "<code>$elemMatch</code> ต่างจากการ query dot notation ธรรมดาอย่างไร?",
+              "options": ["ไม่ต่างกัน", "$elemMatch บังคับเงื่อนไขหลายข้อต้องตรงใน element \"ตัวเดียวกัน\", dot ธรรมดาอาจคนละตัว", "$elemMatch เร็วกว่าเสมอ", "$elemMatch ใช้กับ string เท่านั้น"],
+              "answer": 1,
+              "explain": "{items:{$elemMatch:{price:{$gt:200},qty:{$gte:2}}}} = มี item ตัวเดียวที่ราคา>200 AND qty>=2; ถ้าแยก dot ธรรมดาอาจ match คนละ item"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 8 ================= -->
+      <section class="lesson" id="l8">
+        <div class="lesson-head">
+          <span class="lesson-num">8</span>
+          <h2>MongoDB ในเว็บจริง + เลือกเมื่อไร</h2>
+          <span class="tag">ระดับกลาง • บทส่งท้าย</span>
+        </div>
+
+        <p>ในแอปจริง คุณไม่ได้พิมพ์คำสั่งใน shell แต่ใช้<strong>driver/ODM</strong> จากโค้ด backend (Node.js บทที่ 7) — ที่นิยมคือ <strong>Mongoose</strong> ที่เพิ่ม "schema + validation" ให้ Mongo (ทำให้ได้ข้อดีของทั้งความยืดหยุ่นและความปลอดภัย):</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">import mongoose from "mongoose";
+await mongoose.connect(process.env.MONGO_URL);
+
+// กำหนด schema (เพิ่มโครงสร้างให้ Mongo ที่เดิมยืดหยุ่น)
+const User = mongoose.model("User", new mongoose.Schema({
+  name: { type: String, required: true },
+  age: Number,
+  email: { type: String, unique: true },
+}));
+
+// ใช้ใน Express route — syntax คล้ายที่ฝึกใน Lab!
+app.get("/api/users", async (req, res) => {
+  const users = await User.find({ age: { $gt: 20 } }).sort({ age: -1 }).limit(10);
+  res.json(users);
+});
+
+app.post("/api/users", async (req, res) => {
+  const user = await User.create(req.body);   // มี validation จาก schema
+  res.status(201).json(user);
+});</code></pre>
+        </div>
+
+        <h3>เลือก Mongo หรือ SQL? — ไม่มีคำตอบตายตัว</h3>
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th>เลือก SQL เมื่อ</th><th>เลือก MongoDB เมื่อ</th></tr></thead>
+          <tbody>
+            <tr><td>ข้อมูลสัมพันธ์ชัด ต้อง join หลายตาราง</td><td>โครงสร้างยืดหยุ่น/เปลี่ยนบ่อย</td></tr>
+            <tr><td>ต้อง transaction แน่น (การเงิน)</td><td>เอกสารซ้อนกันเป็นธรรมชาติ (catalog, CMS)</td></tr>
+            <tr><td>query ซับซ้อนแบบ ad-hoc</td><td>scale แนวนอน, เขียน/อ่านปริมาณมาก</td></tr>
+          </tbody>
+        </table></div>
+        <p>งานจริงจำนวนมากใช้<strong>ทั้งคู่</strong> — SQL เก็บข้อมูลหลักที่ต้องแน่น (ผู้ใช้, การเงิน) + Mongo เก็บข้อมูลที่หยืดหยุ่น (log, catalog, content) — รู้จักทั้งสองจึงเลือกได้ถูก</p>
+
+        <h3>Index — เร่งการค้นหา</h3>
+        <p>เช่นเดียวกับ SQL การ query ที่ไม่มี index ต้องกวาดทุกเอกสาร (slow) — สร้าง index ให้ field ที่ query/sort บ่อย:</p>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">db.students.createIndex({ email: 1 }, { unique: true });  // index + ห้ามซ้ำ
+db.students.createIndex({ major: 1, age: -1 });           // compound index</code></pre>
+        </div>
+
+        <div class="callout info"><span class="c-icon">🏆</span><p><strong>จบหลักสูตร MongoDB แล้ว!</strong> ตอนนี้คุณรู้จักฐานข้อมูลทั้งสองโลก — SQL (สัมพันธ์) และ Mongo (เอกสาร) — พร้อมรู้ว่าเมื่อไรใช้อะไร รวมกับ Node/React คุณสร้าง full-stack ที่เลือกเครื่องมือได้ถูกงานแล้ว ไปพิสูจน์ฝีมือที่ <a href="projects.html">Project Workshop</a> โดยลองออกแบบข้อมูลด้วย BMC/ER (System Design) แล้วเลือกว่าจะเก็บแบบ SQL หรือ Mongo ดู!</p></div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — บทส่งท้ายหลักสูตร</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "Mongoose ช่วยอะไรเมื่อใช้ MongoDB กับ Node?",
+              "options": ["ทำให้ Mongo เร็วขึ้น 10 เท่า", "เพิ่ม schema + validation + helper ให้ Mongo ที่เดิมยืดหยุ่น ได้ทั้งความคล่องและความปลอดภัย", "แปลง Mongo เป็น SQL", "ไม่จำเป็นเลย"],
+              "answer": 1,
+              "explain": "Mongoose = ODM ที่วางโครงสร้าง/validation ทับ Mongo — ทำให้ได้ข้อดีของ schema โดยยังใช้ความยืดหยุ่นของ document ได้"
+            },
+            {
+              "q": "สถานการณ์ใดเหมาะกับ SQL มากกว่า MongoDB?",
+              "options": ["catalog สินค้าที่โครงสร้างเปลี่ยนบ่อย", "ระบบการเงินที่ต้อง transaction แน่นและข้อมูลสัมพันธ์ชัด", "เก็บ log ปริมาณมหาศาล", "CMS ที่ field เปลี่ยนเรื่อย"],
+              "answer": 1,
+              "explain": "transaction + ความสัมพันธ์ชัด + ความสอดคล้องของข้อมูล = จุดแข็งของ relational/SQL"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <div class="pager">
+        <a href="sql-course.html"><small>← ก่อนหน้า</small><b>SQL &amp; Database</b></a>
+        <a class="next" href="projects.html"><small>ถัดไป →</small><b>Project Workshop — สร้างของจริง</b></a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© <span id="year">2569</span> LearnWeb — <span class="credit"><span class="credit-label">สร้างจาก AI โดย</span><a class="gh-badge" href="https://github.com/WichayaR" target="_blank" rel="noopener" aria-label="GitHub ของ WichayaR"><svg class="gh-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>WichayaR</a></span></span></span>
+        <span><a href="projects.html">ไปทำโปรเจกต์จริง →</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="to-top" aria-label="กลับขึ้นด้านบน">↑</button>
+
+  <script src="js/main.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/mongo-lab.js"></script>
+</body>
+</html>

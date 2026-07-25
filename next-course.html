@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Next.js — LearnWeb เรียนเขียนเว็บภาษาไทย</title>
+  <meta name="description" content="เรียน Next.js ภาษาไทย 8 บท App Router, Server/Client Components, data fetching, Server Actions, API routes ถึง deploy Vercel พร้อม Lab จำลองแนวคิด">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem('learnweb-theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+</head>
+<body class="t-next" data-page="next">
+
+  <div id="read-progress"></div>
+
+  <!-- ========== Navbar ========== -->
+  <nav class="navbar">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>LearnWeb<small>HTML • CSS • JS</small></span>
+      </a>
+            <div class="nav-actions">
+        <a class="nav-cta" href="html-course.html">🚀 เริ่มเรียน</a>
+
+        <button id="theme-toggle" class="theme-switch" role="switch" aria-checked="false" aria-label="สลับโหมดสว่าง/มืด">
+          <span class="ts-track">
+            <span class="ts-knob">
+              <svg class="ts-k-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22"/><line x1="4.9" y1="4.9" x2="6.7" y2="6.7"/><line x1="17.3" y1="17.3" x2="19.1" y2="19.1"/><line x1="2" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22" y2="12"/><line x1="4.9" y1="19.1" x2="6.7" y2="17.3"/><line x1="17.3" y1="6.7" x2="19.1" y2="4.9"/></g></svg>
+              <svg class="ts-k-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            </span>
+          </span>
+        </button>
+        <button id="menu-toggle" class="icon-btn" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <span class="crumb">🏠 <a href="index.html">หน้าแรก</a> → Next.js</span>
+      <h1><span class="logo-badge">▲</span> Next.js — React ที่ "ทำได้ทั้งหน้าบ้านและหลังบ้าน"</h1>
+      <p class="desc">React ปกติเรนเดอร์ในเบราว์เซอร์ (CSR) — <strong>Next.js</strong> เพิ่มความสามารถให้เรนเดอร์บนเซิร์ฟเวอร์ (SSR/SSG) ได้, มีระบบ routing จากโครงสร้างโฟลเดอร์, ดึงข้อมูลฝั่งเซิร์ฟเวอร์, สร้าง API endpoint, และ deploy ง่าย — คือ "full-stack React framework" และเนื่องจาก Next ต้อง build จริง (ทำใน static lab ไม่ได้) <strong>Lab ทุกบทจึง "จำลองแนวคิด" ด้วย JavaScript</strong> ให้คุณเห็นกลไกทำงานก่อนไปรันของจริง</p>
+    </div>
+  </header>
+
+  <div class="container course-layout">
+
+    <aside class="toc">
+      <div class="toc-title">สารบัญ (8 บท)</div>
+      <ul>
+        <li><a href="#l1"><span class="n">01</span> Next.js &amp; SSR vs CSR vs SSG</a></li>
+        <li><a href="#l2"><span class="n">02</span> App Router &amp; File-based Routing</a></li>
+        <li><a href="#l3"><span class="n">03</span> Server vs Client Components</a></li>
+        <li><a href="#l4"><span class="n">04</span> Data Fetching &amp; Caching</a></li>
+        <li><a href="#l5"><span class="n">05</span> Server Actions &amp; Forms</a></li>
+        <li><a href="#l6"><span class="n">06</span> API Routes / Route Handlers</a></li>
+        <li><a href="#l7"><span class="n">07</span> Optimization &amp; SEO</a></li>
+        <li><a href="#l8"><span class="n">08</span> Deployment บน Vercel</a></li>
+      </ul>
+    </aside>
+
+    <main>
+
+      <!-- ================= บทที่ 1 ================= -->
+      <section class="lesson" id="l1">
+        <div class="lesson-head">
+          <span class="lesson-num">1</span>
+          <h2>Next.js &amp; SSR vs CSR vs SSG</h2>
+          <span class="tag">พื้นฐานมาก</span>
+        </div>
+
+        <p>หัวใจของ Next คือ "เรนเดอร์เมื่อไร ที่ไหน" — <strong>CSR</strong> (Client-Side): เบราว์เซอร์โหลด JS แล้วค่อยสร้างหน้า (ช้าครั้งแรก, SEO อ่อน), <strong>SSR</strong> (Server-Side): เซิร์ฟเวอร์สร้าง HTML ต่อการขอแต่ละครั้ง (ข้อมูลสด), <strong>SSG</strong> (Static): สร้าง HTML ล่วงหน้าตอน build (เร็วสุด, เหมาะเนื้อหาไม่เปลี่ยนบ่อย) Next ให้คุณเลือกได้เป็นรายหน้า</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">// ภาพรวม 3 โหมด (เทียบให้เห็นภาพ)
+const modes = {
+  CSR: "เบราว์เซอร์สร้างหน้า → เหมาะแอปที่ต้องล็อกอิน/ส่วนตัว",
+  SSR: "เซิร์ฟเวอร์สร้างต่อ request → เหมาะข่าว/ราคาที่เปลี่ยนตลอด",
+  SSG: "สร้างตอน build ครั้งเดียว → เหมาะบล็อก/เอกสาร/landing",
+};
+console.log(modes.SSG);</code></pre>
+        </div>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p>ใน App Router ของ Next หน้าเป็น <strong>Server Component</strong> โดยปริยาย (เหมือน SSG/SSR) และคุณค่อย ๆ เปิดส่วนที่ต้องโต้ตอบให้เป็น Client Component ด้วย <code>'use client'</code> — นี่คือ mental model สำคัญที่สุดของ Next ยุคใหม่</p></div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 1</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "โหมดใดสร้าง HTML ล่วงหน้าตอน build เหมาะกับเนื้อหาที่เปลี่ยนไม่บ่อย?",
+              "options": ["CSR", "SSR", "SSG", "P2P"],
+              "answer": 2,
+              "explain": "SSG (Static Site Generation) สร้าง HTML ตอน build ครั้งเดียว ทำให้เสิร์ฟได้เร็วมาก เหมาะกับบล็อก/เอกสาร"
+            },
+            {
+              "q": "ใน App Router หน้า (page) เป็นอะไรโดยปริยาย?",
+              "options": ["Client Component", "Server Component", "Web Worker", "Service Worker"],
+              "answer": 1,
+              "explain": "page เป็น Server Component โดยค่าเริ่มต้น คุณค่อยเปิดส่วนโต้ตอบเป็น Client Component ด้วย 'use client'"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 2 ================= -->
+      <section class="lesson" id="l2">
+        <div class="lesson-head">
+          <span class="lesson-num">2</span>
+          <h2>App Router &amp; File-based Routing</h2>
+          <span class="tag">สำคัญ</span>
+        </div>
+
+        <p>Next สร้าง "route" จาก<strong>โครงสร้างโฟลเดอร์</strong>: โฟลเดอร์ <code>app/about/page.js</code> = route <code>/about</code>, <code>app/blog/[id]/page.js</code> = route แบบ dynamic <code>/blog/123</code> (วงเล็บ = ตัวแปร), <code>layout.js</code> = โครงที่ครอบหลายหน้า (ไม่เรนเดอร์ซ้ำเมื่อเปลี่ยนหน้า)</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">bash</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="bash">app/
+├── layout.js          # โครงหลักร่วม (nav, footer)
+├── page.js            # /
+├── about/
+│   └── page.js        # /about
+└── blog/
+    └── [id]/
+        └── page.js    # /blog/:id  (dynamic segment)</code></pre>
+        </div>
+
+        <div class="lab" data-mode="js">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 2.1 — จำลอง file-based routing</span>
+            <span class="lab-mode">JS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① รันดูการ map path → page ② เพิ่ม route <code>"/products/[slug]"</code> เข้า <code>routes</code> ③ รันแล้วดูว่า <code>resolve("/products/keyboard")</code> จับได้ถูก (สังเกต regex แปลง <code>[slug]</code> เป็น <code>[^/]+</code>)</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">// จำลอง: โฟลเดอร์ → route
+const routes = {
+  "/": "app/page.js",
+  "/about": "app/about/page.js",
+  "/blog/[id]": "app/blog/[id]/page.js",
+  // เพิ่ม "/products/[slug]" ตรงนี้
+};
+
+function resolve(path) {
+  for (const r in routes) {
+    const re = new RegExp("^" + r.replace(/\[.*?\]/, "[^/]+") + "$");
+    if (re.test(path)) return routes[r];
+  }
+  return "404 Not Found";
+}
+
+console.log("/blog/42      →", resolve("/blog/42"));
+console.log("/products/kb  →", resolve("/products/kb"));
+console.log("/contact      →", resolve("/contact"));</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 2.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <p class="lab-hint">💡 <code>[id]</code>, <code>[slug]</code> เรียกว่า dynamic segment — Next จะส่งค่าที่จับได้เข้า component เป็น <code>params</code></p>
+          <script type="text/plain" class="lab-solution-src">const routes = {
+  "/": "app/page.js",
+  "/about": "app/about/page.js",
+  "/blog/[id]": "app/blog/[id]/page.js",
+  "/products/[slug]": "app/products/[slug]/page.js",
+};
+
+function resolve(path) {
+  for (const r in routes) {
+    const re = new RegExp("^" + r.replace(/\[.*?\]/, "[^/]+") + "$");
+    if (re.test(path)) return routes[r];
+  }
+  return "404 Not Found";
+}
+
+console.log("/blog/42      →", resolve("/blog/42"));
+console.log("/products/kb  →", resolve("/products/kb"));
+console.log("/contact      →", resolve("/contact"));</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 2</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "โฟลเดอร์ <code>app/blog/[id]/page.js</code> สร้าง route ใด?",
+              "options": ["/blog/id", "/blog/:id (dynamic)", "/blog", "/[id]"],
+              "answer": 1,
+              "explain": "วงเล็บ [id] คือ dynamic segment — จับค่าใดก็ได้ในตำแหน่งนั้น เช่น /blog/42"
+            },
+            {
+              "q": "<code>layout.js</code> มีหน้าที่อะไร?",
+              "options": ["เป็นหน้า 404", "เป็นโครงที่ครอบหลายหน้า ไม่เรนเดอร์ซ้ำเมื่อเปลี่ยนหน้า", "ตั้งค่าสีเท่านั้น", "ลบ route"],
+              "answer": 1,
+              "explain": "layout ครอบหน้าลูกไว้ ทำให้ส่วนร่วมเช่น nav/footer คงอยู่ ไม่ถูกสร้างใหม่ทุกครั้งที่เปลี่ยนหน้า"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 3 ================= -->
+      <section class="lesson" id="l3">
+        <div class="lesson-head">
+          <span class="lesson-num">3</span>
+          <h2>Server Components vs Client Components</h2>
+          <span class="tag">สำคัญ</span>
+        </div>
+
+        <p><strong>Server Component</strong> รันบนเซิร์ฟเวอร์ — เข้าถึง DB/ไฟล์/secret ได้โดยตรง, ไม่ส่ง JS ไปเบราว์เซอร์ (หน้าเบา), แต่ใช้ <code>useState</code>/<code>onClick</code> ไม่ได้ • <strong>Client Component</strong> (ขึ้นต้นไฟล์ด้วย <code>'use client'</code>) รันในเบราว์เซอร์ — ใช้ state/event/hook ได้ กฎจำ: "เริ่มจาก server ก่อน, เปิด client เฉพาะส่วนที่ต้องโต้ตอบ"</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">// Server Component (ดึงข้อมูลบนเซิร์ฟเวอร์ได้ตรง ๆ)
+async function PostList() {
+  const posts = await db.query("SELECT * FROM posts"); // ไม่มีในเบราว์เซอร์
+  return &lt;ul&gt;{posts.map(p =&gt; &lt;li&gt;{p.title}&lt;/li&gt;)}&lt;/ul&gt;;
+}
+
+// Client Component ('use client' → ใช้ state ได้)
+// 'use client';
+// function LikeButton(){ const [n,setN]=useState(0); ... }</code></pre>
+        </div>
+
+        <div class="lab" data-mode="js">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 3.1 — server vs client boundary</span>
+            <span class="lab-mode">JS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① รันดูผล ② ฟังก์ชัน <code>render(comp)</code> ตอนนี้ "ห้าม" component ที่ <code>useClient:true</code> ใช้ hook — แต่เราอยากจำลองว่า client component ใช้ state ได้: แก่เงื่อนไขให้ component ที่ <code>useClient===true</code> ผ่านการเช็ก hook ได้ ③ เพิ่ม Client Component ใหม่ชื่อ <code>Cart</code> (useClient:true, ใช้ state) แล้ว render ดู</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">// จำลองกฎ: server component ห้ามใช้ hook (state/event)
+function render(comp) {
+  if (comp.usesHook && !comp.useClient) {
+    return "❌ ERROR: " + comp.name + " ใช้ hook แต่ไม่มี 'use client'";
+  }
+  return "✅ " + comp.name + " (" + (comp.useClient ? "client" : "server") + ") → " + comp.out;
+}
+
+const PostList = { name: "PostList", useClient: false, usesHook: false, out: "ดึง posts จาก DB บนเซิร์ฟเวอร์" };
+const LikeBtn  = { name: "LikeButton", useClient: false, usesHook: true, out: "ปุ่มกดไลก์ (state)" };
+
+console.log(render(PostList));
+console.log(render(LikeBtn));</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 3.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <p class="lab-hint">💡 ของจริง: ถ้าใช้ <code>useState</code> ใน server component จะ error ตอน build — Next บังคับให้คุณแยก boundary ชัด</p>
+          <script type="text/plain" class="lab-solution-src">function render(comp) {
+  if (comp.usesHook && !comp.useClient) {
+    return "❌ ERROR: " + comp.name + " ใช้ hook แต่ไม่มี 'use client'";
+  }
+  return "✅ " + comp.name + " (" + (comp.useClient ? "client" : "server") + ") → " + comp.out;
+}
+
+const PostList = { name: "PostList", useClient: false, usesHook: false, out: "ดึง posts จาก DB บนเซิร์ฟเวอร์" };
+const LikeBtn  = { name: "LikeButton", useClient: true,  usesHook: true, out: "ปุ่มกดไลก์ (state)" };
+const Cart     = { name: "Cart", useClient: true, usesHook: true, out: "ตะกร้าสินค้า (state)" };
+
+console.log(render(PostList));
+console.log(render(LikeBtn));
+console.log(render(Cart));</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 3</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "component ใดใช้ <code>useState</code> / <code>onClick</code> ได้?",
+              "options": ["Server Component", "Client Component ('use client')", "ทั้งสองแบบ", "ไม่มีแบบใด"],
+              "answer": 1,
+              "explain": "state/event/hook ใช้ได้เฉพาะ Client Component ที่ประกาศ 'use client' ไว้บนไฟล์"
+            },
+            {
+              "q": "ทำไม Server Component จึงทำให้หน้าเบา?",
+              "options": ["เพราะไม่ส่ง JS ของมันไปรันในเบราว์เซอร์", "เพราะใช้สีน้อย", "เพราะไม่มีข้อความ", "เพราะโหลดรูปเอง"],
+              "answer": 0,
+              "explain": "Server Component รันจบที่เซิร์ฟเวอร์ ส่งไปแค่ HTML ผลลัพธ์ จึงไม่เพิ่มขนาด bundle ฝั่ง client"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 4 ================= -->
+      <section class="lesson" id="l4">
+        <div class="lesson-head">
+          <span class="lesson-num">4</span>
+          <h2>Data Fetching, Caching &amp; Revalidation</h2>
+          <span class="tag">กลาง</span>
+        </div>
+
+        <p>ใน Server Component คุณ <code>await fetch(...)</code> ได้ตรง ๆ — Next ขยาย <code>fetch</code> ให้มี <strong>cache</strong> ในตัว: <code>{cache:'force-cache'}</code> (แคชเหมือน SSG), <code>{next:{revalidate:60}}</code> (แคชแต่ทำใหม่ทุก 60 วิ), <code>{cache:'no-store'}</code> (สดทุกครั้งเหมือน SSR) การเข้าใจ 3 ค่านี้คือกุญแจของ performance</p>
+
+        <div class="lab" data-mode="js">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 4.1 — จำลอง fetch + cache</span>
+            <span class="lab-mode">JS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① รันดูผล (เรียก 2 ครั้ง → ครั้งที่ 2 เป็น CACHE hit) ② เพิ่มตัวเลือก <code>cache:'no-store'</code> ให้ <code>fetchData</code>: ถ้า no-store ให้ fetch ใหม่ทุกครั้ง (ไม่อ่าน/เขียน cache) ③ ทดลองเรียก <code>fetchData("/api/price","no-store")</code> สองครั้งดูว่า FETCH ทั้งคู่</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">// จำลอง cache ของ Next fetch
+const cache = {};
+function fetchData(url, mode) {
+  mode = mode || "force-cache";
+  if (mode === "force-cache" && cache[url]) {
+    console.log("CACHE hit :", url);
+    return cache[url];
+  }
+  console.log("FETCH     :", url);
+  const data = { url, price: Math.floor(Math.random() * 100) };
+  if (mode === "force-cache") cache[url] = data;
+  return data;
+}
+
+console.log(fetchData("/api/price"));
+console.log(fetchData("/api/price"));   // ควร hit</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 4.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <p class="lab-hint">💡 <code>revalidate: n</code> อยู่กึ่งกลาง — แคชไว้แต่ยอมให้ "เก่าได้ไม่เกิน n วินาที" แล้วค่อยดึงใหม่ (stale-while-revalidate)</p>
+          <script type="text/plain" class="lab-solution-src">const cache = {};
+function fetchData(url, mode) {
+  mode = mode || "force-cache";
+  if (mode === "force-cache" && cache[url]) {
+    console.log("CACHE hit :", url);
+    return cache[url];
+  }
+  console.log("FETCH     :", url);
+  const data = { url, price: Math.floor(Math.random() * 100) };
+  if (mode === "force-cache") cache[url] = data;
+  // no-store: ไม่อ่านไม่เขียน cache → สดทุกครั้ง
+  return data;
+}
+
+console.log(fetchData("/api/price"));
+console.log(fetchData("/api/price"));          // hit
+console.log(fetchData("/api/price", "no-store"));
+console.log(fetchData("/api/price", "no-store")); // fetch อีก</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 4</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "ตัวเลือกใดทำให้ fetch ดึงข้อมูลสดทุกครั้ง (ไม่แคช)?",
+              "options": ["cache:'force-cache'", "cache:'no-store'", "revalidate:3600", "next:{tags:[]}"],
+              "answer": 1,
+              "explain": "no-store บอกว่าอย่าแคช — ดึงใหม่ทุก request เหมาะกับข้อมูลที่เปลี่ยนตลอด เช่น ราคา/สถานะ"
+            },
+            {
+              "q": "<code>revalidate: 60</code> หมายถึงอะไร?",
+              "options": ["แคชตลอดไป", "แคชแต่ยอมให้เก่าได้ไม่เกิน 60 วินาทีแล้วดึงใหม่", "รอ 60 วิค่อยโหลดหน้า", "ลบแคชทุก 60 ms"],
+              "answer": 1,
+              "explain": "revalidate ทำ stale-while-revalidate — ใช้ค่าแคชได้ แต่หลัง 60 วินาทีจะดึงใหม่ในเบื้องหลัง"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 5 ================= -->
+      <section class="lesson" id="l5">
+        <div class="lesson-head">
+          <span class="lesson-num">5</span>
+          <h2>Server Actions &amp; Form Handling</h2>
+          <span class="tag">กลาง</span>
+        </div>
+
+        <p><strong>Server Action</strong> = ฟังก์ชันที่รันบนเซิร์ฟเวอร์ แต่ "เรียกจากฝั่ง client ได้เหมือนเรียกฟังก์ชันปกติ" — มักผูกกับ <code>&lt;form action={fn}&gt;</code> ทำให้ส่งฟอร์ม/แก้ไขข้อมูลได้โดยไม่ต้องเขียน API endpoint เอง เหมาะกับ mutation (เพิ่ม/แก้/ลบ)</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">// 'use server'  →  ฟังก์ชันนี้รันบนเซิร์ฟเวอร์
+async function addTodo(formData) {
+  "use server";
+  const text = formData.get("text");
+  await db.insert("todos", { text, done: false });
+  revalidatePath("/todos");   // บอก Next ให้ดึงหน้าใหม่
+}</code></pre>
+        </div>
+
+        <div class="lab" data-mode="js">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 5.1 — จำลอง server action</span>
+            <span class="lab-mode">JS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① รันดูผล ② server action <code>addTodo</code> ตอนนี้ดัน push เข้า array ฝั่ง "client" — จำลองให้ถูกโดย push เข้า <code>serverDB</code> (แทน state ฝั่งเซิร์ฟเวอร์) แล้วคืน <code>{ok, count}</code> ③ เรียก action สองครั้งด้วยข้อความต่างกัน แล้ว log <code>serverDB</code> ดูว่าข้อมูลอยู่บน "เซิร์ฟเวอร์"</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">// จำลอง: serverDB = ฐานข้อมูลฝั่งเซิร์ฟเวอร์
+const serverDB = [];
+
+// 'use server'
+function addTodo(formData) {
+  const text = formData.get("text");
+  // ผิด: ควรเก็บลง serverDB ไม่ใช่คืนเฉย ๆ
+  return { ok: true };
+}
+
+const fd = (t) => ({ get: (k) => (k === "text" ? t : null) });
+
+console.log(addTodo(fd("เรียน Next")));
+console.log(addTodo(fd("ทำ server action")));
+console.log("serverDB =", serverDB);</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 5.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <p class="lab-hint">💡 ของจริง: หลัง mutation คุณมักเรียก <code>revalidatePath()</code> / <code>revalidateTag()</code> เพื่อให้หน้าที่แคชไว้ดึงข้อมูลใหม่</p>
+          <script type="text/plain" class="lab-solution-src">const serverDB = [];
+
+function addTodo(formData) {
+  const text = formData.get("text");
+  serverDB.push({ text, done: false });   // mutation ฝั่งเซิร์ฟเวอร์
+  return { ok: true, count: serverDB.length };
+}
+
+const fd = (t) => ({ get: (k) => (k === "text" ? t : null) });
+
+console.log(addTodo(fd("เรียน Next")));
+console.log(addTodo(fd("ทำ server action")));
+console.log("serverDB =", serverDB);</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 5</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "Server Action เหมาะกับงานประเภทใด?",
+              "options": ["แสดงภาพนิ่ง", "mutation เช่น เพิ่ม/แก้/ลบข้อมูล", "โหลดฟอนต์", "จัดสี CSS"],
+              "answer": 1,
+              "explain": "Server Action รันบนเซิร์ฟเวอร์และเรียกจาก client ได้ เหมาะกับ mutation โดยไม่ต้องเขียน API เยก"
+            },
+            {
+              "q": "หลัง mutation ทำไมมักเรียก <code>revalidatePath()</code>?",
+              "options": ["เพื่อลบโค้ด", "เพื่อให้หน้าที่แคชไว้ดึงข้อมูลใหม่มาแสดง", "เพื่อรีเซ็ตธีม", "ไม่มีผล"],
+              "answer": 1,
+              "explain": "revalidatePath ทำให้ cache ของ path นั้นหมดอายุ หน้าจึงแสดงข้อมูลล่าสุดหลังแก้ไข"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 6 ================= -->
+      <section class="lesson" id="l6">
+        <div class="lesson-head">
+          <span class="lesson-num">6</span>
+          <h2>API Routes / Route Handlers</h2>
+          <span class="tag">กลาง</span>
+        </div>
+
+        <p>เมื่อต้องสร้าง <strong>endpoint</strong> ให้ภายนอก/แอปมือถือ/เว็บอื่นเรียก ใช้ <strong>Route Handler</strong>: ไฟล์ <code>app/api/todos/route.js</code> ที่ export <code>GET</code>, <code>POST</code> ฯลฯ คืน <code>Response</code> / <code>NextResponse.json(...)</code> — เหมือนมี backend API ซ่อนอยู่ในโปรเจกต์ Next</p>
+
+        <div class="lab" data-mode="js">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 6.1 — จำลอง route handler</span>
+            <span class="lab-mode">JS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① รันดูผล ② <code>POST</code> ตอนนี้ไม่เพิ่มข้อมูลเข้า <code>store</code> — แก้ให้ push body เข้า store แล้วคืน <code>{created, total}</code> ③ เรียก <code>GET</code> หลัง POST ดูว่าได้รายการที่เพิ่ม</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">// จำลอง app/api/todos/route.js
+const store = [{ id: 1, text: "งานแรก" }];
+const json = (o, s) => ({ status: s || 200, body: o });
+
+function GET() {
+  return json(store);
+}
+function POST(req) {
+  // ยังไม่เพิ่มเข้า store
+  return json({ created: req.body }, 201);
+}
+
+console.log("GET  →", POST({ body: { text: "งานใหม่" } }));
+console.log("GET  →", GET());</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 6.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <p class="lab-hint">💡 Route Handler เหมาะเมื่อคุณต้องการ endpoint จริง (เช่น webhook, ให้แอปมือถือเรียก) — แต่ถ้าแค่ฟอร์มในเว็บตัวเอง Server Action มักง่ายกว่า</p>
+          <script type="text/plain" class="lab-solution-src">const store = [{ id: 1, text: "งานแรก" }];
+const json = (o, s) => ({ status: s || 200, body: o });
+
+function GET() {
+  return json(store);
+}
+function POST(req) {
+  const item = Object.assign({ id: store.length + 1 }, req.body);
+  store.push(item);
+  return json({ created: item, total: store.length }, 201);
+}
+
+console.log("POST →", POST({ body: { text: "งานใหม่" } }));
+console.log("GET  →", GET());</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 6</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "Route Handler สร้างจากไฟล์ชื่ออะไรใน App Router?",
+              "options": ["page.js", "route.js", "action.js", "api.js"],
+              "answer": 1,
+              "explain": "route.js ในโฟลเดอร์ app/api/... สร้าง endpoint ที่ export GET/POST/PUT/DELETE"
+            },
+            {
+              "q": "เมื่อใดควรเลือก Route Handler แทน Server Action?",
+              "options": ["เมื่อต้องการ endpoint จริงให้ภายนอก/แอปอื่นเรียก", "เมื่อทำฟอร์มในหน้าตัวเอง", "เมื่อโหลดรูป", "ไม่มีกรณีใด"],
+              "answer": 0,
+              "explain": "Route Handler ให้ URL endpoint จริง เหมาะกับ webhook/แอปมือถือ ส่วนฟอร์มภายในเว็บ Server Action มักสะดวกกว่า"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 7 ================= -->
+      <section class="lesson" id="l7">
+        <div class="lesson-head">
+          <span class="lesson-num">7</span>
+          <h2>Optimization: Image, Font, Metadata / SEO</h2>
+          <span class="tag">ประยุกต์</span>
+        </div>
+
+        <p>Next แถมการปรับแต่งที่ "ทำเองยุ่ง" ให้ใช้ง่าย: <code>&lt;Image&gt;</code> (ปรับขนาด/แปลง WebP/ lazy-load อัตโนมัติ), <code>next/font</code> (โหลดฟอนต์แบบไม่กระพริบ + ไม่ขอภายนอก), และ <code>export const metadata</code> / <code>generateMetadata()</code> สำหรับ title, description, Open Graph — ส่งผลตรงต่อ SEO</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">// metadata แบบ static
+export const metadata = {
+  title: "LearnWeb — เรียนเขียนเว็บภาษาไทย",
+  description: "คอร์ส HTML CSS JS พร้อม Lab ลงมือทำ",
+  openGraph: { title: "LearnWeb", type: "website" },
+};
+
+// หรือแบบ dynamic ตาม params
+export async function generateMetadata({ params }) {
+  const post = await getPost(params.id);
+  return { title: post.title, description: post.excerpt };
+}</code></pre>
+        </div>
+
+        <div class="callout info"><span class="c-icon">✅</span><p>ทำไม SEO ถึงดีขึ้น? เพราะ metadata และเนื้อหาถูกใส่ใน HTML ที่เซิร์ฟเวอร์ส่งมา (ไม่ใช่ให้ JS เติมทีหลัง) — เครื่องมือค้นหาและตัวอ่านหน้าจึงเห็นเนื้อหาครบตั้งแต่แรก</p></div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 7</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "<code>next/image</code> (<code>&lt;Image&gt;</code>) ช่วยเรื่องใด?",
+              "options": ["ปรับขนาด/แปลงรูปแบบ/lazy-load อัตโนมัติ", "เพิ่มสีให้รูป", "ลบรูปที่ไม่ใช้", "ไม่มีผล"],
+              "answer": 0,
+              "explain": "Image component ปรับขนาดตามจอ แปลงเป็น WebP/AVIF และ lazy-load ให้เอง ลดน้ำหนักหน้ามาก"
+            },
+            {
+              "q": "ทำไม metadata ของ Next จึงดีต่อ SEO?",
+              "options": ["เพราะอยู่ใน HTML จากเซิร์ฟเวอร์ เครื่องมือค้นหาเห็นทันที", "เพราะใช้สีสวย", "เพราะโหลดช้า", "เพราะซ่อนจากผู้ใช้"],
+              "answer": 0,
+              "explain": "metadata ถูก render ฝั่งเซิร์ฟเวอร์ลงใน HTML ทำให้ crawler และ social preview อ่านได้ครบตั้งแต่แรก"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 8 ================= -->
+      <section class="lesson" id="l8">
+        <div class="lesson-head">
+          <span class="lesson-num">8</span>
+          <h2>Deployment บน Vercel</h2>
+          <span class="tag">โปรเจกต์</span>
+        </div>
+
+        <p>Next.js สร้างโดยทีมเดียวกับ <strong>Vercel</strong> — deploy ได้ในไม่กี่คลิก: push โค้ดขึ้น GitHub → เชื่อมโปรเจกต์บน Vercel → มัน build + deploy ให้ทุกครั้งที่ push (พร้อม preview URL ต่อ branch) หรือจะ deploy ที่อื่นก็ได้ (Node server / Docker / static export ด้วย <code>output:'export'</code>)</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">bash</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="bash"># สร้างโปรเจกต์
+npx create-next-app@latest my-app
+cd my-app
+
+# รันพัฒนา (localhost:3000)
+npm run dev
+
+# build + รันแบบ production
+npm run build
+npm start
+
+# หรือส่งออกเป็น static (ไม่ต้องมีเซิร์ฟเวอร์)
+# next.config.js → module.exports = { output: 'export' }</code></pre>
+        </div>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p>เช็กลิสต์ก่อน deploy: ① ตัวแปรลับ (DB URL, API key) ใส่ใน <strong>environment variables</strong> ของ Vercel — อย่า commit ลงโค้ด ② หน้าไหนต้องสดให้ตั้ง <code>no-store</code>/<code>revalidate</code> ถูก ③ ทดสอบ <code>npm run build</code> ในเครื่องให้ผ่านก่อน push</p></div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 8</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "ตัวแปรลับเช่น DB URL / API key ควรเก็บอย่างไรเมื่อ deploy?",
+              "options": ["เขียนตรงในโค้ด", "ใส่ใน environment variables ของแพลตฟอร์ม deploy", "ใส่ใน README", "commit ลง git"],
+              "answer": 1,
+              "explain": "ต้องเก็บใน environment variables ของ Vercel/เซิร์ฟเวอร์ ห้าม commit ลง repo เพราะจะรั่วไหล"
+            },
+            {
+              "q": "ตัวเลือก <code>output:'export'</code> ทำอะไร?",
+              "options": ["ส่งออกเป็น static HTML ไม่ต้องใช้เซิร์ฟเวอร์ Node", "ลบโปรเจกต์", "เปิดโหมดมืด", "เชื่อมต่อ DB"],
+              "answer": 0,
+              "explain": "output:'export' ให้ Next สร้างเป็น static site ล้วน นำไปโฮสต์ที่ไหนก็ได้โดยไม่ต้องรัน Node server"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <div class="pager">
+        <a href="tailwind-course.html"><small>← ก่อนหน้า</small><b>TailwindCSS</b></a>
+        <a class="next" href="auth-course.html"><small>ถัดไป →</small><b>Auth &amp; Security</b></a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© <span id="year">2569</span> LearnWeb — <span class="credit"><span class="credit-label">สร้างจาก AI โดย</span><a class="gh-badge" href="https://github.com/WichayaR" target="_blank" rel="noopener" aria-label="GitHub ของ WichayaR"><svg class="gh-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>WichayaR</a></span></span></span>
+        <span><a href="auth-course.html">ไปบทถัดไป →</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="to-top" aria-label="กลับขึ้นด้านบน">↑</button>
+
+  <script src="js/main.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/playground.js"></script>
+</body>
+</html>

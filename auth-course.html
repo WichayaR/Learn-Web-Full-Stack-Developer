@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auth &amp; Web Security — LearnWeb เรียนเขียนเว็บภาษาไทย</title>
+  <meta name="description" content="เรียน Authentication และ Web Security ภาษาไทย 8 บท Session/JWT, password hashing, OAuth, XSS, CSRF, CORS พร้อม Lab จำลองกลไกความปลอดภัย">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem('learnweb-theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+</head>
+<body class="t-auth" data-page="auth">
+
+  <div id="read-progress"></div>
+
+  <!-- ========== Navbar ========== -->
+  <nav class="navbar">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>LearnWeb<small>HTML • CSS • JS</small></span>
+      </a>
+            <div class="nav-actions">
+        <a class="nav-cta" href="html-course.html">🚀 เริ่มเรียน</a>
+
+        <button id="theme-toggle" class="theme-switch" role="switch" aria-checked="false" aria-label="สลับโหมดสว่าง/มืด">
+          <span class="ts-track">
+            <span class="ts-knob">
+              <svg class="ts-k-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22"/><line x1="4.9" y1="4.9" x2="6.7" y2="6.7"/><line x1="17.3" y1="17.3" x2="19.1" y2="19.1"/><line x1="2" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22" y2="12"/><line x1="4.9" y1="19.1" x2="6.7" y2="17.3"/><line x1="17.3" y1="6.7" x2="19.1" y2="4.9"/></g></svg>
+              <svg class="ts-k-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            </span>
+          </span>
+        </button>
+        <button id="menu-toggle" class="icon-btn" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <span class="crumb">🏠 <a href="index.html">หน้าแรก</a> → Auth &amp; Security</span>
+      <h1><span class="logo-badge">🔒</span> Authentication &amp; Web Security</h1>
+      <p class="desc">"ทำให้ผู้ใช้ล็อกอินได้" เป็นเพียงครึ่งเดียว — อีกครึ่งคือ "ทำให้ไม่มีใครแอบสวมรอยหรือขโมยข้อมูลได้" บทเรียนนี้พาตั้งแต่สถาปัตยกรรมล็อกอิน (Session vs JWT), การเก็บรหัสผ่านอย่างปลอดภัย, ไปจนถึงช่องโหว่ยอดฮิต XSS/CSRF/CORS และวิธีป้องกัน และเนื่องจากกลไกเหล่านี้ต้องเห็นภาพ <strong>Lab ทุกบทจึงจำลองสถานการณ์ความปลอดภัย</strong> ให้คุณลอง "โจมตีและป้องกัน" ด้วยตัวเอง</p>
+    </div>
+  </header>
+
+  <div class="container course-layout">
+
+    <aside class="toc">
+      <div class="toc-title">สารบัญ (8 บท)</div>
+      <ul>
+        <li><a href="#l1"><span class="n">01</span> สถาปัตยกรรม Login</a></li>
+        <li><a href="#l2"><span class="n">02</span> Password Hashing &amp; Salt</a></li>
+        <li><a href="#l3"><span class="n">03</span> JWT อย่างปลอดภัย</a></li>
+        <li><a href="#l4"><span class="n">04</span> httpOnly Cookie vs LocalStorage</a></li>
+        <li><a href="#l5"><span class="n">05</span> OAuth 2.0 &amp; Social Login</a></li>
+        <li><a href="#l6"><span class="n">06</span> ป้องกัน XSS</a></li>
+        <li><a href="#l7"><span class="n">07</span> ป้องกัน CSRF</a></li>
+        <li><a href="#l8"><span class="n">08</span> CORS &amp; Rate Limiting</a></li>
+      </ul>
+    </aside>
+
+    <main>
+
+      <!-- ================= บทที่ 1 ================= -->
+      <section class="lesson" id="l1">
+        <div class="lesson-head">
+          <span class="lesson-num">1</span>
+          <h2>สถาปัตยกรรมระบบ Login</h2>
+          <span class="tag">พื้นฐานมาก</span>
+        </div>
+
+        <p>การ "จำว่าใครล็อกอินแล้ว" มี 2 แนวทางหลัก: <strong>Stateful Session</strong> — เซิร์ฟเวอร์จำ session ไว้ (ใน memory/DB/Redis) แล้วส่งแค่ "session id" ให้เบราว์เซอร์เก็บ, กับ <strong>Stateless JWT</strong> — เซิร์ฟเวอร์ไม่จำอะไร แต่เซ็นข้อมูลผู้ใช้ลง token แล้วส่งกลับไป ทุก request ส่ง token มา เซิร์ฟเวอร์แค่ตรวจลายเซ็น</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">// เปรียบเทียบสองแนวทาง
+const auth = {
+  session: "เซิร์ฟเวอร์จำ → token เป็นแค่ 'กุญแจตู้' (เล็ก, เพิกถอนง่าย, แต่ต้องเก็บ state)",
+  jwt:     "เซิร์ฟเวอร์ไม่จำ → token บรรจุข้อมูล+ลายเซ็น (scale ง่าย, แต่เพิกถอนยาก)",
+};
+console.log(auth.session);
+console.log(auth.jwt);</code></pre>
+        </div>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p>ไม่มีแบบไหน "ดีที่สุด" — แอปทั่วไปที่เพิกถอนการล็อกอินได้สำคัญมักใช้ session; ระบบ microservices/API ที่ scale สูงมักใช้ JWT (หรือ JWT อายุสั้น + refresh token)</p></div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 1</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "Stateless JWT ต่างจาก Session อย่างไร?",
+              "options": ["เซิร์ฟเวอร์ต้องจำทุก token", "เซิร์ฟเวอร์ไม่เก็บ state แต่ตรวจลายเซ็นของ token", "ไม่ต้องใช้รหัสผ่าน", "เก็บข้อมูลใน HTML"],
+              "answer": 1,
+              "explain": "JWT บรรจุข้อมูล+ลายเซ็นไว้เอง เซิร์ฟเวอร์แค่ verify ลายเซ็น ไม่ต้องเก็บ state ฝั่งเซิร์ฟเวอร์"
+            },
+            {
+              "q": "ข้อดีของ Stateful Session คืออะไร?",
+              "options": ["scale ง่ายสุด", "เพิกถอนการล็อกอินได้ง่ายเพราะเซิร์ฟเวอร์จำอยู่", "ไม่ต้องใช้ cookie", "เร็วที่สุดเสมอ"],
+              "answer": 1,
+              "explain": "เพราะเซิร์ฟเวอร์เก็บ session ไว้ จึงลบ/เพิกถอนได้ทันที ต่างจาก JWT ที่ต้องรอหมดอายุหรือใช้ blacklist"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 2 ================= -->
+      <section class="lesson" id="l2">
+        <div class="lesson-head">
+          <span class="lesson-num">2</span>
+          <h2>Password Hashing (Bcrypt &amp; Salt)</h2>
+          <span class="tag">สำคัญ</span>
+        </div>
+
+        <p>ห้ามเก็บรหัสผ่านเป็นข้อความดิบเด็ดขาด — ต้อง <strong>hash</strong> (แปลงทางเดียว ย้อนกลับไม่ได้) และเติม <strong>salt</strong> (ค่าสุ่มเฉพาะผู้ใช้) ก่อน hash เพื่อให้รหัสผ่านเหมือนกันได้ hash ต่างกัน (กัน rainbow table) ของจริงใช้ <code>bcrypt</code>/<code>argon2</code> ที่ "ช้าโดยตั้งใจ" ให้เดายาก</p>
+
+        <div class="lab" data-mode="js">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 2.1 — ทำไมต้องมี salt</span>
+            <span class="lab-mode">JS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① รันดูว่า password เดียวกันแต่ salt ต่าง → hash ต่าง ② เติมฟังก์ชัน <code>verify(pwd, salt, hash)</code> ที่คืน <code>true</code> เมื่อ hash ตรงกัน ③ ทดสอบ verify ด้วย salt เดิม (ควร true) และ salt ผิด (ควร false)</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">// จำลอง hash (ไม่ใช่ bcrypt จริง — แค่แสดงแนวคิด salt)
+function simpleHash(s) {
+  let h = 0;
+  for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return h.toString(16).padStart(8, "0");
+}
+function hashPassword(pwd, salt) {
+  return simpleHash(salt + ":" + pwd);
+}
+
+const salt1 = "a1b2", salt2 = "x9y8";
+console.log(hashPassword("123456", salt1));
+console.log(hashPassword("123456", salt2));  // ต่างกัน!
+
+// เติม verify(pwd, salt, hash) ตรงนี้</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 2.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <p class="lab-hint">💡 ของจริง bcrypt รวม salt ไว้ในผลลัพธ์เลย (<code>$2b$10$...</code>) และ "ช้า" โดยตั้งใจ — ลองเดา 1 ครั้งใช้เวลานาน ทำให้ brute-force แพงมาก</p>
+          <script type="text/plain" class="lab-solution-src">function simpleHash(s) {
+  let h = 0;
+  for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return h.toString(16).padStart(8, "0");
+}
+function hashPassword(pwd, salt) {
+  return simpleHash(salt + ":" + pwd);
+}
+function verify(pwd, salt, hash) {
+  return hashPassword(pwd, salt) === hash;
+}
+
+const salt = "a1b2";
+const stored = hashPassword("123456", salt);
+console.log("verify ถูก :", verify("123456", salt, stored));   // true
+console.log("verify ผิด :", verify("123456", "zzzz", stored)); // false</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 2</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "salt ช่วยแก้ปัญหาอะไร?",
+              "options": ["ทำให้ hash เร็วขึ้น", "ทำให้รหัสผ่านเดียวกันได้ hash ต่างกัน กัน rainbow table", "เข้ารหัสย้อนกลับได้", "ลบรหัสผ่าน"],
+              "answer": 1,
+              "explain": "salt เป็นค่าสุ่มเฉพาะผู้ใช้ เติมก่อน hash ทำให้แม้รหัสผ่านเหมือนกันก็เก็บคนละค่า ป้องกันตาราง hash สำเร็จรูป"
+            },
+            {
+              "q": "ทำไม bcrypt/argon2 จึงถูกออกแบบให้ 'ช้า'?",
+              "options": ["บั๊ก", "เพื่อให้การเดารหัสผ่าน (brute-force) แพงและช้าลง", "เพื่อให้โหลดหน้าช้า", "ไม่มีเหตุผล"],
+              "answer": 1,
+              "explain": "hash ที่ช้าโดยตั้งใจทำให้ผู้โจมตีลองเดาได้ไม่กี่ครั้งต่อวินาที เพิ่มต้นทุนการ brute-force มหาศาล"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 3 ================= -->
+      <section class="lesson" id="l3">
+        <div class="lesson-head">
+          <span class="lesson-num">3</span>
+          <h2>การใช้งาน JWT อย่างปลอดภัย</h2>
+          <span class="tag">สำคัญ</span>
+        </div>
+
+        <p>JWT มี 3 ส่วนคั่นด้วยจุด: <code>header.payload.signature</code> — payload "อ่านได้" (แค่ base64, <strong>ไม่ได้เข้ารหัสลับ</strong>) ดังนั้นห้ามใส่ข้อมูลลับ, ส่วน signature คือสิ่งที่พิสูจน์ว่า token ไม่ถูกแก้ ถ้าใครแก้ payload ลายเซ็นจะเสียและเซิร์ฟเวอร์ปฏิเสธ</p>
+
+        <div class="lab" data-mode="js">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 3.1 — สร้างและ verify JWT</span>
+            <span class="lab-mode">JS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① รันดู token 3 ส่วน + verify ② ลอง "ปลอม" token โดยแก้ payload (เช่น role เป็น admin) แล้วเอา signature เดิมไป verify — ดูว่ามันถูกจับได้ ③ สังเกตว่า verify ด้วย secret ผิดก็ถูกปฏิเสธเช่นกัน</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">function simpleHash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(16).padStart(8,"0");}
+const b64 = (o) => btoa(JSON.stringify(o)).replace(/=+$/, "");
+
+function makeJWT(payload, secret) {
+  const h = b64({ alg: "HS256", typ: "JWT" });
+  const b = b64(payload);
+  const s = b64({ sig: simpleHash(h + "." + b + ":" + secret) });
+  return h + "." + b + "." + s;
+}
+function verifyJWT(token, secret) {
+  const [h, b, s] = token.split(".");
+  const expect = b64({ sig: simpleHash(h + "." + b + ":" + secret) });
+  return s === expect ? JSON.parse(atob(b)) : "❌ ปฏิเสธ: signature ไม่ตรง";
+}
+
+const tok = makeJWT({ userId: 7, role: "user" }, "SECRET");
+console.log("token :", tok);
+console.log("verify:", verifyJWT(tok, "SECRET"));
+console.log("secret ผิด:", verifyJWT(tok, "WRONG"));</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 3.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <p class="lab-hint">💡 ของจริง signature ใช้ HMAC/RSASSA ไม่ใช่ hash ธรรมดา — แต่หลักการ "แก้ payload = ลายเซ็นเสีย" เหมือนกัน</p>
+          <script type="text/plain" class="lab-solution-src">function simpleHash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(16).padStart(8,"0");}
+const b64 = (o) => btoa(JSON.stringify(o)).replace(/=+$/, "");
+function makeJWT(payload, secret) {
+  const h = b64({ alg: "HS256", typ: "JWT" });
+  const b = b64(payload);
+  const s = b64({ sig: simpleHash(h + "." + b + ":" + secret) });
+  return h + "." + b + "." + s;
+}
+function verifyJWT(token, secret) {
+  const [h, b, s] = token.split(".");
+  const expect = b64({ sig: simpleHash(h + "." + b + ":" + secret) });
+  return s === expect ? JSON.parse(atob(b)) : "❌ ปฏิเสธ: signature ไม่ตรง";
+}
+const tok = makeJWT({ userId: 7, role: "user" }, "SECRET");
+// ปลอม: เอา header.body ของ tok แต่เปลี่ยน role (signature เดิมจะใช้ไม่ได้)
+const [h, b] = tok.split(".");
+const fakeBody = b64({ userId: 7, role: "admin" });
+const fakeTok = h + "." + fakeBody + "." + tok.split(".")[2];
+console.log("verify ของจริง:", verifyJWT(tok, "SECRET"));
+console.log("verify ของปลอม:", verifyJWT(fakeTok, "SECRET")); // ❌ จับได้</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 3</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "payload ของ JWT เป็นความลับหรือไม่?",
+              "options": ["ลับมาก เข้ารหัสแล้ว", "ไม่ลับ — แค่ base64 อ่านได้ ห้ามใส่ข้อมูลลับ", "ลับเฉพาะตอนกลางคืน", "ขึ้นกับเบราว์เซอร์"],
+              "answer": 1,
+              "explain": "payload เป็น base64 ที่ถอดอ่านได้ ไม่ใช่การเข้ารหัสลับ จึงห้ามใส่รหัสผ่าน/ข้อมูลอ่อนไหว"
+            },
+            {
+              "q": "ถ้าผู้โจมตีแก้ payload ของ JWT จะเกิดอะไร?",
+              "options": ["เซิร์ฟเวอร์ยอมรับ", "signature ไม่ตรง → เซิร์ฟเวอร์ปฏิเสธ", "เบราว์เซอร์แก้ให้", "ไม่มีผล"],
+              "answer": 1,
+              "explain": "signature คำนวณจาก header+payload+secret การแก้ payload ทำให้ signature ไม่ตรงและถูกปฏิเสธ"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 4 ================= -->
+      <section class="lesson" id="l4">
+        <div class="lesson-head">
+          <span class="lesson-num">4</span>
+          <h2>httpOnly Cookies vs LocalStorage</h2>
+          <span class="tag">สำคัญ</span>
+        </div>
+
+        <p>จะเก็บ token ไว้ที่ไหน? <code>localStorage</code> ใช้ง่ายแต่ <strong>JavaScript อ่านได้</strong> → ถ้าเว็บมีช่องโหว่ XSS ผู้โจมตีขโมย token ได้ทันที ส่วน <code>httpOnly cookie</code> <strong>ไม่โผล่ให้ JS อ่าน</strong> (เบราว์เซอร์ส่งให้เองใน request) → ทน XSS มากกว่า จึงเป็นที่แนะนำสำหรับ session/JWT (คู่กับ <code>Secure</code> + <code>SameSite</code>)</p>
+
+        <div class="lab" data-mode="js">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 4.1 — JS อ่านอะไรได้บ้าง</span>
+            <span class="lab-mode">JS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① รันดูว่า JS อ่าน localStorage ได้ แต่ "อ่าน httpOnly cookie ไม่ได้" ② จำลองสคริปต์ XSS (<code>steal()</code>) ที่พยายามอ่านทั้งสอง — ดูว่ามันขโมยได้แค่ localStorage ③ สรุป: token สำคัญควรเก็บที่ไหน?</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">// จำลองที่เก็บของเบราว์เซอร์
+const browser = {
+  localStorage: { token: "jwt-abc123" },
+  cookie: { session: "sess-xyz", httpOnly: true },
+};
+
+// สิ่งที่ JavaScript ในหน้าเว็บ "เข้าถึงได้"
+function jsCanRead(what) {
+  if (what === "localStorage") return browser.localStorage.token;
+  if (what === "cookie") {
+    return browser.cookie.httpOnly
+      ? "❌ (httpOnly → JS อ่านไม่ได้ ปลอดภัยจาก XSS)"
+      : browser.cookie.session;
+  }
+}
+
+// สคริปต์ XSS พยายามขโมย
+function steal() {
+  return {
+    got_localStorage: jsCanRead("localStorage"),
+    got_cookie: jsCanRead("cookie"),
+  };
+}
+
+console.log("XSS ขโมยได้ =", steal());</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 4.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <p class="lab-hint">💡 httpOnly cookie ยังต้องตั้ง <code>Secure</code> (ส่งเฉพาะ HTTPS) และ <code>SameSite</code> (กัน CSRF) จึงจะครบ</p>
+          <script type="text/plain" class="lab-solution-src">const browser = {
+  localStorage: { token: "jwt-abc123" },
+  cookie: { session: "sess-xyz", httpOnly: true },
+};
+function jsCanRead(what) {
+  if (what === "localStorage") return browser.localStorage.token;
+  if (what === "cookie") {
+    return browser.cookie.httpOnly
+      ? "❌ (httpOnly → JS อ่านไม่ได้ ปลอดภัยจาก XSS)"
+      : browser.cookie.session;
+  }
+}
+function steal() {
+  return { got_localStorage: jsCanRead("localStorage"), got_cookie: jsCanRead("cookie") };
+}
+console.log("XSS ขโมยได้ =", steal());
+console.log("สรุป: token สำคัญ → httpOnly cookie (ทน XSS)");</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 4</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "ทำไม httpOnly cookie จึงทน XSS มากกว่า localStorage?",
+              "options": ["เพราะเข้ารหัสลับ", "เพราะ JavaScript ในหน้าเว็บอ่านค่ามันไม่ได้", "เพราะใหญ่กว่า", "เพราะลบเองได้"],
+              "answer": 1,
+              "explain": "httpOnly ทำให้ cookie ไม่โผล่ใน document.cookie → สคริปต์ XSS ที่ฉีดเข้ามาอ่าน/ขโมยไม่ได้"
+            },
+            {
+              "q": "ควรตั้ง flag ใดคู่กับ cookie ที่เก็บ token เพื่อให้ปลอดภัยยิ่งขึ้น?",
+              "options": ["Visible & Public", "Secure & SameSite", "Fast & Light", "None"],
+              "answer": 1,
+              "explain": "Secure = ส่งเฉพาะ HTTPS, SameSite = จำกัดการส่งข้ามไซต์ ช่วยกันดักจับและ CSRF"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 5 ================= -->
+      <section class="lesson" id="l5">
+        <div class="lesson-head">
+          <span class="lesson-num">5</span>
+          <h2>OAuth 2.0 &amp; Social Login</h2>
+          <span class="tag">กลาง</span>
+        </div>
+
+        <p>"เข้าสู่ระบบด้วย Google/GitHub" คือ <strong>OAuth 2.0</strong> — เว็บคุณไม่เก็บรหัสผ่าน Google เลย แต่ส่งผู้ใช้ไปยืนยันตัวตนที่ Google → Google ส่ง "code" กลับมา → เว็บคุณแลก code เป็น token หลังบ้าน จุดระวังสำคัญ: ต้องใช้ <code>state</code> (ค่าสุ่ม) กันการโจมตี CSRF ในขั้นตอน callback</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">// ภาพรวม OAuth flow (ย่อ)
+// 1) สร้าง state สุ่ม เก็บไว้ (cookie/session)
+// 2) redirect → provider?client_id=...&state=XYZ
+// 3) provider redirect กลับ → /callback?code=...&state=XYZ
+// 4) เช็ก state ตรงกัน? → แลก code เป็น access_token (หลังบ้าน)
+// 5) ดึง profile ด้วย token → สร้าง/ล็อกอินผู้ใช้ของเรา</code></pre>
+        </div>
+
+        <div class="lab" data-mode="js">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 5.1 — state กัน CSRF ใน OAuth</span>
+            <span class="lab-mode">JS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① รันดู callback ที่ state ตรง/ไม่ตรง ② จำลองผู้โจมตีสร้าง callback ด้วย state ของตัวเอง — ดูว่าถูกปฏิเสธ ③ อธิบาย: ถ้าไม่มี state ผู้โจมตีทำอะไรได้? (บังคับล็อกอินด้วยบัญชีของผู้โจมตี)</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">let savedState = null;
+
+function startLogin() {
+  savedState = Math.random().toString(36).slice(2); // สุ่ม
+  return "https://provider/auth?state=" + savedState;
+}
+function callback(state) {
+  return state === savedState
+    ? "✅ state ตรง → แลก token / ล็อกอินได้"
+    : "❌ state ไม่ตรง → ปฏิเสธ (กัน CSRF)";
+}
+
+console.log("redirect →", startLogin());
+console.log("callback ถูก  :", callback(savedState));
+console.log("callback โจมตี:", callback("hacker-state"));</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 5.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <p class="lab-hint">💡 นอกจากนี้ควรใช้ <code>PKCE</code> ในแอปที่ไม่มี backend (เช่น SPA) เพื่อป้องกัน code ถูกดัก</p>
+          <script type="text/plain" class="lab-solution-src">let savedState = null;
+function startLogin() {
+  savedState = Math.random().toString(36).slice(2);
+  return "https://provider/auth?state=" + savedState;
+}
+function callback(state) {
+  return state === savedState
+    ? "✅ state ตรง → แลก token / ล็อกอินได้"
+    : "❌ state ไม่ตรง → ปฏิเสธ (กัน CSRF)";
+}
+console.log("redirect →", startLogin());
+console.log("callback ถูก  :", callback(savedState));
+console.log("callback โจมตี:", callback("hacker-state"));
+console.log("ถ้าไม่มี state: ผู้โจมตีอาจบังคับให้เราล็อกอินด้วยบัญชีของเขาได้");</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 5</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "พารามิเตอร์ <code>state</code> ใน OAuth มีไว้เพื่ออะไร?",
+              "options": ["ตกแต่ง URL", "ป้องกันการโจมตี CSRF ในขั้นตอน callback", "เก็บรหัสผ่าน", "ระบุสีธีม"],
+              "answer": 1,
+              "explain": "state เป็นค่าสุ่มที่เช็กว่า callback ที่กลับมาเป็นการตอบกลับจาก request ที่เราเริ่มจริง ไม่ใช่ผู้โจมตีปลอมมา"
+            },
+            {
+              "q": "OAuth ทำให้เว็บคุณไม่ต้องเก็บอะไรของผู้ใช้?",
+              "options": ["อีเมล", "รหัสผ่านของ provider (เช่น Google)", "ชื่อ", "รูปโปรไฟล์"],
+              "answer": 1,
+              "explain": "การยืนยันตัวตนเกิดขึ้นที่ provider — เว็บคุณไม่เคยเห็น/เก็บรหัสผ่าน Google ของผู้ใช้เลย"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 6 ================= -->
+      <section class="lesson" id="l6">
+        <div class="lesson-head">
+          <span class="lesson-num">6</span>
+          <h2>การป้องกัน XSS (Cross-Site Scripting)</h2>
+          <span class="tag">สำคัญ</span>
+        </div>
+
+        <p><strong>XSS</strong> = ผู้โจมตีฉีดสคริปต์เข้าไปในหน้าเว็บของคุณ (ผ่านช่องกรอก/URL) แล้วมันรันในเบราว์เซอร์เหยื่อ — ขโมย cookie, สวมรอย, เปลี่ยนหน้า วิธีกัน: <strong>อย่าเอา input ไปใส่ <code>innerHTML</code> ตรง ๆ</strong> — ใช้ <code>textContent</code> หรือ escape/ sanitize ก่อนเสมอ และตั้ง <code>Content-Security-Policy</code></p>
+
+        <div class="lab" data-mode="js">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 6.1 — innerHTML vs textContent</span>
+            <span class="lab-mode">JS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① รันดูความต่างของการ render ② ฟังก์ชัน <code>sanitize</code> ตอนนี้ยังไม่ลบอะไร — แก้ให้ลบ <code>&lt;</code> และ <code>&gt;</code> (ใช้ regex <code>/[&lt;&gt;]/g</code>) ออก เพื่อ neutralize tag ③ ดูว่าหลัง sanitize แล้ว input อันตรายกลายเป็นข้อความไร้พิษ</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">// input จากผู้ใช้ที่ "แฝงสคริปต์"
+const userInput = '&lt;img src=x onerror="alert(1)"&gt;';
+
+function renderAs(mode) {
+  if (mode === "innerHTML") return "⚠️ เบราว์เซอร์ parse เป็น tag → onerror รันได้ = XSS!";
+  return "✅ แสดงเป็นข้อความล้วน → ไม่รันโค้ด (ปลอดภัย)";
+}
+function sanitize(s) {
+  return s; // ยังไม่กันอะไร — เติมการลบ < > ตรงนี้
+}
+
+console.log("innerHTML  :", renderAs("innerHTML"));
+console.log("textContent:", renderAs("textContent"));
+console.log("sanitize   :", sanitize(userInput));</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 6.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <p class="lab-hint">💡 กฎทอง: "escape ตอนแสดง" — ข้อมูลใดที่มาจากผู้ใช้/ภายนอก ให้ escape <code>&lt; &gt; &amp; " '</code> ก่อนใส่ลง HTML</p>
+          <script type="text/plain" class="lab-solution-src">const userInput = '&lt;img src=x onerror="alert(1)"&gt;';
+function renderAs(mode) {
+  if (mode === "innerHTML") return "⚠️ เบราว์เซอร์ parse เป็น tag → onerror รันได้ = XSS!";
+  return "✅ แสดงเป็นข้อความล้วน → ไม่รันโค้ด (ปลอดภัย)";
+}
+function sanitize(s) {
+  return s.replace(/[&lt;&gt;]/g, ""); // ลบ < > ออก → tag ใช้การไม่ได้
+}
+console.log("innerHTML  :", renderAs("innerHTML"));
+console.log("textContent:", renderAs("textContent"));
+console.log("sanitize   :", sanitize(userInput));</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 6</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "การเอา input ผู้ใช้ไปใส่ <code>innerHTML</code> ตรง ๆ เสี่ยงอะไร?",
+              "options": ["ช้า", "XSS — สคริปต์ที่แฝงมาจะถูกรัน", "สีเพี้ยน", "ไม่มีผล"],
+              "answer": 1,
+              "explain": "innerHTML ทำให้เบราว์เซอร์ parse ข้อความเป็น HTML/สคริปต์จริง หาก input แฝงโค้ดอันตรายจะถูกรัน (XSS)"
+            },
+            {
+              "q": "วิธีพื้นฐานในการกัน XSS เมื่อแสดงข้อมูลผู้ใช้คือข้อใด?",
+              "options": ["ใช้ innerHTML เสมอ", "escape/ sanitize หรือใช้ textContent", "ลบผู้ใช้", "ซ่อนข้อมูล"],
+              "answer": 1,
+              "explain": "escape ตัวอักษรพิเศษ (&lt; &gt; &amp; ฯลฯ) หรือใช้ textContent ทำให้ input ถูกแสดงเป็นข้อความ ไม่ถูกรันเป็นโค้ด"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 7 ================= -->
+      <section class="lesson" id="l7">
+        <div class="lesson-head">
+          <span class="lesson-num">7</span>
+          <h2>การป้องกัน CSRF &amp; SameSite Cookie</h2>
+          <span class="tag">กลาง</span>
+        </div>
+
+        <p><strong>CSRF</strong> = ลวงให้เบราว์เซอร์เหยื่อ "ส่ง request ไปยังเว็บคุณโดยอัตโนมัติ" (เพราะ cookie ถูกส่งตามไปด้วย) เช่น เผลอกดลิงก์แล้วโอนเงิน วิธีกัน: <strong>CSRF token</strong> (ฟอร์มต้องมี token ที่เซิร์ฟเวอร์ออกให้และตรวจกลับ) + ตั้ง cookie <code>SameSite=Lax/Strict</code> ให้เบราว์เซอร์ไม่ส่ง cookie ใน cross-site request</p>
+
+        <div class="lab" data-mode="js">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 7.1 — ตรวจ CSRF token</span>
+            <span class="lab-mode">JS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① รันดูฟอร์มจริง (มี token) ผ่าน แต่ request ข้ามไซต์ (ไม่มี token) ถูกปฏิเสธ ② เติมการเช็กใน <code>submitForm</code>: ถ้า token ไม่ตรงให้คืน "❌ ปฏิเสธ" ③ สังเกตบทบาทของ SameSite ที่ comment ไว้</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">const serverToken = "csrf-7f3a";
+
+function submitForm(formToken) {
+  // เติมการเช็ก: token ต้องตรงกับ serverToken
+  return "✅ ประมวลผล";
+}
+
+console.log("ฟอร์มจริง (มี token) :", submitForm(serverToken));
+console.log("ข้ามไซต์ (ไม่มี token):", submitForm(""));
+console.log("SameSite=Strict → cookie ไม่ถูกส่งใน cross-site request → กัน CSRF อีกชั้น");</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 7.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <p class="lab-hint">💡 SameSite มี 3 ค่า: <code>Strict</code> (เข้มสุด), <code>Lax</code> (ค่าเริ่มต้นสมัยใหม่ — ยอม GET ข้ามไซต์เช่นคลิกลิงก์), <code>None</code> (ต้องคู่ Secure)</p>
+          <script type="text/plain" class="lab-solution-src">const serverToken = "csrf-7f3a";
+function submitForm(formToken) {
+  if (formToken !== serverToken) return "❌ ปฏิเสธ: CSRF token ไม่ตรง";
+  return "✅ ประมวลผล";
+}
+console.log("ฟอร์มจริง (มี token) :", submitForm(serverToken));
+console.log("ข้ามไซต์ (ไม่มี token):", submitForm(""));
+console.log("SameSite=Strict → cookie ไม่ถูกส่งใน cross-site request → กัน CSRF อีกชั้น");</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 7</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "CSRF โจมตีโดยอาศัยอะไร?",
+              "options": ["การเดารหัสผ่าน", "เบราว์เซอร์ส่ง cookie ไปเว็บเป้าหมายอัตโนมัติใน request ข้ามไซต์", "การ crack hash", "DDoS"],
+              "answer": 1,
+              "explain": "CSRF ลวงให้เบราว์เซอร์เหยื่อส่ง request (พร้อม cookie) ไปยังเว็บที่ล็อกอินอยู่ โดยที่เหยื่อไม่รู้ตัว"
+            },
+            {
+              "q": "cookie <code>SameSite=Strict</code> ช่วยอย่างไร?",
+              "options": ["ทำให้ cookie ใหญ่ขึ้น", "เบราว์เซอร์ไม่ส่ง cookie นี้ใน cross-site request", "ลบ cookie", "เข้ารหัส cookie"],
+              "answer": 1,
+              "explain": "SameSite=Strict ทำให้ cookie ไม่ถูกแนบไปกับ request ที่เริ่มจากไซต์อื่น ตัดวงจร CSRF"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 8 ================= -->
+      <section class="lesson" id="l8">
+        <div class="lesson-head">
+          <span class="lesson-num">8</span>
+          <h2>CORS &amp; Rate Limiting</h2>
+          <span class="tag">ประยุกต์</span>
+        </div>
+
+        <p><strong>CORS</strong> = กฎที่เบราว์เซอร์ใช้ตัดสินใจว่า "ให้ JS ในเว็บ A เรียก API ของเว็บ B ได้ไหม" — เซิร์ฟเวอร์ตอบผ่าน header <code>Access-Control-Allow-Origin</code> (ระบุ origin ที่อนุญาต) และตอบ <strong>preflight (OPTIONS)</strong> ก่อน request ที่ "ไม่ธรรมดา" ส่วน <strong>Rate Limiting</strong> = จำกัดจำนวน request ต่อช่วงเวลา กัน brute-force/ abuse</p>
+
+        <div class="lab" data-mode="js">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 8.1 — allowlist + rate limit</span>
+            <span class="lab-mode">JS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① รันดู same origin ผ่าน / evil site ถูกปฏิเสธ ② เติม rate limit: นับการเรียกต่อ "นาที" ถ้าเกิน 3 ครั้งให้คืน 429 Too Many Requests ③ เรียก <code>api()</code> ซ้ำ 4 ครั้งดูว่าครั้งที่ 4 ถูกจำกัด</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">const allow = ["https://myapp.com"];
+function corsCheck(origin) {
+  const ok = allow.includes(origin);
+  return { "Access-Control-Allow-Origin": ok ? origin : "(ไม่อนุญาต)", status: ok ? 200 : 403 };
+}
+console.log("same origin →", corsCheck("https://myapp.com"));
+console.log("evil site   →", corsCheck("https://evil.com"));
+
+// เติม rate limit: ให้ api() คืน 429 เมื่อเรียกเกิน 3 ครั้ง
+let calls = 0;
+function api() {
+  calls++;
+  return { status: 200, data: "ok" };
+}
+console.log(api(), api(), api(), api());</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 8.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <p class="lab-hint">💡 CORS "กันเบราว์เซอร์" ไม่ใช่กันเซิร์ฟเวอร์/เครื่องมือ — ผู้โจมตีใช้ curl ก็ข้ามได้ ดังนั้นการจำกัดจริงต้องทำ rate limit + auth ฝั่งเซิร์ฟเวอร์ด้วย</p>
+          <script type="text/plain" class="lab-solution-src">const allow = ["https://myapp.com"];
+function corsCheck(origin) {
+  const ok = allow.includes(origin);
+  return { "Access-Control-Allow-Origin": ok ? origin : "(ไม่อนุญาต)", status: ok ? 200 : 403 };
+}
+console.log("same origin →", corsCheck("https://myapp.com"));
+console.log("evil site   →", corsCheck("https://evil.com"));
+
+let calls = 0;
+function api() {
+  calls++;
+  if (calls > 3) return { status: 429, error: "Too Many Requests" };
+  return { status: 200, data: "ok" };
+}
+console.log(api(), api(), api(), api());</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 8</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "CORS ควบคุมอะไร?",
+              "options": ["ความเร็วเน็ต", "ว่าเบราว์เซอร์ให้ JS ข้าม origin เรียก API ได้หรือไม่", "สีของเว็บ", "ขนาดรูป"],
+              "answer": 1,
+              "explain": "CORS เป็นกลไกฝั่งเบราว์เซอร์ที่ใช้ header จากเซิร์ฟเวอร์ตัดสินใจอนุญาต/ปฏิเสธ cross-origin request"
+            },
+            {
+              "q": "Rate Limiting ช่วยป้องกันอะไร?",
+              "options": ["XSS", "การยิง request ถี่เกิน เช่น brute-force / abuse", "CSRF", "CORS"],
+              "answer": 1,
+              "explain": "rate limit จำกัดจำนวน request ต่อช่วงเวลา ลดความเสียหายจาก brute-force, scraping, และ abuse"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <div class="pager">
+        <a href="next-course.html"><small>← ก่อนหน้า</small><b>Next.js</b></a>
+        <a class="next" href="ai-course.html"><small>ถัดไป →</small><b>AI &amp; Modern Protocols</b></a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© <span id="year">2569</span> LearnWeb — <span class="credit"><span class="credit-label">สร้างจาก AI โดย</span><a class="gh-badge" href="https://github.com/WichayaR" target="_blank" rel="noopener" aria-label="GitHub ของ WichayaR"><svg class="gh-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>WichayaR</a></span></span></span>
+        <span><a href="ai-course.html">ไปบทถัดไป →</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="to-top" aria-label="กลับขึ้นด้านบน">↑</button>
+
+  <script src="js/main.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/playground.js"></script>
+</body>
+</html>

@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>หลักสูตร JavaScript — LearnWeb เรียนเขียนเว็บภาษาไทย</title>
+  <meta name="description" content="เรียน JavaScript ภาษาไทย 9 บท ตั้งแต่ตัวแปรจนถึง DOM และ events พร้อม Lab เขียนโค้ดเห็นผลทันที">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem('learnweb-theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+</head>
+<body class="t-js" data-page="js">
+
+  <div id="read-progress"></div>
+
+  <nav class="navbar">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>LearnWeb<small>HTML • CSS • JS</small></span>
+      </a>
+            <div class="nav-actions">
+        <a class="nav-cta" href="html-course.html">🚀 เริ่มเรียน</a>
+
+        <button id="theme-toggle" class="theme-switch" role="switch" aria-checked="false" aria-label="สลับโหมดสว่าง/มืด">
+          <span class="ts-track">
+            <span class="ts-knob">
+              <svg class="ts-k-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22"/><line x1="4.9" y1="4.9" x2="6.7" y2="6.7"/><line x1="17.3" y1="17.3" x2="19.1" y2="19.1"/><line x1="2" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22" y2="12"/><line x1="4.9" y1="19.1" x2="6.7" y2="17.3"/><line x1="17.3" y1="6.7" x2="19.1" y2="4.9"/></g></svg>
+              <svg class="ts-k-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            </span>
+          </span>
+        </button>
+        <button id="menu-toggle" class="icon-btn" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <span class="crumb">🏠 <a href="index.html">หน้าแรก</a> → หลักสูตร JavaScript</span>
+      <h1><span class="logo-badge">JS()</span> สั่งงานและโต้ตอบกับผู้ใช้</h1>
+      <p class="desc">JavaScript คือภาษาโปรแกรมเดียวที่เบราว์เซอร์รันได้ — ทำให้เว็บคิดได้ ขยับได้ และตอบสนองทุกการคลิกของคุณ ยาว 13 บทตั้งแต่ศูนย์ถึงดึงข้อมูลจาก API จริง</p>
+    </div>
+  </header>
+
+  <div class="container course-layout">
+
+    <aside class="toc">
+      <div class="toc-title">สารบัญ (13 บท)</div>
+      <ul>
+        <li><a href="#l1"><span class="n">01</span> รู้จัก JavaScript</a></li>
+        <li><a href="#l2"><span class="n">02</span> ตัวแปรและชนิดข้อมูล</a></li>
+        <li><a href="#l3"><span class="n">03</span> Operators และเงื่อนไข</a></li>
+        <li><a href="#l4"><span class="n">04</span> ลูป</a></li>
+        <li><a href="#l5"><span class="n">05</span> ฟังก์ชัน</a></li>
+        <li><a href="#l6"><span class="n">06</span> Array</a></li>
+        <li><a href="#l7"><span class="n">07</span> Object</a></li>
+        <li><a href="#l8"><span class="n">08</span> DOM</a></li>
+        <li><a href="#l9"><span class="n">09</span> Events + มินิโปรเจกต์</a></li>
+        <li><a href="#l10"><span class="n">10</span> Error handling และ JSON</a></li>
+        <li><a href="#l11"><span class="n">11</span> Modern JS (ES6+)</a></li>
+        <li><a href="#l12"><span class="n">12</span> Async และ fetch API</a></li>
+        <li><a href="#l13"><span class="n">13</span> localStorage และ Date</a></li>
+      </ul>
+    </aside>
+
+    <main>
+
+      <!-- ================= บทที่ 1 ================= -->
+      <section class="lesson" id="l1">
+        <div class="lesson-head">
+          <span class="lesson-num">1</span>
+          <h2>รู้จัก JavaScript และ Console</h2>
+          <span class="tag">พื้นฐานมาก</span>
+        </div>
+
+        <p>ถ้า HTML คือโครงกระดูก และ CSS คือเสื้อผ้า <strong>JavaScript ก็คือสมองและกล้ามเนื้อ</strong> — มันคือภาษาโปรแกรมที่เบราว์เซอร์รันได้โดยตรง ใช้ได้ตั้งแต่คำนวณเลข ตรวจสอบฟอร์ม ไปจนถึงสร้างเกมทั้งเกม</p>
+
+        <h3>เชื่อมไฟล์ JS เข้าหน้าเว็บ</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">html</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="html">&lt;!-- วางก่อนปิด body หรือใส่ defer เพื่อให้ HTML โหลดเสร็จก่อน --&gt;
+&lt;script src="script.js" defer&gt;&lt;/script&gt;</code></pre>
+        </div>
+
+        <h3>คำสั่งแรก: console.log()</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">console.log("สวัสดี JavaScript!");  // พิมพ์ข้อความลง Console
+console.log(5 + 3);                 // พิมพ์ผลลัพธ์การคำนวณ = 8
+console.log("5" + "3");             // ต่อข้อความ = "53" (ระวัง!)</code></pre>
+        </div>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p><strong>เครื่องมือคู่ใจ:</strong> กด <kbd>F12</kbd> เปิด DevTools แล้วไปที่แท็บ <strong>Console</strong> — คุณจะเห็นข้อความที่ <code>console.log()</code> พิมพ์ไว้ และถ้าโค้ดพัง ข้อความผิดพลาดสีแดงจะบอกบรรทัดที่ผิดมาให้ด้วย ลองพิมพ์ <code>2 + 2</code> ใน Console แล้วกด Enter ดูได้เลย!</p></div>
+
+        <div class="lab" data-mode="js">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 1.1 — ทักทายผ่าน Console</span>
+            <span class="lab-mode">JS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① ใช้ <code>console.log()</code> พิมพ์ชื่อของคุณ ② พิมพ์ผลลัพธ์ของ <code>7 * 6</code> ③ ลองพิมพ์ข้อความ 2 ข้อความต่อกันด้วย <code>+</code> — ดูผลลัพธ์ที่แผง Console ด้านล่างขวา</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">// เขียน JavaScript ตรงนี้ แล้วดูผลที่แผง Console
+console.log("สวัสดี ฉันคือโค้ดแรกของคุณ");
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 1.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <p class="lab-hint">💡 แผง Console ด้านล่างของช่องผลลัพธ์จะแสดงทุกค่าที่คุณ log ออกมา</p>
+          <script type="text/plain" class="lab-solution-src">console.log("ฉันชื่อสมชาย ยินดีที่ได้รู้จัก");
+console.log(7 * 6);              // ได้ 42
+console.log("สวัสดี" + " " + "ชาวโลก");  // ต่อข้อความกัน</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 1</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "<code>console.log()</code> แสดงผลที่ไหน?",
+              "options": ["บนหน้าเว็บโดยตรง", "แผง Console ใน DevTools (F12)", "ในไฟล์ .js", "ป๊อปอัปแจ้งเตือน"],
+              "answer": 1,
+              "explain": "console.log พิมพ์ลงแผง Console ของนักพัฒนา — ใช้ตรวจค่าและ debug ไม่ได้แสดงให้ผู้ใช้เห็น"
+            },
+            {
+              "q": "<code>\"5\" + \"3\"</code> ให้ผลลัพธ์อะไร?",
+              "options": ["8", "\"53\"", "Error", "15"],
+              "answer": 1,
+              "explain": "ทั้งสองตัวเป็น string (มีเครื่องหมายคำพูด) + จึงเป็นการต่อข้อความ ได้ \"53\""
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 2 ================= -->
+      <section class="lesson" id="l2">
+        <div class="lesson-head">
+          <span class="lesson-num">2</span>
+          <h2>ตัวแปรและชนิดข้อมูล</h2>
+          <span class="tag">พื้นฐานมาก</span>
+        </div>
+
+        <p>ตัวแปรคือ<strong>กล่องเก็บค่า</strong>ที่ตั้งชื่อไว้ใช้ซ้ำ — ประกาศด้วย <code>let</code> (เปลี่ยนค่าได้) หรือ <code>const</code> (ค่าคงที่ ห้ามกำหนดใหม่)</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">let score = 0;          // เปลี่ยนค่าได้
+score = 10;             // ✓ โอเค
+
+const name = "สมชาย";   // ค่าคงที่
+// name = "สมหญิง";     // ✗ Error! ห้ามทำ
+
+// ชนิดข้อมูลหลัก 5 ชนิด
+const text = "สวัสดี";        // string  (ข้อความ)
+const age = 20;               // number  (ตัวเลข ไม่มีทศนิยม/มี ก็ได้)
+const isStudent = true;       // boolean (true / false)
+let notYet;                   // undefined (ยังไม่ได้กำหนดค่า)
+const empty = null;           // null    (ว่างเปล่าโดยตั้งใจ)
+
+console.log(typeof text);     // "string"
+console.log(typeof age);      // "number"</code></pre>
+        </div>
+
+        <h3>Template Literal — ต่อข้อความแบบโปร</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">const name = "สมชาย";
+const age = 20;
+
+// แบบเก่า: ต่อด้วย +
+console.log("ฉันชื่อ" + name + " อายุ " + age + " ปี");
+
+// แบบใหม่: ใช้ backtick (`) แล้วแทรกค่าด้วย ${}
+console.log(`ฉันชื่อ${name} อายุ ${age} ปี`);
+console.log(`ปีหน้าฉันจะอายุ ${age + 1} ปี`);  // ใส่การคำนวณเข้าไปด้วยได้</code></pre>
+        </div>
+
+        <div class="callout warn"><span class="c-icon">⚠️</span><p><strong>ข้อผิดพลาดยอดฮิต:</strong> ① JavaScript แยกตัวพิมพ์ใหญ่-เล็ก — <code>Name</code> กับ <code>name</code> คือคนละตัวกัน! ② ใช้ <code>const</code> เป็นค่าเริ่มต้นเสมอ เปลี่ยนเป็น <code>let</code> เฉพาะตอนที่ต้องเปลี่ยนค่าจริง ๆ ③ <code>var</code> คือวิธีโบราณ — ใช้ <code>let</code>/<code>const</code> แทน</p></div>
+
+        <div class="lab" data-mode="js">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 2.1 — นามบัตรดิจิทัล</span>
+            <span class="lab-mode">JS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① สร้าง <code>const</code> เก็บชื่อ และ <code>let</code> เก็บคะแนน ② ใช้ template literal พิมพ์แนะนำตัว ③ เพิ่มคะแนนอีก 5 แล้วพิมพ์ดูค่าใหม่ ④ พิมพ์ <code>typeof</code> ของตัวแปรแต่ละตัว</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">// สร้างตัวแปรของคุณตรงนี้
+
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 2.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-solution-src">const name = "สมหญิง";
+let score = 80;
+
+console.log(`สวัสดี ฉันชื่อ${name} ตอนนี้ได้ ${score} คะแนน`);
+
+score = score + 5;   // หรือ score += 5
+console.log(`คะแนนใหม่คือ ${score}`);
+
+console.log(typeof name);   // "string"
+console.log(typeof score);  // "number"</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 2</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "คีย์เวิร์ดใดประกาศตัวแปรที่ \"เปลี่ยนค่าไม่ได้\"?",
+              "options": ["let", "var", "const", "fixed"],
+              "answer": 2,
+              "explain": "const กำหนดค่าแล้วห้ามกำหนดใหม่ — เหมาะกับค่าที่ไม่ควรเปลี่ยน เช่น ชื่อ, ค่า PI"
+            },
+            {
+              "q": "<code>typeof true</code> มีค่าเท่ากับอะไร?",
+              "options": ["\"boolean\"", "\"number\"", "\"string\"", "\"truthy\""],
+              "answer": 0,
+              "explain": "true/false เป็นชนิด boolean ใช้กับเงื่อนไขและการตัดสินใจ"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 3 ================= -->
+      <section class="lesson" id="l3">
+        <div class="lesson-head">
+          <span class="lesson-num">3</span>
+          <h2>Operators และเงื่อนไข</h2>
+          <span class="tag">พื้นฐาน</span>
+        </div>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">// คณิตศาสตร์
+console.log(10 % 3);    // 1  (เศษจากการหาร — ใช้เช็คว่าหารลงตัวไหม)
+console.log(2 ** 3);    // 8  (ยกกำลัง)
+
+// เปรียบเทียบ — ใช้ === เสมอ!
+console.log(5 === "5");   // false (ต่างชนิดกัน)
+console.log(5 == "5");    // true  (แปลงชนิดให้ — อันตราย เลี่ยง!)
+console.log(5 !== 3);     // true  (ไม่เท่ากับ)
+
+// ตรรกะ
+const age = 20, hasTicket = true;
+console.log(age >= 18 && hasTicket);  // true  (และ: ต้องจริงทั้งคู่)
+console.log(age < 13 || age > 60);    // false (หรือ: จริงตัวเดียวพอ)
+console.log(!hasTicket);              // false (กลับค่า)</code></pre>
+        </div>
+
+        <h3>if / else — สอนให้โปรแกรมตัดสินใจ</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">const score = 75;
+
+if (score >= 80) {
+  console.log("เกรด 4 — สุดยอด!");
+} else if (score >= 70) {
+  console.log("เกรด 3 — เก่งมาก");
+} else if (score >= 50) {
+  console.log("ผ่าน");
+} else {
+  console.log("ต้องพยายามอีกนิด");
+}
+
+// แบบย่อ (ternary) สำหรับเงื่อนไขสั้น ๆ
+const status = score >= 50 ? "ผ่าน" : "ไม่ผ่าน";
+console.log(status);</code></pre>
+        </div>
+
+        <div class="callout info"><span class="c-icon">📌</span><p><code>=</code> คือ<strong>กำหนดค่า</strong> • <code>===</code> คือ<strong>เปรียบเทียบ</strong> — สับสนสองตัวนี้คือบั๊กอันดับต้น ๆ ของมือใหม่!</p></div>
+
+        <div class="lab" data-mode="js">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 3.1 — ตรวจอายุเข้าหนัง</span>
+            <span class="lab-mode">JS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① สร้างตัวแปร <code>age</code> ② ใช้ <code>if/else</code> ตรวจว่า: อายุต่ำกว่า 13 → "ดูหนังเด็ก", 13–17 → "ต้องมีผู้ปกครอง", 18 ขึ้นไป → "ดูได้ทุกเรื่อง" ③ ลองเปลี่ยนค่า age แล้วรันซ้ำดูผลทั้ง 3 กรณี</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">const age = 15;  // ลองเปลี่ยนค่าดู
+
+// เขียน if / else if / else ตรงนี้
+
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 3.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-solution-src">const age = 15;
+
+if (age < 13) {
+  console.log("ดูได้เฉพาะหนังเด็ก 🧒");
+} else if (age < 18) {
+  console.log("ต้องมีผู้ปกครองไปด้วย 👨‍👩‍👧");
+} else {
+  console.log("ดูได้ทุกเรื่อง 🎬");
+}</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 3</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "<code>5 === \"5\"</code> มีค่าเป็นอะไร?",
+              "options": ["true", "false", "Error", "undefined"],
+              "answer": 1,
+              "explain": "=== เช็คทั้งค่าและชนิด — 5 เป็น number ส่วน \"5\" เป็น string จึงไม่เท่ากัน"
+            },
+            {
+              "q": "<code>true && false</code> มีค่าเป็นอะไร?",
+              "options": ["true", "false", "\"truefalse\"", "Error"],
+              "answer": 1,
+              "explain": "&& (และ) จะเป็น true ได้ต้องจริง \"ทั้งสองข้าง\" — ข้างหนึ่ง false ผลคือ false"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 4 ================= -->
+      <section class="lesson" id="l4">
+        <div class="lesson-head">
+          <span class="lesson-num">4</span>
+          <h2>ลูป — ทำซ้ำแบบไม่เหนื่อย</h2>
+          <span class="tag">พื้นฐาน</span>
+        </div>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">// for — รู้จำนวนรอบแน่นอน
+for (let i = 1; i <= 5; i++) {
+  console.log(`รอบที่ ${i}`);
+}
+// i = 1 คือจุดเริ่ม • i <= 5 คือเงื่อนไข "ยังไปต่อไหม" • i++ คือเพิ่มรอบละ 1
+
+// while — ทำไปเรื่อย ๆ ตราบใดที่เงื่อนไขยังเป็นจริง
+let fuel = 3;
+while (fuel > 0) {
+  console.log(`น้ำมันเหลือ ${fuel} ลิตร`);
+  fuel--;          // อย่าลืมลดค่า ไม่งั้นวนไม่จบ!
+}
+
+// for...of — วนสมาชิกในลิสต์ (บทที่ 6 จะรู้จัก Array)
+const fruits = ["มะม่วง", "ส้ม", "กล้วย"];
+for (const fruit of fruits) {
+  console.log(fruit);
+}
+
+// break = ออกลูปทันที, continue = ข้ามรอบนี้ไปรอบถัดไป</code></pre>
+        </div>
+
+        <div class="callout warn"><span class="c-icon">⚠️</span><p><strong>ระวังลูปไม่จบ (infinite loop):</strong> ถ้าลืมเพิ่ม/ลดตัวนับ เงื่อนไขจะเป็นจริงตลอด หน้าเว็บจะค้าง — ถ้าเจอใน Lab ให้กดรีเซ็ตแล้วเช็กเงื่อนไขกับตัวนับ</p></div>
+
+        <div class="lab" data-mode="js">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 4.1 — สูตรคูณและ FizzBuzz</span>
+            <span class="lab-mode">JS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① ใช้ <code>for</code> พิมพ์สูตรคูณแม่ 5 (5 × 1 ถึง 5 × 12) ② <strong>FizzBuzz สุดคลาสสิก:</strong> วน 1–20 ถ้าหาร 3 ลงตัวพิมพ์ "Fizz", หาร 5 ลงตัวพิมพ์ "Buzz", หารทั้งคู่ลงตัวพิมพ์ "FizzBuzz", นอกนั้นพิมพ์ตัวเลข — ข้อสัมภาษณ์งานยอดฮิต!</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">// 1) สูตรคูณแม่ 5
+for (let i = 1; i <= 12; i++) {
+  // พิมพ์ `5 x ${i} = ${5 * i}`
+}
+
+// 2) FizzBuzz (1-20)
+for (let n = 1; n <= 20; n++) {
+  // ใช้ if / else if เช็คเงื่อนไข
+}
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 4.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-solution-src">// 1) สูตรคูณแม่ 5
+for (let i = 1; i <= 12; i++) {
+  console.log(`5 x ${i} = ${5 * i}`);
+}
+
+// 2) FizzBuzz
+for (let n = 1; n <= 20; n++) {
+  if (n % 15 === 0) {
+    console.log("FizzBuzz");
+  } else if (n % 3 === 0) {
+    console.log("Fizz");
+  } else if (n % 5 === 0) {
+    console.log("Buzz");
+  } else {
+    console.log(n);
+  }
+}</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 4</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "ใน <code>for (let i = 0; i < 3; i++)</code> ลูปจะทำงานกี่รอบ?",
+              "options": ["2 รอบ", "3 รอบ", "4 รอบ", "ไม่จบสิ้น"],
+              "answer": 1,
+              "explain": "i เริ่มที่ 0 ทำงานตอน i = 0, 1, 2 แล้วหยุดเมื่อ i = 3 — รวม 3 รอบ (นับจาก 0 เป็นนิสัยสำคัญของโปรแกรมเมอร์)"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 5 ================= -->
+      <section class="lesson" id="l5">
+        <div class="lesson-head">
+          <span class="lesson-num">5</span>
+          <h2>ฟังก์ชัน — สูตรอาหารที่ใช้ซ้ำได้</h2>
+          <span class="tag">พื้นฐาน</span>
+        </div>
+
+        <p>ฟังก์ชันคือ<strong>ชุดคำสั่งที่ตั้งชื่อไว้</strong> — เหมือนสูตรอาหาร: เขียนครั้งเดียว ใช้ซ้ำกี่ครั้งก็ได้ เปลี่ยนวัตถุดิบ (พารามิเตอร์) ได้ตามใจ</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">// ประกาศฟังก์ชัน
+function greet(name) {
+  return "สวัสดี " + name + "!";   // return = ส่งค่ากลับออกไป
+}
+
+// เรียกใช้ (อย่าลืมวงเล็บ!)
+console.log(greet("สมชาย"));   // "สวัสดี สมชาย!"
+console.log(greet("สมหญิง"));  // ใช้ซ้ำกับวัตถุดิบใหม่
+
+// ฟังก์ชันหลายพารามิเตอร์ + ค่าเริ่มต้น
+function add(a, b = 0) {
+  return a + b;
+}
+console.log(add(3, 4));   // 7
+console.log(add(3));      // 3 (b ใช้ค่าเริ่มต้น 0)
+
+// Arrow function — เขียนย่อ สมัยใหม่
+const multiply = (a, b) => a * b;      // ตัวเดียว คืนค่าอัตโนมัติ
+const shout = (msg) => {
+  console.log(msg.toUpperCase() + "!!!");
+};
+console.log(multiply(6, 7));   // 42
+shout("สวัสดี");</code></pre>
+        </div>
+
+        <div class="callout info"><span class="c-icon">📌</span><p>ตัวแปรที่สร้าง<strong>ข้างใน</strong>ฟังก์ชัน (local) จะตายเมื่อฟังก์ชันจบ — ข้างนอกมองไม่เห็น ส่วนตัวแปรข้างนอก ฟังก์ชันมองเห็นได้</p></div>
+
+        <div class="lab" data-mode="js">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 5.1 — เครื่องคิดเลขส่วนตัว</span>
+            <span class="lab-mode">JS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① สร้างฟังก์ชัน <code>add(a, b)</code> คืนผลบวก ② สร้าง arrow function <code>circleArea(r)</code> คืนพื้นที่วงกลม (π × r² ใช้ <code>Math.PI</code>) ③ สร้าง <code>isAdult(age)</code> คืน <code>true</code> ถ้าอายุ 18 ขึ้นไป แล้วลองทดสอบหลาย ๆ ค่า</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">// เขียนฟังก์ชันของคุณตรงนี้ แล้วเรียกทดสอบด้านล่าง
+
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 5.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-solution-src">function add(a, b) {
+  return a + b;
+}
+
+const circleArea = (r) => Math.PI * r * r;
+
+const isAdult = (age) => age >= 18;
+
+// ทดสอบ
+console.log("3 + 4 =", add(3, 4));
+console.log("พื้นที่วงกลม r=2:", circleArea(2).toFixed(2));
+console.log("อายุ 15 เป็นผู้ใหญ่ไหม?", isAdult(15));
+console.log("อายุ 20 เป็นผู้ใหญ่ไหม?", isAdult(20));</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 5</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "<code>return</code> ในฟังก์ชันทำหน้าที่อะไร?",
+              "options": ["พิมพ์ค่าลง Console", "ส่งค่ากลับออกไปให้จุดที่เรียกใช้ และจบฟังก์ชัน", "ประกาศตัวแปรใหม่", "ทำซ้ำคำสั่งเดิม"],
+              "answer": 1,
+              "explain": "return ส่งค่าออกไป เช่น const x = add(1,2) จะได้ x = 3 — ต่างจาก console.log ที่แค่ \"แสดง\" แต่ไม่ส่งค่า"
+            },
+            {
+              "q": "ข้อใดคือ arrow function ที่ถูกต้อง?",
+              "options": ["const f = (a) => a * 2;", "const f = => (a) a * 2;", "arrow f(a) { a * 2 }", "const f = a -> a * 2;"],
+              "answer": 0,
+              "explain": "รูปแบบคือ (พารามิเตอร์) => ค่าที่คืน — ถ้าไม่มีปีกกา {} จะคืนค่าโดยอัตโนมัติ"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 6 ================= -->
+      <section class="lesson" id="l6">
+        <div class="lesson-head">
+          <span class="lesson-num">6</span>
+          <h2>Array — ชั้นวางของหลายช่อง</h2>
+          <span class="tag">ปานกลาง</span>
+        </div>
+
+        <p>Array คือ<strong>ตัวแปรเดียวเก็บหลายค่าเรียงกัน</strong> เหมือนชั้นวางของ — แต่ละช่องมีหมายเลขกำกับ เริ่มจาก <strong>0</strong> (ไม่ใช่นะ 1!)</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">const fruits = ["มะม่วง", "ส้ม", "กล้วย"];
+
+console.log(fruits[0]);        // "มะม่วง"  (ตัวแรกคือ index 0)
+console.log(fruits.length);    // 3
+console.log(fruits[fruits.length - 1]);  // ตัวสุดท้าย = "กล้วย"
+
+// เพิ่ม-ลบ
+fruits.push("แตงโม");     // ต่อท้าย
+fruits.pop();             // ลบตัวท้าย
+fruits.unshift("ฝรั่ง");  // ต่อหน้า
+fruits.shift();           // ลบตัวหน้า
+
+// เช็คและค้นหา
+console.log(fruits.includes("ส้ม"));   // true
+console.log(fruits.indexOf("กล้วย"));  // ตำแหน่งที่เจอ
+
+// วนสมาชิก
+fruits.forEach((fruit) => console.log("ฉันชอบ " + fruit));
+
+// แปลงร่างทั้งชุด (ไม่แก้ตัวเดิม)
+const upper = ["a", "b"].map((x) => x.toUpperCase());  // ["A", "B"]
+const longWords = fruits.filter((f) => f.length > 4);  // เหลือคำที่ยาวกว่า 4 ตัว</code></pre>
+        </div>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p><strong>สามทหารเสือที่ใช้บ่อยสุดในงานจริง:</strong> <code>map</code> (แปลงทุกตัว), <code>filter</code> (คัดบางตัว), <code>forEach</code> (วนทำอะไรสักอย่าง) — ฝึก 3 ตัวนี้ให้คล่อง!</p></div>
+
+        <div class="lab" data-mode="js">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 6.1 — จัดการตะกร้าสินค้า</span>
+            <span class="lab-mode">JS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① เพิ่ม "ปากกา" เข้าท้าย <code>cart</code> ด้วย <code>push</code> ② ลบตัวแรกออกด้วย <code>shift</code> ③ ใช้ <code>filter</code> สร้าง <code>expensive</code> เก็บเฉพาะราคาเกิน 100 ④ ใช้ <code>forEach</code> พิมพ์สินค้าแต่ละชิ้น</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">const cart = ["สมุด", "ดินสอ", "ยางลบ"];
+const prices = [59, 15, 120];
+
+// เขียนโค้ดจัดการตะกร้าตรงนี้
+
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 6.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-solution-src">const cart = ["สมุด", "ดินสอ", "ยางลบ"];
+const prices = [59, 15, 120];
+
+cart.push("ปากกา");
+cart.shift();
+
+const expensive = prices.filter((p) => p > 100);
+console.log("ราคาเกิน 100:", expensive);
+
+cart.forEach((item) => console.log("ในตะกร้ามี: " + item));
+console.log("ตอนนี้มี", cart.length, "ชิ้น");</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 6</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "<code>[\"ก\", \"ข\", \"ค\"][1]</code> ได้ค่าอะไร?",
+              "options": ["\"ก\"", "\"ข\"", "\"ค\"", "undefined"],
+              "answer": 1,
+              "explain": "index เริ่มจาก 0 — [0]=\"ก\", [1]=\"ข\", [2]=\"ค\" การนับจากศูนย์คือเรื่องที่มือใหม่พลาดบ่อยที่สุด"
+            },
+            {
+              "q": "<code>push()</code> ต่างจาก <code>unshift()</code> อย่างไร?",
+              "options": ["push ต่อท้าย, unshift ต่อหน้า", "push ต่อหน้า, unshift ต่อท้าย", "เหมือนกัน", "push ลบท้าย, unshift ลบหน้า"],
+              "answer": 0,
+              "explain": "push/pop ทำงานที่ \"ท้าย\" อาร์เรย์ ส่วน unshift/shift ทำงานที่ \"หน้า\""
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 7 ================= -->
+      <section class="lesson" id="l7">
+        <div class="lesson-head">
+          <span class="lesson-num">7</span>
+          <h2>Object — บัตรประจำตัวของข้อมูล</h2>
+          <span class="tag">ปานกลาง</span>
+        </div>
+
+        <p>Array เก็บของเป็นแถวตามลำดับ ส่วน <strong>Object เก็บเป็นคู่ "ชื่อ: ค่า"</strong> — เหมือนบัตรประชาชนที่มี ชื่อ, อายุ, ที่อยู่ ครบในใบเดียว</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">const student = {
+  name: "สมชาย",        // property: ชื่อ → ค่า
+  age: 20,
+  grades: [3.5, 4, 3],  // ซ้อน Array ได้
+  greet: function () {  // ฟังก์ชันใน object เรียกว่า method
+    return "สวัสดี ฉันชื่อ " + this.name;  // this = object ตัวนี้
+  },
+};
+
+// อ่านค่า 2 แบบ
+console.log(student.name);        // แบบจุด (นิยมสุด)
+console.log(student["age"]);      // แบบวงเล็บ (ชื่อเป็นข้อความ)
+
+// เพิ่ม/แก้ค่า
+student.city = "กรุงเทพฯ";
+student.age = 21;
+
+console.log(student.greet());     // เรียก method
+
+// Object หลายตัวใน Array — โครงสร้างข้อมูลที่เจอบ่อยที่สุดในงานจริง
+const users = [
+  { name: "สมชาย", score: 80 },
+  { name: "สมหญิง", score: 95 },
+];
+const topUsers = users.filter((u) => u.score >= 90);
+console.log(topUsers);</code></pre>
+        </div>
+
+        <div class="callout info"><span class="c-icon">📌</span><p>จุด <code>.</code> อ่านว่า "ของ" — <code>student.name</code> = ชื่อ<strong>ของ</strong>student • ข้อมูลจาก API, ฐานข้อมูล, การตั้งค่า ล้วนอยู่ในรูป object/array of objects ทั้งสิ้น</p></div>
+
+        <div class="lab" data-mode="js">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 7.1 — โปรไฟล์นักเขียนเว็บ</span>
+            <span class="lab-mode">JS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① สร้าง object <code>me</code> มี name, skills (array), และ method <code>intro()</code> คืนคำแนะนำตัว ② เพิ่ม property ใหม่ <code>me.city</code> ③ สร้าง array <code>friends</code> เก็บ object เพื่อน 2 คน แล้วใช้ <code>filter</code> หาคนที่ score เกิน 80</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">// สร้าง object และทดสอบตรงนี้
+
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 7.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-solution-src">const me = {
+  name: "สมชาย",
+  skills: ["HTML", "CSS"],
+  intro() {
+    return `ฉันชื่อ${this.name} ถนัด ${this.skills.join(", ")}`;
+  },
+};
+
+me.city = "เชียงใหม่";
+
+console.log(me.intro());
+console.log("อยู่จังหวัด:", me.city);
+
+const friends = [
+  { name: "สมหญิง", score: 95 },
+  { name: "สมปอง", score: 70 },
+];
+const topFriends = friends.filter((f) => f.score > 80);
+console.log("เพื่อนคะแนนเกิน 80:", topFriends);</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 7</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "วิธีอ่านค่า property <code>name</code> ของ object <code>user</code> ที่ถูกต้อง?",
+              "options": ["user->name", "user.name", "user::name", "name.user"],
+              "answer": 1,
+              "explain": "ใช้จุด (.) หรือวงเล็บเหลี่ยม user[\"name\"] — จุดอ่านว่า \"ของ\""
+            },
+            {
+              "q": "ใน method ของ object คีย์เวิร์ด <code>this</code> หมายถึงอะไร?",
+              "options": ["ตัวแปร global ทั้งหมด", "object ตัวที่ method นี้อยู่ข้างใน", "ฟังก์ชันแม่", "หน้าต่างเบราว์เซอร์เสมอ"],
+              "answer": 1,
+              "explain": "this ชี้ไปที่ object เจ้าของ method — student.greet() ข้างในนั้น this คือ student"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 8 ================= -->
+      <section class="lesson" id="l8">
+        <div class="lesson-head">
+          <span class="lesson-num">8</span>
+          <h2>DOM — สั่งงานหน้าเว็บ</h2>
+          <span class="tag">ปานกลาง • ตื่นเต้นสุด</span>
+        </div>
+
+        <p><strong>DOM (Document Object Model)</strong> คือตัวแทนของหน้า HTML ในรูป object — JavaScript ใช้มันอ่านและ<strong>แก้ไขหน้าเว็บสด ๆ</strong> ได้เลย นี่คือจุดที่เว็บ "ขยับได้" จริง ๆ</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">// 1) เลือก element (selector แบบ CSS เป๊ะ ๆ)
+const title = document.querySelector("h1");        // ตัวแรก
+const items = document.querySelectorAll(".item");  // ทุกตัว ( NodeList)
+
+// 2) อ่าน/แก้เนื้อหา
+console.log(title.textContent);   // อ่านข้อความ
+title.textContent = "หัวข้อใหม่!"; // แก้ข้อความ
+title.innerHTML = "มี &lt;em&gt;แท็ก&lt;/em&gt; ก็ได้";  // ใส่ HTML เข้าไป
+
+// 3) แก้สไตล์และ class
+title.style.color = "red";              // แก้สไตล์ตรง ๆ
+title.classList.add("active");          // เพิ่ม class
+title.classList.remove("active");       // ลบ class
+title.classList.toggle("dark");         // มีก็เอาออก ไม่มีก็ใส่
+
+// 4) สร้าง element ใหม่แล้วใส่ลงหน้า
+const newP = document.createElement("p");
+newP.textContent = "ฉันถูกสร้างโดย JavaScript";
+document.body.append(newP);</code></pre>
+        </div>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p>เว็บนี้ทั้งเว็บใช้ DOM — ปุ่มสลับโหมดมืดก็แค่ <code>classList.toggle</code> บน <code>&lt;html&gt;</code> เท่านั้นเอง!</p></div>
+
+        <div class="lab" data-mode="js">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 8.1 — นักตกแต่งหน้าเว็บ</span>
+            <span class="lab-mode">JS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① เลือก <code>#title</code> แล้วเปลี่ยนข้อความ ② เปลี่ยนสีของมันด้วย <code>style.color</code> ③ เพิ่ม class <code>highlight</code> ให้ <code>.box</code> ④ สร้าง <code>&lt;p&gt;</code> ใหม่ที่มีชื่อคุณ แล้ว <code>append</code> เข้า <code>#list</code></p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">// เขียน JS แก้ไขหน้าเว็บตรงนี้ — ดูผลที่ช่องผลลัพธ์ด้านบน!
+
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 8.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-html-src"><h1 id="title">หัวข้อเดิมที่ยังไม่ถูกแก้</h1>
+<div class="box">กล่องนี้จะสวยขึ้นถ้าได้ class highlight</div>
+<div id="list"><p>สมาชิกลำดับที่ 1</p></div>
+<style>
+  .highlight { background: #f0db4f; padding: 8px; border-radius: 8px; }
+  body { font-family: sans-serif; }
+</style></script>
+          <script type="text/plain" class="lab-solution-src">const title = document.querySelector("#title");
+title.textContent = "หัวข้อใหม่ ฝีมือ JavaScript!";
+title.style.color = "#2965f1";
+
+const box = document.querySelector(".box");
+box.classList.add("highlight");
+
+const newP = document.createElement("p");
+newP.textContent = "สมาชิกลำดับที่ 2 — สร้างโดยสมชาย";
+document.querySelector("#list").append(newP);</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 8</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "<code>document.querySelector(\".box\")</code> คืนค่าอะไร?",
+              "options": ["element ทุกตัวที่มี class box", "element ตัวแรกที่มี class box", "element ที่มี id ว่า box", "ข้อความใน .box"],
+              "answer": 1,
+              "explain": "querySelector คืนตัวแรกที่เจอ — อยากได้ทั้งหมดใช้ querySelectorAll"
+            },
+            {
+              "q": "เปลี่ยน \"ข้อความ\" ข้างใน element อย่างปลอดภัย ใช้ property ใด?",
+              "options": ["innerHTML", "textContent", "innerText.value", "data"],
+              "answer": 1,
+              "explain": "textContent ใส่ข้อความล้วน (ปลอดภัย) ส่วน innerHTML ตีความแท็ก HTML ด้วย — ระวังถ้าข้อมูลมาจากผู้ใช้"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 9 ================= -->
+      <section class="lesson" id="l9">
+        <div class="lesson-head">
+          <span class="lesson-num">9</span>
+          <h2>Events + มินิโปรเจกต์</h2>
+          <span class="tag">ขั้นสูง</span>
+        </div>
+
+        <p><strong>Event</strong> คือสิ่งที่ผู้ใช้ทำ: คลิก พิมพ์ เลื่อน ส่งฟอร์ม — เรา "ดักฟัง" มันด้วย <code>addEventListener</code> แล้วสั่งงานตอบโต้</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">const btn = document.querySelector("#myBtn");
+
+// ผูกเหตุการณ์คลิก
+btn.addEventListener("click", () => {
+  console.log("มีคนคลิกปุ่ม!");
+});
+
+// เหตุการณ์ input — ทำงานทุกครั้งที่พิมพ์
+const input = document.querySelector("#nameInput");
+input.addEventListener("input", (event) => {
+  console.log("กำลังพิมพ์:", event.target.value);
+});
+
+// ฟอร์ม — กันหน้า reload ด้วย preventDefault
+const form = document.querySelector("#myForm");
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  console.log("ส่งฟอร์มแล้ว!");
+});
+
+// เหตุการณ์อื่นที่ใช้บ่อย: "keydown", "mouseover", "change", "scroll"</code></pre>
+        </div>
+
+        <div class="lab" data-mode="js">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 9.1 — มินิโปรเจกต์: ตัวนับและรายการสิ่งที่ต้องทำ</span>
+            <span class="lab-mode">JS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์ใหญ่ส่งท้าย:</b> ① ปุ่ม <code>#plus</code>/<code>#minus</code> เพิ่ม/ลดตัวเลขใน <code>#count</code> ② พิมพ์ชื่อในช่องแล้วกดปุ่ม "เพิ่ม" ให้สร้าง <code>&lt;li&gt;</code> ใหม่ต่อเข้า <code>#todoList</code> — นี่คือ pattern ของแอปจริงเกือบทุกตัว!</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">// ===== ส่วนที่ 1: ตัวนับ =====
+let count = 0;
+const countEl = document.querySelector("#count");
+
+// ผูก click ให้ #plus และ #minus แล้วอัปเดต countEl.textContent
+
+// ===== ส่วนที่ 2: รายการสิ่งที่ต้องทำ =====
+const addBtn = document.querySelector("#addBtn");
+const input = document.querySelector("#todoInput");
+const list = document.querySelector("#todoList");
+
+// ผูก click ให้ addBtn: สร้าง li ใหม่จาก input.value แล้ว append เข้า list
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 9.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-html-src"><h2 style="margin-top:0">ตัวนับคลิก</h2>
+<button id="minus">−</button>
+<span id="count" style="font-size:24px;margin:0 16px">0</span>
+<button id="plus">+</button>
+
+<hr>
+
+<h2>สิ่งที่ต้องทำ</h2>
+<input id="todoInput" placeholder="พิมพ์สิ่งที่ต้องทำ...">
+<button id="addBtn">เพิ่ม</button>
+<ul id="todoList"></ul>
+
+<style>
+  body { font-family: sans-serif; }
+  button { padding: 6px 14px; cursor: pointer; }
+</style></script>
+          <script type="text/plain" class="lab-solution-src">// ===== ส่วนที่ 1: ตัวนับ =====
+let count = 0;
+const countEl = document.querySelector("#count");
+
+document.querySelector("#plus").addEventListener("click", () => {
+  count++;
+  countEl.textContent = count;
+});
+
+document.querySelector("#minus").addEventListener("click", () => {
+  count--;
+  countEl.textContent = count;
+});
+
+// ===== ส่วนที่ 2: รายการสิ่งที่ต้องทำ =====
+const addBtn = document.querySelector("#addBtn");
+const input = document.querySelector("#todoInput");
+const list = document.querySelector("#todoList");
+
+addBtn.addEventListener("click", () => {
+  if (input.value.trim() === "") return;  // กันค่าว่าง
+  const li = document.createElement("li");
+  li.textContent = input.value;
+  list.append(li);
+  input.value = "";   // เคลียร์ช่องพิมพ์
+});</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — บทส่งท้ายหลักสูตร JavaScript</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "วิธีผูกเหตุการณ์คลิกให้ปุ่มที่ถูกต้องคือข้อใด?",
+              "options": ["btn.addEventListener(\"click\", fn)", "btn.onClick(fn)", "btn.click = fn", "listen(btn, fn)"],
+              "answer": 0,
+              "explain": "addEventListener(\"ชื่อเหตุการณ์\", ฟังก์ชัน) คือวิธีมาตรฐานของ JavaScript สมัยใหม่"
+            },
+            {
+              "q": "ใน submit handler เรียก <code>event.preventDefault()</code> ไปทำไม?",
+              "options": ["ลบฟอร์มทิ้ง", "กันเบราว์เซอร์ reload หน้า ซึ่งจะทำให้ข้อมูลใน JS หาย", "ส่งฟอร์มเร็วขึ้น", "ปิดการใช้งานปุ่ม"],
+              "answer": 1,
+              "explain": "ค่าเริ่มต้นของ submit คือส่งแล้วโหลดหน้าใหม่ — preventDefault() บอกว่า \"เดี๋ยว JS จัดการเอง\""
+            }
+          ]
+          </script>
+        </div>
+
+        <div class="callout info"><span class="c-icon">🚀</span><p><strong>พื้นฐาน JS ครบแล้ว!</strong> แต่เว็บสมัยใหม่ต้อง "คุยกับเซิร์ฟเวอร์" และ "จำข้อมูลได้" — ไปต่ออีก 4 บทระดับกลางที่จะพาคุณไปถึงจุดนั้นกันเลย</p></div>
+      </section>
+
+      <!-- ================= บทที่ 10 ================= -->
+      <section class="lesson" id="l10">
+        <div class="lesson-head">
+          <span class="lesson-num">10</span>
+          <h2>Error Handling และ JSON</h2>
+          <span class="tag">ระดับกลาง</span>
+        </div>
+
+        <h3>try / catch — กันโค้ดพังทั้งหน้า</h3>
+        <p>โค้ดที่เจอข้อมูลผิดแล้ว<strong>พังหยุดทำงานทั้งหน้า</strong>คือโค้ดที่ผู้ใช้เกลียด — <code>try/catch</code> ให้เรา "ลองทำ" แล้ว "ดักความผิดพลาด" มาจัดการเอง</p>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">try {
+  // โค้ดที่อาจพัง
+  const data = JSON.parse('{"ชื่อ": "สมชาย"');   // JSON พัง! (ขาด })
+  console.log(data);
+} catch (error) {
+  // ถ้าพัง กระโดดมาที่นี่ (โปรแกรมไม่ตาย)
+  console.log("⚠️ ข้อมูลมีปัญหา:", error.message);
+} finally {
+  // จะพังหรือไม่พัง ก็ทำตรงนี้เสมอ (เช่น ปิด loading)
+  console.log("ทำงานเสร็จสิ้นกระบวนการ");
+}
+
+// สร้าง error เอง เมื่อเจอสิ่งที่รับไม่ได้
+function setAge(age) {
+  if (age < 0) {
+    throw new Error("อายุติดลบไม่ได้!");
+  }
+  return age;
+}</code></pre>
+        </div>
+
+        <h3>JSON — ภาษากลางของข้อมูลบนอินเทอร์เน็ต</h3>
+        <p><strong>JSON (JavaScript Object Notation)</strong> คือรูปแบบข้อความที่ใช้ส่งข้อมูลระหว่างเว็บกับเซิร์ฟเวอร์ — หน้าตาเหมือน object ของ JS เป๊ะ แต่มีกฎเหล็ก: <em>ชื่อ property ต้องอยู่ในเครื่องหมายคำพูดคู่ และห้ามมีคอมเมนต์</em></p>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">// object ใน JS → ข้อความ JSON (ส่งขึ้นเน็ตได้)
+const user = { name: "สมชาย", age: 20, skills: ["HTML", "CSS"] };
+const text = JSON.stringify(user);
+console.log(text);   // {"name":"สมชาย","age":20,"skills":["HTML","CSS"]}
+
+// ข้อความ JSON (ได้จาก API) → object ใน JS (เอาไปใช้ต่อได้)
+const fromServer = '{"name":"สมหญิง","score":95}';
+const obj = JSON.parse(fromServer);
+console.log(obj.name, obj.score);   // สมหญิง 95</code></pre>
+        </div>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p><strong>คู่หูตลอดกาล:</strong> ข้อมูลจากอินเทอร์เน็ต = ข้อความ JSON → <code>JSON.parse</code> → ใช้ใน JS → จะส่งกลับก็ <code>JSON.stringify</code> — บทที่ 12 จะได้ใช้จริงกับ API!</p></div>
+
+        <div class="lab" data-mode="js">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 10.1 — นักกู้ข้อมูล</span>
+            <span class="lab-mode">JS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① เขียนฟังก์ชัน <code>safeParse(text)</code> ที่ลอง <code>JSON.parse</code> ใน <code>try/catch</code> — สำเร็จคืน object, พังคืน <code>null</code> พร้อม log เตือน ② ทดสอบกับ JSON ดี 1 ก้อนและ JSON พัง 1 ก้อน ③ ใช้ <code>throw</code> ในฟังก์ชัน <code>checkScore(score)</code> ที่โยน error ถ้าคะแนนเกิน 100</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">const goodJSON = '{"name":"สมชาย","score":80}';
+const badJSON  = '{"name":"สมหญิง", "score": 95';  // สังเกตว่าขาด }
+
+// เขียน safeParse ตรงนี้
+
+// ทดสอบ
+
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 10.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-solution-src">const goodJSON = '{"name":"สมชาย","score":80}';
+const badJSON  = '{"name":"สมหญิง", "score": 95';
+
+function safeParse(text) {
+  try {
+    return JSON.parse(text);
+  } catch (error) {
+    console.log("⚠️ JSON พัง:", error.message);
+    return null;
+  }
+}
+
+console.log("ก้อนดี:", safeParse(goodJSON));
+console.log("ก้อนพัง:", safeParse(badJSON));
+
+function checkScore(score) {
+  if (score > 100) throw new Error("คะแนนเกิน 100 ไม่ได้!");
+  return score;
+}
+
+try {
+  checkScore(120);
+} catch (error) {
+  console.log("ดักได้แล้ว:", error.message);
+}</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 10</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "โค้ดในบล็อก <code>finally</code> ทำงานเมื่อไร?",
+              "options": ["เฉพาะเมื่อไม่มี error", "เฉพาะเมื่อมี error", "ทุกครั้ง ไม่ว่าจะพังหรือไม่พัง", "ไม่แน่นอนแล้วแต่เบราว์เซอร์"],
+              "answer": 2,
+              "explain": "finally ทำงานปิดท้ายเสมอ — เหมาะกับงานอย่างปิด loading spinner ที่ต้องเกิดแน่ ๆ ไม่ว่าผลจะเป็นอย่างไร"
+            },
+            {
+              "q": "ได้ข้อความ JSON จาก API มา ต้องทำอย่างไรก่อนจึงจะใช้เป็น object ใน JS?",
+              "options": ["JSON.stringify(text)", "JSON.parse(text)", "text.toObject()", "ใช้ได้เลยทันที"],
+              "answer": 1,
+              "explain": "parse = แปลงข้อความ → object, stringify = แปลง object → ข้อความ (ท่องว่า parse เข้า, stringify ออก)"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 11 ================= -->
+      <section class="lesson" id="l11">
+        <div class="lesson-head">
+          <span class="lesson-num">11</span>
+          <h2>Modern JavaScript (ES6+)</h2>
+          <span class="tag">ระดับกลาง</span>
+        </div>
+
+        <p>JavaScript ปี 2015 (ES6) ได้รับการอัปเกรดใหญ่ และโค้ดสมัยใหม่ก็เขียนด้วย "ไวยากรณ์รุ่นใหม่" เหล่านี้ — อ่านสั้นลง เขียนไวขึ้น</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">// ---- Destructuring: แกะค่าออกจาก object/array ในบรรทัดเดียว ----
+const user = { name: "สมชาย", age: 20, city: "เชียงใหม่" };
+const { name, age } = user;              // แทน const name = user.name;
+console.log(name, age);                  // สมชาย 20
+
+const colors = ["แดง", "เขียว", "น้ำเงิน"];
+const [first, second] = colors;
+console.log(first, second);              // แดง เขียว
+
+// ---- Spread (...): กระจาย/รวมสมาชิก ----
+const a = [1, 2], b = [3, 4];
+const merged = [...a, ...b];             // [1, 2, 3, 4]
+const copy = [...colors];                // ก๊อปปี้ array (ไม่ชี้ตัวเดียวกัน)
+
+const updated = { ...user, age: 21 };    // ก๊อปปี้ object แล้วแก้ age
+console.log(updated);
+
+// ---- Optional chaining (?.) และ Nullish (??) ----
+const guest = { profile: null };
+console.log(guest.profile?.avatar);      // undefined (ไม่พัง!) ถ้าไม่มี profile
+console.log(guest.nickname ?? "ผู้เยี่ยมชม");  // ไม่มีค่า → ใช้ค่าสำรอง
+
+// ---- พารามิเตอร์ค่าเริ่มต้น + rest ----
+function greet(name = "เพื่อน", ...hobbies) {
+  console.log(`สวัสดี ${name} งานอดิเรก: ${hobbies.join(", ")}`);
+}
+greet("สมหญิง", "อ่านหนังสือ", "ว่ายน้ำ");</code></pre>
+        </div>
+
+        <h3>Modules — แยกไฟล์ให้เป็นระเบียบ</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">// utils.js — ไฟล์ที่ส่งออก
+export const PI = 3.14159;
+export function circleArea(r) { return PI * r * r; }
+
+// app.js — ไฟล์ที่นำเข้า
+import { PI, circleArea } from "./utils.js";</code></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">html</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="html">&lt;!-- ใช้ module ต้องใส่ type="module" --&gt;
+&lt;script type="module" src="app.js"&gt;&lt;/script&gt;</code></pre>
+        </div>
+
+        <div class="callout info"><span class="c-icon">📌</span><p><code>?.</code> ช่วยชีวิตบ่อยมาก: <code>data.users?.[0]?.name ?? "ไม่พบข้อมูล"</code> — อ่านค่าลึก ๆ โดยไม่กลัวพังกลางทางถ้าข้อมูลขาดสักชั้น</p></div>
+
+        <div class="lab" data-mode="js">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 11.1 — แปลงโค้ดโบราณเป็นโค้ดสมัยใหม่</span>
+            <span class="lab-mode">JS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① ใช้ destructuring แกะ <code>title</code> และ <code>price</code> ออกจาก <code>product</code> ② ใช้ spread รวม <code>cart1</code> + <code>cart2</code> เป็น <code>allCart</code> ③ ใช้ <code>??</code> แสดงราคาโดยมีค่าสำรอง 0 ถ้า <code>discount</code> เป็น <code>null</code> ④ ใช้ <code>?.</code> อ่าน <code>product.reviews.count</code> อย่างปลอดภัย</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">const product = {
+  title: "เสื้อยืดแมว",
+  price: 199,
+  reviews: null,   // ยังไม่มีรีวิว
+};
+const discount = null;
+
+const cart1 = ["สมุด", "ปากกา"];
+const cart2 = ["ยางลบ", "ไม้บรรทัด"];
+
+// เขียนโค้ดสมัยใหม่ตรงนี้
+
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 11.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-solution-src">const product = {
+  title: "เสื้อยืดแมว",
+  price: 199,
+  reviews: null,
+};
+const discount = null;
+
+const cart1 = ["สมุด", "ปากกา"];
+const cart2 = ["ยางลบ", "ไม้บรรทัด"];
+
+// 1) destructuring
+const { title, price } = product;
+console.log(`${title} ราคา ${price} บาท`);
+
+// 2) spread
+const allCart = [...cart1, ...cart2];
+console.log("ตะกร้ารวม:", allCart);
+
+// 3) nullish
+console.log("ส่วนลด:", discount ?? 0);
+
+// 4) optional chaining
+console.log("จำนวนรีวิว:", product.reviews?.count ?? "ยังไม่มีรีวิว");</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 11</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "<code>const { name } = user;</code> ทำอะไร?",
+              "options": ["สร้าง object ใหม่ชื่อ name", "เอาค่า user.name มาใส่ตัวแปรชื่อ name", "เปลี่ยนชื่อ property", "ลบ name ออกจาก user"],
+              "answer": 1,
+              "explain": "destructuring = แกะค่าออกจาก object ตามชื่อ property — เขียนบรรทัดเดียวแทน user.name"
+            },
+            {
+              "q": "<code>user.address?.city</code> ต่างจาก <code>user.address.city</code> อย่างไร?",
+              "options": ["เร็วกว่า", "ถ้า address เป็น null/undefined จะคืน undefined แทนที่จะพัง Error", "คืนค่าเป็น string เสมอ", "ไม่ต่างกัน"],
+              "answer": 1,
+              "explain": "?. หยุดแล้วคืน undefined ถ้าทางขาดตอนใดตอนหนึ่ง — กัน TypeError: Cannot read properties of null"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 12 ================= -->
+      <section class="lesson" id="l12">
+        <div class="lesson-head">
+          <span class="lesson-num">12</span>
+          <h2>Async และ fetch — คุยกับโลกภายนอก</h2>
+          <span class="tag">ระดับกลาง • สำคัญสุด</span>
+        </div>
+
+        <p>การขอข้อมูลจากเซิร์ฟเวอร์ใช้เวลา (เป็นร้อยมิลลิวินาทีถึงหลายวินาที) — ถ้า JS "หยุดรอ" หน้าเว็บจะค้าง <strong>async (asynchronous)</strong> คือเทคนิคที่บอกว่า "สั่งงานแล้วไปทำอย่างอื่นต่อได้ เมื่อข้อมูลมาถึงค่อยกลับมาจัดการ"</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">// async function = ฟังก์ชันที่ข้างในมีงานที่ต้อง "รอ" ได้
+async function loadDog() {
+  try {
+    console.log("กำลังขอข้อมูล...");
+
+    // await = หยุดรอเฉพาะตรงนี้ (หน้าเว็บไม่ค้าง!)
+    const response = await fetch("https://dog.ceo/api/breeds/image/random");
+
+    if (!response.ok) {
+      throw new Error("เซิร์ฟเวอร์ตอบกลับผิดพลาด: " + response.status);
+    }
+
+    const data = await response.json();   // แปลง response เป็น object
+    console.log("ได้รูปน้องหมา:", data.message);
+  } catch (error) {
+    console.log("⚠️ ขอข้อมูลไม่สำเร็จ:", error.message);
+  }
+}
+
+loadDog();</code></pre>
+        </div>
+
+        <ul>
+          <li><code>fetch(url)</code> — ส่งคำขอไปเซิร์ฟเวอร์ คืนค่าเป็น <strong>Promise</strong> (คำสัญญาว่า "เดี๋ยวข้อมูลมา")</li>
+          <li><code>await</code> — รอให้ Promise สำเร็จ ใช้ได้เฉพาะในฟังก์ชัน <code>async</code></li>
+          <li><code>response.json()</code> — อ่าน body เป็น object (ต้อง await เหมือนกัน!)</li>
+          <li>ครอบด้วย <code>try/catch</code> เสมอ — เน็ตหลุด เซิร์ฟเวอร์ล่ม ต้องจัดการได้</li>
+        </ul>
+
+        <div class="callout warn"><span class="c-icon">⚠️</span><p>Lab นี้ต้อง<strong>ต่ออินเทอร์เน็ต</strong> (เรียก API จริงจาก dog.ceo — ฟรี ไม่ต้องสมัคร) ถ้าเน็ตช้าอาจต้องรอสักครู่</p></div>
+
+        <div class="lab" data-mode="js">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 12.1 — แกลเลอรีน้องหมาสุ่ม (API จริง!)</span>
+            <span class="lab-mode">JS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① เขียน <code>async function loadDog()</code> ที่ fetch รูปน้องหมาสุ่มจาก <code>https://dog.ceo/api/breeds/image/random</code> ② นำ URL จาก <code>data.message</code> ไปใส่ <code>src</code> ของ <code>#dogImg</code> ③ แสดงสถานะ "กำลังโหลด..." ก่อน และจัดการ error ใน <code>catch</code> — กดรันซ้ำหลาย ๆ ครั้งจะได้หมาคนละตัว!</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">const img = document.querySelector("#dogImg");
+const status = document.querySelector("#status");
+
+// เขียน async function loadDog ตรงนี้
+
+loadDog();
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 12.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-html-src"><h2 style="font-family:sans-serif;margin-top:0">🐶 น้องหมาสุ่มจาก API</h2>
+<p id="status" style="font-family:sans-serif">กำลังโหลด...</p>
+<img id="dogImg" alt="รูปน้องหมาสุ่ม" style="max-width:100%;max-height:220px;border-radius:12px"></script>
+          <script type="text/plain" class="lab-solution-src">const img = document.querySelector("#dogImg");
+const status = document.querySelector("#status");
+
+async function loadDog() {
+  try {
+    status.textContent = "🐾 กำลังไปตามหาน้องหมา...";
+
+    const response = await fetch("https://dog.ceo/api/breeds/image/random");
+    if (!response.ok) {
+      throw new Error("เซิร์ฟเวอร์ตอบ " + response.status);
+    }
+
+    const data = await response.json();
+    img.src = data.message;
+    img.onload = () => { status.textContent = "✅ เจอแล้ว! กดรันอีกครั้งเพื่อสุ่มตัวใหม่"; };
+  } catch (error) {
+    status.textContent = "⚠️ โหลดไม่สำเร็จ: " + error.message;
+  }
+}
+
+loadDog();</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 12</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "คีย์เวิร์ด <code>await</code> ใช้ได้ที่ไหน?",
+              "options": ["ที่ไหนก็ได้", "ข้างในฟังก์ชันที่ประกาศด้วย async เท่านั้น", "ใน if/else เท่านั้น", "ในลูปเท่านั้น"],
+              "answer": 1,
+              "explain": "await ต้องอยู่ใน async function — ถ้าใช้นอกนั้นจะ SyntaxError ทันที"
+            },
+            {
+              "q": "ทำไมต้อง <code>await response.json()</code> ทั้งที่ fetch มาได้แล้ว?",
+              "options": ["เพราะ json() เป็น async — body ยังมาไม่ครบ ต้องรออ่านให้เสร็จ", "เพราะต้องเรียก 2 ครั้งเสมอ", "เพราะ fetch คืนค่าเป็น string", "ไม่จำเป็น เรียก json() เฉย ๆ ได้"],
+              "answer": 0,
+              "explain": "fetch เสร็จ = ได้รับ \"หัว\" response แล้ว แต่ body ยังไหลมาไม่ครบ — json() จึงต้อง await อีกชั้น"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 13 ================= -->
+      <section class="lesson" id="l13">
+        <div class="lesson-head">
+          <span class="lesson-num">13</span>
+          <h2>localStorage, Date และเมธอดน่าใช้</h2>
+          <span class="tag">ระดับกลาง • บทส่งท้าย</span>
+        </div>
+
+        <h3>localStorage — ความจำถาวรของเบราว์เซอร์</h3>
+        <p>ปกติตัวแปร JS ตายหมดเมื่อรีเฟรชหน้า — <code>localStorage</code> คือตู้เก็บของที่<strong>อยู่รอดแม้ปิดเบราว์เซอร์</strong> (เว็บนี้ใช้มันจำโหมดมืด/สว่างและคะแนนสอบของคุณ!)</p>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">// เก็บ (ได้เฉพาะ string → object ต้อง stringify ก่อน)
+localStorage.setItem("theme", "dark");
+localStorage.setItem("user", JSON.stringify({ name: "สมชาย", score: 80 }));
+
+// อ่าน (ไม่มีค่าจะคืน null)
+const theme = localStorage.getItem("theme");           // "dark"
+const user = JSON.parse(localStorage.getItem("user")); // object กลับคืนมา
+
+// ลบ / ลบหมด
+localStorage.removeItem("theme");
+localStorage.clear();</code></pre>
+        </div>
+
+        <h3>Date — ทำงานกับวันเวลา</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="js">const now = new Date();
+
+// แสดงแบบไทย ๆ (ได้ พ.ศ. มาเลย!)
+console.log(now.toLocaleDateString("th-TH"));                    // 24/7/2569
+console.log(now.toLocaleDateString("th-TH", {
+  weekday: "long", year: "numeric", month: "long", day: "numeric"
+}));                                                             // วันพฤหัสบดี 24 กรกฎาคม 2569
+
+// แยกชิ้นส่วน
+console.log(now.getFullYear(), now.getMonth() + 1, now.getDate());  // เดือนเริ่มที่ 0!
+
+// เมธอดข้อความที่เจอบ่อย
+const msg = "  สวัสดีชาวโลก  ";
+console.log(msg.trim());                    // ตัดเว้นวรรคหัวท้าย
+console.log("a,b,c".split(","));            // ["a", "b", "c"]
+console.log("สวัสดี".includes("วัด"));      // false
+
+// reduce — สรุปทั้ง array ให้เหลือค่าเดียว
+const prices = [100, 250, 50];
+const total = prices.reduce((sum, p) => sum + p, 0);   // 400</code></pre>
+        </div>
+
+        <div class="lab" data-mode="js">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 13.1 — สมุดจดที่จำได้</span>
+            <span class="lab-mode">JS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① ปุ่ม "💾 บันทึก" ให้เก็บข้อความใน textarea ลง <code>localStorage</code> ② ตอนโหลด ให้ <code>getItem</code> มาเติม textarea อัตโนมัติ ③ แสดงวันที่ปัจจุบันแบบไทย (พ.ศ.) ที่ <code>#today</code> ④ ปุ่ม "🗑️ ล้าง" ให้ <code>removeItem</code> แล้วเคลียร์ช่อง — <em>ลองบันทึคแล้วกดปุ่ม ▶ รันซ้ำ ดูว่ามันจำได้!</em></p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">const note = document.querySelector("#note");
+const today = document.querySelector("#today");
+
+// 1) แสดงวันที่ไทยที่ #today
+
+// 2) โหลดโน้ตเก่ามาเติม (ถ้ามี)
+
+// 3) ผูกปุ่มบันทึกและปุ่มล้าง
+
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 13.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-html-src"><h2 style="font-family:sans-serif;margin-top:0">📒 สมุดจดของฉัน</h2>
+<p id="today" style="font-family:sans-serif;color:#666"></p>
+<textarea id="note" rows="4" cols="34" placeholder="พิมพ์อะไรก็ได้..."></textarea><br>
+<button id="saveBtn">💾 บันทึก</button>
+<button id="clearBtn">🗑️ ล้าง</button>
+<p id="msg" style="font-family:sans-serif"></p></script>
+          <script type="text/plain" class="lab-solution-src">const note = document.querySelector("#note");
+const today = document.querySelector("#today");
+const msg = document.querySelector("#msg");
+
+// 1) วันที่ไทยแบบเต็ม
+today.textContent = "วันนี้: " + new Date().toLocaleDateString("th-TH", {
+  weekday: "long", year: "numeric", month: "long", day: "numeric"
+});
+
+// 2) โหลดโน้ตเก่า (ถ้ามี)
+const saved = localStorage.getItem("myNote");
+if (saved) {
+  note.value = saved;
+  msg.textContent = "📌 โหลดโน้ตที่บันทึกไว้มาให้แล้ว";
+}
+
+// 3) ปุ่มบันทึก / ปุ่มล้าง
+document.querySelector("#saveBtn").addEventListener("click", () => {
+  localStorage.setItem("myNote", note.value);
+  msg.textContent = "✅ บันทึกเรียบร้อย — ลองกดรันซ้ำดู มันจะจำได้!";
+});
+
+document.querySelector("#clearBtn").addEventListener("click", () => {
+  localStorage.removeItem("myNote");
+  note.value = "";
+  msg.textContent = "🗑️ ล้างโน้ตแล้ว";
+});</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — บทส่งท้ายหลักสูตร JavaScript</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "ทำไมเก็บ object ลง localStorage ต้อง <code>JSON.stringify</code> ก่อน?",
+              "options": ["เพื่อความปลอดภัย", "เพราะ localStorage เก็บได้เฉพาะ string", "เพื่อให้เล็กลง", "ไม่จำเป็น เก็บ object ได้เลย"],
+              "answer": 1,
+              "explain": "localStorage รับได้แค่ข้อความ — object ต้องแปลงเป็น JSON string ก่อนเก็บ และ parse กลับเมื่ออ่าน"
+            },
+            {
+              "q": "<code>[10, 20, 30].reduce((sum, n) => sum + n, 0)</code> ได้เท่าไร?",
+              "options": ["\"102030\"", "60", "0", "Error"],
+              "answer": 1,
+              "explain": "reduce สะสมทีละตัว: 0+10 → 10+20 → 30+30 = 60 — เลข 0 ตัวท้ายคือค่าเริ่มต้นของ sum"
+            }
+          ]
+          </script>
+        </div>
+
+        <div class="callout info"><span class="c-icon">🎉</span><p><strong>ยินดีด้วย! คุณเรียนจบแกนหลัก Frontend (HTML • CSS • JS) แล้ว</strong> 🏆 ตอนนี้คุณสร้างเว็บที่ทั้งสวย ขยับได้ และคุยกับ API จริงได้ จากนี้ไปต่อได้สองทาง — สายลึก: ไป <a href="cs-course.html">Level 2</a> (พื้นฐาน/เครื่องมือ/ฐานข้อมูล) และ <a href="ts-course.html">Level 3</a> (TypeScript, Tailwind, Next, Auth, AI) หรือสายทำ: ไปพิสูจน์ฝีมือกับ<a href="projects.html">โปรเจกต์จริง 7 ชิ้น</a> แล้ววัดระดับด้วย<a href="assessment.html">แบบทดสอบรวม 80 ข้อ (8 วิชา)</a> เก็บคะแนนให้ครบ 90% กัน!</p></div>
+      </section>
+
+      <div class="pager">
+        <a href="css-course.html"><small>← ก่อนหน้า</small><b>หลักสูตร CSS</b></a>
+        <a class="next" href="projects.html"><small>บทเรียนถัดไป →</small><b>Project Workshop — สร้างของจริง 7 ชิ้น</b></a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© <span id="year">2569</span> LearnWeb — <span class="credit"><span class="credit-label">สร้างจาก AI โดย</span><a class="gh-badge" href="https://github.com/WichayaR" target="_blank" rel="noopener" aria-label="GitHub ของ WichayaR"><svg class="gh-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>WichayaR</a></span></span>
+        <span><a href="assessment.html">ทำแบบทดสอบ JavaScript →</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="to-top" aria-label="กลับขึ้นด้านบน">↑</button>
+
+  <script src="js/main.js"></script>
+  <script src="js/playground.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>

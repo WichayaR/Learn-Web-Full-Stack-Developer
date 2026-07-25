@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Workshop — LearnWeb เรียนเขียนเว็บภาษาไทย</title>
+  <meta name="description" content="เวิร์กชอปสร้างโปรเจกต์จริง 7 ชิ้น: Profile Card, เครื่องคิดเลข, To-do จำได้, แอปพยากรณ์อากาศ, To-do แบบ TypeScript, Landing Page แบบ Tailwind และ AI Chatbot">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem('learnweb-theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+</head>
+<body class="t-home" data-page="projects">
+
+  <div id="read-progress"></div>
+
+  <nav class="navbar">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>LearnWeb<small>HTML • CSS • JS</small></span>
+      </a>
+            <div class="nav-actions">
+        <a class="nav-cta" href="html-course.html">🚀 เริ่มเรียน</a>
+
+        <button id="theme-toggle" class="theme-switch" role="switch" aria-checked="false" aria-label="สลับโหมดสว่าง/มืด">
+          <span class="ts-track">
+            <span class="ts-knob">
+              <svg class="ts-k-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22"/><line x1="4.9" y1="4.9" x2="6.7" y2="6.7"/><line x1="17.3" y1="17.3" x2="19.1" y2="19.1"/><line x1="2" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22" y2="12"/><line x1="4.9" y1="19.1" x2="6.7" y2="17.3"/><line x1="17.3" y1="6.7" x2="19.1" y2="4.9"/></g></svg>
+              <svg class="ts-k-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            </span>
+          </span>
+        </button>
+        <button id="menu-toggle" class="icon-btn" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <span class="crumb">🏠 <a href="index.html">หน้าแรก</a> → โปรเจกต์</span>
+      <h1><span class="logo-badge">🛠️</span> Project Workshop — สร้างของจริง</h1>
+      <p class="desc">ความรู้จะกลายเป็นฝีมือก็ต่อเมื่อ "ลงมือสร้าง" — เวิร์กชอป 7 ชิ้นเรียงจากง่ายไปยาก ครอบคลุม HTML/CSS/JS ไปจนถึง TypeScript, Tailwind และ AI ทำเสร็จในหน้าเว็บนี้เลย มีโค้ดตั้งต้นให้ แล้วค่อย ๆ เติมตามขั้นตอน ติดตรงไหนค่อยเปิดดูเฉลย</p>
+      <div class="legend">
+        <span><span class="diff"><i class="on"></i><i></i><i></i></span> เริ่มต้น</span>
+        <span><span class="diff"><i class="on"></i><i class="on"></i><i></i></span> ปานกลาง</span>
+        <span><span class="diff"><i class="on"></i><i class="on"></i><i class="on"></i></span> ท้าทาย</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="container course-layout">
+
+    <aside class="toc">
+      <div class="toc-title">โปรเจกต์ทั้ง 4</div>
+      <ul>
+        <li><a href="#p1"><span class="n">01</span> การ์ดโปรไฟล์ส่วนตัว</a></li>
+        <li><a href="#p2"><span class="n">02</span> เครื่องคิดเลข</a></li>
+        <li><a href="#p3"><span class="n">03</span> To-do ที่จำได้</a></li>
+        <li><a href="#p4"><span class="n">04</span> แอปพยากรณ์อากาศ</a></li>
+      </ul>
+    </aside>
+
+    <main>
+
+      <!-- ================= โปรเจกต์ 1 ================= -->
+      <section class="project" id="p1" style="--track-c: var(--css)">
+        <div class="project-head">
+          <span class="project-emoji">🪪</span>
+          <div>
+            <h2>โปรเจกต์ 1 · การ์ดโปรไฟล์ส่วนตัว</h2>
+            <div class="proj-meta">
+              <span class="diff"><i class="on"></i><i></i><i></i><span class="diff-label">เริ่มต้น</span></span>
+              <span class="time-badge">⏱️ ~30 นาที</span>
+              <span class="chip" style="--track-c: var(--html)">HTML</span>
+              <span class="chip" style="--track-c: var(--css)">CSS</span>
+            </div>
+          </div>
+        </div>
+
+        <ul class="outcomes">
+          <li>จัดโครงสร้างการ์ดด้วย Flexbox (บท CSS ที่ 6)</li>
+          <li>ใช้ Box Model: padding, border, border-radius (บท CSS ที่ 3)</li>
+          <li>ตกแต่ง hover ให้การ์ดยกตัวด้วย transition + transform (บท CSS ที่ 8, 10)</li>
+        </ul>
+
+        <ol class="steps">
+          <li>โครง HTML เตรียมไว้ให้แล้ว — อ่านให้เข้าใจว่าแต่ละ class ทำหน้าที่อะไร</li>
+          <li>เขียน CSS จัด <code>.card</code> ให้อยู่กลางจอ: พื้นหลัง, มุมโค้ง, เงานุ่ม ๆ</li>
+          <li>ใช้ <code>display: flex</code> + <code>flex-direction: column</code> + <code>align-items: center</code> จัดทุกอย่างให้อยู่กลางการ์ด</li>
+          <li>ทำ <code>.skills span</code> เป็นชิปสีเล็ก ๆ (display: inline-block, padding, border-radius: 999px)</li>
+          <li>ปิดท้าย: <code>.card:hover</code> ให้ยกตัวขึ้น 6px พร้อมเงาเข้มขึ้น</li>
+        </ol>
+
+        <div class="lab" data-mode="css">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 เวิร์กชอป — การ์ดโปรไฟล์</span>
+            <span class="lab-mode">CSS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>ภารกิจ:</b> เขียน CSS ให้การ์ดโปรไฟล์นี้สวยสมบูรณ์ตามขั้นตอนด้านบน</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">/* เขียน CSS ของคุณตรงนี้ */
+body {
+  display: grid;
+  place-items: center;
+  min-height: 90vh;
+  margin: 0;
+  background: #eef2f8;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* .card, .avatar, .name, .role, .skills span, .btn */
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์โปรเจกต์ 1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-html-src"><div class="card">
+  <img class="avatar" src="https://picsum.photos/id/64/96/96" alt="รูปโปรไฟล์">
+  <h2 class="name">สมชาย ใจดี</h2>
+  <p class="role">นักเรียนเขียนเว็บ 🚀</p>
+  <div class="skills">
+    <span>HTML</span><span>CSS</span><span>JavaScript</span>
+  </div>
+  <button class="btn">ติดตาม</button>
+</div></script>
+          <script type="text/plain" class="lab-solution-src">body {
+  display: grid;
+  place-items: center;
+  min-height: 90vh;
+  margin: 0;
+  background: #eef2f8;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  padding: 32px 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(30, 50, 90, 0.12);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(30, 50, 90, 0.2);
+}
+
+.avatar {
+  width: 96px;
+  border-radius: 50%;
+  border: 4px solid #2965f1;
+}
+
+.name { margin: 8px 0 0; font-size: 1.4rem; }
+.role { margin: 0; color: #667; }
+
+.skills { margin: 10px 0; }
+.skills span {
+  display: inline-block;
+  background: #e7efff;
+  color: #2965f1;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin: 2px;
+}
+
+.btn {
+  background: #2965f1;
+  color: #fff;
+  border: none;
+  padding: 10px 34px;
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn:hover { background: #1e4fc4; }</script>
+        </div>
+      </section>
+
+      <!-- ================= โปรเจกต์ 2 ================= -->
+      <section class="project" id="p2" style="--track-c: var(--js)">
+        <div class="project-head">
+          <span class="project-emoji">🧮</span>
+          <div>
+            <h2>โปรเจกต์ 2 · เครื่องคิดเลข</h2>
+            <div class="proj-meta">
+              <span class="diff"><i class="on"></i><i class="on"></i><i></i><span class="diff-label">ปานกลาง</span></span>
+              <span class="time-badge">⏱️ ~1 ชั่วโมง</span>
+              <span class="chip" style="--track-c: var(--css)">CSS Grid</span>
+              <span class="chip" style="--track-c: var(--js)">JavaScript</span>
+            </div>
+          </div>
+        </div>
+
+        <ul class="outcomes">
+          <li>วางปุ่มด้วย CSS Grid (บท CSS ที่ 7)</li>
+          <li>รับ event คลิกจากปุ่มหลายสิบปุ่มด้วย pattern เดียว (บท JS ที่ 9)</li>
+          <li>บริหาร "สถานะ" ของโปรแกรม: ค่าปัจจุบัน, ค่าที่จำไว้, ตัวดำเนินการ (บท JS ที่ 2)</li>
+        </ul>
+
+        <ol class="steps">
+          <li>โครง HTML + CSS จัดปุ่มเป็นตาราง 4 คอลัมน์ให้แล้ว — สังเกต <code>data-key</code> บนปุ่มแต่ละปุ่ม</li>
+          <li>สร้างตัวแปรสถานะ 3 ตัว: <code>current</code> (กำลังพิมพ์), <code>previous</code> (ค่าที่จำ), <code>operator</code></li>
+          <li>วนผูก click ให้ทุกปุ่ม อ่านค่าจาก <code>btn.dataset.key</code></li>
+          <li>ตัวเลข → ต่อท้าย current • จุดทศนิยม → เติมได้ครั้งเดียว • C → ล้างทุกอย่าง</li>
+          <li>ตัวดำเนินการ → จำ previous ไว้ แล้วรอตัวเลขใหม่ • <code>=</code> → คำนวณผ่านฟังก์ชัน <code>compute()</code> (ระวังหารศูนย์!)</li>
+        </ol>
+
+        <div class="lab" data-mode="js">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 เวิร์กชอป — เครื่องคิดเลข</span>
+            <span class="lab-mode">JS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>ภารกิจ:</b> เขียนตรรกะในช่อง TODO ให้เครื่องคิดเลขใช้งานได้จริง — ลองทดสอบ 12 + 7 =, 100 ÷ 4 =, กด C แล้วเริ่มใหม่</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">const display = document.querySelector("#display");
+
+let current = "0";    // ค่าที่กำลังพิมพ์
+let previous = null;  // ค่าที่จำไว้
+let operator = null;  // + - x ÷
+
+function compute(a, b, op) {
+  // TODO: คืนผลบวก/ลบ/คูณ/หาร (เช็ค b === 0 ตอนหารด้วย)
+}
+
+document.querySelectorAll(".calc button").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const key = btn.dataset.key;
+
+    // TODO: แยกกรณี
+    // 1) key เป็นตัวเลข 0-9 → ต่อท้าย current (ถ้า current เป็น "0" ให้แทนที่)
+    // 2) key === "." → เติมจุดถ้ายังไม่มี
+    // 3) key === "C" → ล้างทุกอย่าง
+    // 4) key === "=" → คำนวณแล้วโชว์ผล
+    // 5) อื่น ๆ (ตัวดำเนินการ) → จำ previous กับ operator ไว้
+
+    display.textContent = current;
+  });
+});
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์โปรเจกต์ 2"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-html-src"><div class="calc">
+  <div id="display">0</div>
+  <button data-key="C" class="op">C</button>
+  <button data-key="÷" class="op">÷</button>
+  <button data-key="x" class="op">×</button>
+  <button data-key="-" class="op">−</button>
+  <button data-key="7">7</button>
+  <button data-key="8">8</button>
+  <button data-key="9">9</button>
+  <button data-key="+" class="op tall">+</button>
+  <button data-key="4">4</button>
+  <button data-key="5">5</button>
+  <button data-key="6">6</button>
+  <button data-key="1">1</button>
+  <button data-key="2">2</button>
+  <button data-key="3">3</button>
+  <button data-key="=" class="eq tall">=</button>
+  <button data-key="0">0</button>
+  <button data-key=".">.</button>
+</div>
+<style>
+  body { font-family: sans-serif; display: grid; place-items: center; min-height: 90vh; margin: 0; background: #f2f4f8; }
+  .calc { display: grid; grid-template-columns: repeat(4, 62px); gap: 8px; background: #1b2531; padding: 14px; border-radius: 18px; }
+  #display { grid-column: span 4; background: #0d1322; color: #7fd6c2; font-family: monospace; font-size: 26px; text-align: right; padding: 14px 12px; border-radius: 10px; min-height: 28px; overflow: hidden; }
+  .calc button { font-size: 18px; padding: 14px 0; border: none; border-radius: 10px; background: #2a3648; color: #fff; cursor: pointer; }
+  .calc button:hover { filter: brightness(1.25); }
+  .calc .op { background: #3d4d66; }
+  .calc .eq { background: #e44d26; }
+  .calc .tall { grid-row: span 2; }
+</style></script>
+          <script type="text/plain" class="lab-solution-src">const display = document.querySelector("#display");
+
+let current = "0";
+let previous = null;
+let operator = null;
+
+function compute(a, b, op) {
+  if (op === "+") return a + b;
+  if (op === "-") return a - b;
+  if (op === "x") return a * b;
+  if (op === "÷") return b === 0 ? "หาร 0 ไม่ได้!" : a / b;
+}
+
+document.querySelectorAll(".calc button").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const key = btn.dataset.key;
+
+    if (key >= "0" && key <= "9") {
+      current = current === "0" ? key : current + key;
+    } else if (key === ".") {
+      if (!current.includes(".")) current += ".";
+    } else if (key === "C") {
+      current = "0";
+      previous = null;
+      operator = null;
+    } else if (key === "=") {
+      if (operator !== null && previous !== null) {
+        current = String(compute(previous, parseFloat(current), operator));
+        previous = null;
+        operator = null;
+      }
+    } else {
+      // ตัวดำเนินการ: ถ้ามีงานค้างอยู่ คำนวณก่อน
+      if (operator !== null && previous !== null) {
+        current = String(compute(previous, parseFloat(current), operator));
+      }
+      previous = parseFloat(current);
+      operator = key;
+      current = "0";
+    }
+
+    display.textContent = current;
+  });
+});</script>
+        </div>
+      </section>
+
+      <!-- ================= โปรเจกต์ 3 ================= -->
+      <section class="project" id="p3" style="--track-c: var(--html)">
+        <div class="project-head">
+          <span class="project-emoji">📝</span>
+          <div>
+            <h2>โปรเจกต์ 3 · To-do ที่จำได้</h2>
+            <div class="proj-meta">
+              <span class="diff"><i class="on"></i><i class="on"></i><i></i><span class="diff-label">ปานกลาง</span></span>
+              <span class="time-badge">⏱️ ~1 ชั่วโมง</span>
+              <span class="chip" style="--track-c: var(--js)">JavaScript</span>
+              <span class="chip" style="--track-c: var(--js)">localStorage</span>
+            </div>
+          </div>
+        </div>
+
+        <ul class="outcomes">
+          <li>สร้าง/ลบ element แบบไดนามิกด้วย <code>createElement</code> (บท JS ที่ 8)</li>
+          <li>เก็บข้อมูลเป็น array of objects แล้ววาดขึ้นจอใหม่ทุกครั้ง (บท JS ที่ 7)</li>
+          <li>บันทึกถาวรด้วย <code>localStorage</code> — ปิดเบราว์เซอร์แล้วข้อมูลยังอยู่ (บท JS ที่ 13)</li>
+        </ul>
+
+        <ol class="steps">
+          <li>ข้อมูลทั้งหมดอยู่ในตัวแปร <code>todos</code> — ทุกการแก้ไขต้องตามด้วย <code>save()</code> + <code>render()</code> เสมอ</li>
+          <li>ปุ่ม "เพิ่ม": อ่านค่า input (กันค่าว่างด้วย <code>trim()</code>), push เข้า todos, save, render</li>
+          <li><code>render()</code>: วน todos สร้าง <code>&lt;li&gt;</code> — คลิกที่รายการ = สลับ done, ปุ่ม ✕ = ลบ (ระวัง event ซ้อนกัน ใช้ <code>stopPropagation()</code>)</li>
+          <li>นับงานที่เหลือด้วย <code>filter()</code> แล้วแสดงที่ <code>#count</code></li>
+          <li>ทดสอบขั้นสุดท้าย: เพิ่มงาน 2-3 รายการ แล้วกด ▶ รันซ้ำ — งานต้องยังอยู่ เพราะ localStorage จำไว้!</li>
+        </ol>
+
+        <div class="lab" data-mode="js">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 เวิร์กชอป — To-do ที่จำได้</span>
+            <span class="lab-mode">JS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>ภารกิจ:</b> เติมฟังก์ชัน <code>render()</code> และ event ของปุ่มเพิ่มให้ครบ — ของแถม: ลองกดรันซ้ำเพื่อดูพลังของ localStorage</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">const input = document.querySelector("#todoInput");
+const addBtn = document.querySelector("#addBtn");
+const list = document.querySelector("#todoList");
+const count = document.querySelector("#count");
+
+// โหลดของเก่าจาก localStorage (ไม่มีเลยได้ [])
+let todos = JSON.parse(localStorage.getItem("todos") || "[]");
+
+function save() {
+  localStorage.setItem("todos", JSON.stringify(todos));
+}
+
+function render() {
+  list.innerHTML = "";   // ล้างของเก่าก่อนวาดใหม่
+
+  // TODO: วน todos สร้าง li
+  //   - ข้อความ: "✅ " ถ้า done แล้ว ไม่อย่างนั้น "⬜ "
+  //   - คลิก li → สลับ done แล้ว save() + render()
+  //   - ปุ่ม ✕ ใน li → splice ออก แล้ว save() + render()
+  //     (อย่าลืม e.stopPropagation() กันคลิกซ้อน)
+
+  // TODO: อัปเดต #count เช่น "ทั้งหมด 3 • เหลือ 1"
+}
+
+addBtn.addEventListener("click", () => {
+  const text = input.value.trim();
+  if (!text) return;
+
+  // TODO: push งานใหม่เข้า todos แล้ว save() + render() + เคลียร์ input
+});
+
+render();
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์โปรเจกต์ 3"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-html-src"><h2 style="font-family:sans-serif;margin-top:0">📝 งานของฉัน</h2>
+<div style="display:flex;gap:8px">
+  <input id="todoInput" placeholder="พิมพ์งานใหม่..." style="flex:1;padding:8px 12px;border:2px solid #ccc;border-radius:8px;font-size:15px">
+  <button id="addBtn" style="padding:8px 18px;background:#e44d26;color:#fff;border:none;border-radius:8px;cursor:pointer">เพิ่ม</button>
+</div>
+<ul id="todoList" style="list-style:none;padding:0;font-family:sans-serif"></ul>
+<p id="count" style="font-family:sans-serif;color:#777;font-size:14px"></p>
+<style>
+  #todoList li { display:flex; justify-content:space-between; align-items:center; background:#fff; border:1px solid #e3e8f0; border-radius:8px; padding:8px 12px; margin:6px 0; cursor:pointer; }
+  #todoList li:hover { border-color:#e44d26; }
+  #todoList button { background:none; border:none; color:#d64545; font-size:15px; cursor:pointer; }
+</style></script>
+          <script type="text/plain" class="lab-solution-src">const input = document.querySelector("#todoInput");
+const addBtn = document.querySelector("#addBtn");
+const list = document.querySelector("#todoList");
+const count = document.querySelector("#count");
+
+let todos = JSON.parse(localStorage.getItem("todos") || "[]");
+
+function save() {
+  localStorage.setItem("todos", JSON.stringify(todos));
+}
+
+function render() {
+  list.innerHTML = "";
+
+  todos.forEach((todo, index) => {
+    const li = document.createElement("li");
+    li.textContent = (todo.done ? "✅ " : "⬜ ") + todo.text;
+
+    // คลิกที่รายการ = สลับสถานะเสร็จ
+    li.addEventListener("click", () => {
+      todos[index].done = !todos[index].done;
+      save();
+      render();
+    });
+
+    // ปุ่มลบ (กัน event วิ่งขึ้นไปหา li)
+    const del = document.createElement("button");
+    del.textContent = "✕";
+    del.addEventListener("click", (e) => {
+      e.stopPropagation();
+      todos.splice(index, 1);
+      save();
+      render();
+    });
+
+    li.append(del);
+    list.append(li);
+  });
+
+  const remaining = todos.filter((t) => !t.done).length;
+  count.textContent = `ทั้งหมด ${todos.length} รายการ • เหลืออีก ${remaining}`;
+}
+
+addBtn.addEventListener("click", () => {
+  const text = input.value.trim();
+  if (!text) return;
+  todos.push({ text, done: false });
+  input.value = "";
+  save();
+  render();
+});
+
+render();</script>
+        </div>
+      </section>
+
+      <!-- ================= โปรเจกต์ 4 ================= -->
+      <section class="project" id="p4" style="--track-c: #0e9384">
+        <div class="project-head">
+          <span class="project-emoji">⛅</span>
+          <div>
+            <h2>โปรเจกต์ 4 · แอปพยากรณ์อากาศ (API จริง!)</h2>
+            <div class="proj-meta">
+              <span class="diff"><i class="on"></i><i class="on"></i><i class="on"></i><span class="diff-label">ท้าทาย</span></span>
+              <span class="time-badge">⏱️ ~1.5 ชั่วโมง</span>
+              <span class="chip" style="--track-c: var(--js)">fetch / async</span>
+              <span class="chip" style="--track-c: var(--js)">JSON</span>
+              <span class="chip" style="--track-c: var(--js)">DOM</span>
+            </div>
+          </div>
+        </div>
+
+        <ul class="outcomes">
+          <li>เรียก API จริง 2 ตัวต่อกัน: แปลงชื่อเมือง → พิกัด → อากาศ (บท JS ที่ 12)</li>
+          <li>จัดการสถานะ โหลด / สำเร็จ / พัง / ไม่พบเมือง ครบทุกกรณี</li>
+          <li>ใช้ <code>encodeURIComponent()</code> กันชื่อเมืองที่มีช่องว่าง/อักขระพิเศษ</li>
+        </ul>
+
+        <ol class="steps">
+          <li>ใช้ <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> — API ฟรี ไม่ต้องสมัคร ไม่ต้องใช้คีย์ ① เรียก <code>geocoding-api</code> แปลงชื่อเมืองเป็นละติจูด/ลองจิจูด</li>
+          <li>กันกรณี "หาเมืองไม่เจอ" (<code>results</code> ว่าง) — แสดงข้อความดี ๆ อย่าปล่อยให้พัง</li>
+          <li>เรียก <code>api.open-meteo.com/v1/forecast</code> ด้วยพิกัดที่ได้ ขอ <code>current_weather=true</code></li>
+          <li>แปลง <code>weathercode</code> เป็นคำอธิบายภาษาไทยจาก object <code>WEATHER_TH</code> (เตรียมให้แล้ว)</li>
+          <li>วาดผลด้วย DOM (<code>createElement</code> + <code>textContent</code> — ปลอดภัยกว่า innerHTML) และครอบทั้งหมดด้วย try/catch</li>
+        </ol>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p>ลองค้นหา: <strong>Bangkok</strong>, <strong>Chiang Mai</strong>, <strong>Tokyo</strong>, <strong>London</strong> — ต้องต่ออินเทอร์เน็ต และบางเมืองอาจต้องพิมพ์เป็นอังกฤษ</p></div>
+
+        <div class="lab" data-mode="js">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 เวิร์กชอป — แอปพยากรณ์อากาศ</span>
+            <span class="lab-mode">JS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>ภารกิจ:</b> เติมโค้ดใน submit handler ให้ค้นหาเมือง → ดึงอากาศ → แสดงผลครบทุกสถานะ</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">const form = document.querySelector("#cityForm");
+const input = document.querySelector("#cityInput");
+const result = document.querySelector("#result");
+
+// รหัสอากาศ → คำไทย (ดูรหัสเต็มได้ที่ open-meteo.com)
+const WEATHER_TH = {
+  0: "☀️ แจ่มใส", 1: "🌤️ แจ่มใสเป็นส่วนใหญ่",
+  2: "⛅ มีเมฆบางส่วน", 3: "☁️ เมฆมาก",
+  45: "🌫️ มีหมอก", 48: "🌫️ หมอกหนา",
+  51: "🌦️ ฝนละออง", 61: "🌧️ ฝนเล็กน้อย",
+  63: "🌧️ ฝนปานกลาง", 65: "🌧️ ฝนหนัก",
+  80: "🌦️ ฝนฟ้าคะนอง", 95: "⛈️ พายุฝนฟ้าคะนอง",
+};
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const city = input.value.trim();
+  if (!city) return;
+
+  result.textContent = "🔍 กำลังค้นหา " + city + " ...";
+
+  try {
+    // 1) TODO: fetch geocoding แปลงชื่อเมืองเป็นพิกัด
+    //    https://geocoding-api.open-meteo.com/v1/search?name=...&count=1&language=th
+    //    (อย่าลืม encodeURIComponent(city))
+
+    // 2) TODO: ถ้า geoData.results ว่าง → แสดง "หาเมืองไม่เจอ" แล้ว return
+
+    // 3) TODO: fetch forecast ด้วย latitude/longitude
+    //    https://api.open-meteo.com/v1/forecast?latitude=..&longitude=..&current_weather=true
+
+    // 4) TODO: วาดผลด้วย createElement — ชื่อเมือง, อากาศไทย, อุณหภูมิ+ลม
+  } catch (error) {
+    result.textContent = "⚠️ เชื่อมต่อไม่สำเร็จ: " + error.message;
+  }
+});
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์โปรเจกต์ 4"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-html-src"><h2 style="font-family:sans-serif;margin-top:0">⛅ อากาศวันนี้ที่...</h2>
+<form id="cityForm" style="display:flex;gap:8px;margin-bottom:14px">
+  <input id="cityInput" placeholder="เช่น Bangkok, Chiang Mai" style="flex:1;padding:9px 12px;border:2px solid #0e9384;border-radius:9px;font-size:15px">
+  <button style="padding:9px 20px;background:#0e9384;color:#fff;border:none;border-radius:9px;cursor:pointer;font-size:15px">ค้นหา</button>
+</form>
+<div id="result" style="font-family:sans-serif;color:#667">พิมพ์ชื่อเมืองแล้วกดค้นหาเลย</div>
+<style>
+  #result h3 { margin: 0 0 4px; }
+  #result .big { font-size: 1.5rem; margin: 4px 0; }
+</style></script>
+          <script type="text/plain" class="lab-solution-src">const form = document.querySelector("#cityForm");
+const input = document.querySelector("#cityInput");
+const result = document.querySelector("#result");
+
+const WEATHER_TH = {
+  0: "☀️ แจ่มใส", 1: "🌤️ แจ่มใสเป็นส่วนใหญ่",
+  2: "⛅ มีเมฆบางส่วน", 3: "☁️ เมฆมาก",
+  45: "🌫️ มีหมอก", 48: "🌫️ หมอกหนา",
+  51: "🌦️ ฝนละออง", 61: "🌧️ ฝนเล็กน้อย",
+  63: "🌧️ ฝนปานกลาง", 65: "🌧️ ฝนหนัก",
+  80: "🌦️ ฝนฟ้าคะนอง", 95: "⛈️ พายุฝนฟ้าคะนอง",
+};
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const city = input.value.trim();
+  if (!city) return;
+
+  result.textContent = "🔍 กำลังค้นหา " + city + " ...";
+
+  try {
+    // 1) ชื่อเมือง → พิกัด
+    const geoRes = await fetch(
+      "https://geocoding-api.open-meteo.com/v1/search?name=" +
+        encodeURIComponent(city) + "&count=1&language=th"
+    );
+    const geoData = await geoRes.json();
+
+    // 2) กันกรณีหาเมืองไม่เจอ
+    if (!geoData.results || geoData.results.length === 0) {
+      result.textContent = "😢 หาเมือง \"" + city + "\" ไม่เจอ ลองพิมพ์เป็นอังกฤษดูนะ";
+      return;
+    }
+    const place = geoData.results[0];
+
+    // 3) พิกัด → อากาศ
+    const wxRes = await fetch(
+      "https://api.open-meteo.com/v1/forecast?latitude=" +
+        place.latitude + "&longitude=" + place.longitude +
+        "&current_weather=true"
+    );
+    const wx = await wxRes.json();
+    const w = wx.current_weather;
+
+    // 4) วาดผลด้วย DOM (ปลอดภัยกว่า innerHTML)
+    result.textContent = "";
+    const h = document.createElement("h3");
+    h.textContent = place.name + (place.country ? " · " + place.country : "");
+    const big = document.createElement("p");
+    big.className = "big";
+    big.textContent = WEATHER_TH[w.weathercode] || "🌡️ รหัสอากาศ " + w.weathercode;
+    const info = document.createElement("p");
+    info.textContent = "อุณหภูมิ " + w.temperature + "°C · ลม " + w.windspeed + " กม./ชม.";
+    result.append(h, big, info);
+  } catch (error) {
+    result.textContent = "⚠️ เชื่อมต่อไม่สำเร็จ: " + error.message;
+  }
+});</script>
+        </div>
+
+      </section>
+
+      <!-- ================= โปรเจกต์ 5: Todo แบบ Strictly Typed ================= -->
+      <section class="project" id="p5" style="--track-c: var(--ts)">
+        <div class="project-head">
+          <span class="project-emoji">📘</span>
+          <div>
+            <h2>โปรเจกต์ 5 · To-do แบบ Strictly Typed</h2>
+            <div class="proj-meta">
+              <span class="diff"><i class="on"></i><i class="on"></i><i></i><span class="diff-label">กลาง</span></span>
+              <span class="time-badge">⏱️ ~1 ชั่วโมง</span>
+              <span class="chip" style="--track-c: var(--ts)">TypeScript</span>
+              <span class="chip" style="--track-c: var(--ts)">interface</span>
+              <span class="chip" style="--track-c: var(--ts)">DOM</span>
+            </div>
+          </div>
+        </div>
+
+        <ul class="outcomes">
+          <li>กำหนดรูปทรงข้อมูลด้วย <code>interface Todo</code> แล้วให้ compiler จับการใส่ผิดรูป</li>
+          <li>เขียนฟังก์ชัน <code>render()</code> / <code>addTodo()</code> ที่ type ค่ารับ-คืนชัดเจน</li>
+          <li>เห็น TypeScript transpile + รันจริง พร้อมคำเตือน type error (บท TS ที่ 8)</li>
+        </ul>
+
+        <ol class="steps">
+          <li>อ่าน interface <code>Todo</code> และ state <code>todos</code> ที่เตรียมให้ — สังเกตว่าทุกตัวมี type กำกับ</li>
+          <li>เติมฟังก์ชัน <code>addTodo(text)</code>: ถ้าข้อความไม่ว่างให้ push todo ใหม่ (<code>id: nextId++</code>) แล้วเรียก <code>render()</code></li>
+          <li>รันแล้วลองเพิ่มงานผ่านช่อง input — ถ้าเผลอ push ข้อมูลผิดรูปเข้า <code>todos</code> จะเห็น type error ทันที</li>
+        </ol>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p>Lab นี้ใช้ <code>document</code> ใน iframe ได้จริง — todo list จะโผล่ในแผงขวา และคลิก "เพิ่ม" ได้ (เหมือนบท TS ที่ 8)</p></div>
+
+        <div class="ts-lab">
+          <div class="ts-bar">
+            <span class="ts-title">🧪 เวิร์กชอป — To-do strictly typed</span>
+            <span class="ts-mode">TS</span>
+            <button class="btn btn-sm btn-primary ts-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost ts-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost ts-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="ts-task"><b>ภารกิจ:</b> เติมฟังก์ชัน <code>addTodo</code> ให้ push todo ใหม่แล้ว render ใหม่ — สังเกต type ของ state ตลอดเวลา</p>
+          <div class="ts-body">
+            <div class="ts-editor"><textarea class="ts-code" spellcheck="false">interface Todo { id: number; text: string; done: boolean; }
+
+let todos: Todo[] = [
+  { id: 1, text: "เรียน TypeScript", done: true },
+  { id: 2, text: "ทำโปรเจกต์", done: false },
+];
+let nextId = 3;
+
+function render(): void {
+  const root = document.getElementById("root")!;
+  root.innerHTML =
+    "&lt;h3&gt;📝 Todo (" + todos.length + ")&lt;/h3&gt;&lt;ul&gt;" +
+    todos.map((t) =&gt; "&lt;li&gt;" + (t.done ? "✅ " : "⬜ ") + t.text + "&lt;/li&gt;").join("") +
+    "&lt;/ul&gt;&lt;input id='inp' placeholder='งานใหม่...' /&gt; &lt;button id='add'&gt;เพิ่ม&lt;/button&gt;";
+  document.getElementById("add")!.onclick = () =&gt; {
+    const inp = document.getElementById("inp") as HTMLInputElement;
+    addTodo(inp.value);
+    inp.value = "";
+  };
+}
+
+// TODO: เติม addTodo — push todo ใหม่ (id: nextId++, text, done:false) แล้วเรียก render()
+function addTodo(text: string): void {
+}
+
+render();
+console.log("เริ่มต้น", todos.length, "รายการ");</textarea></div>
+            <div class="ts-preview"></div>
+          </div>
+          <p class="ts-hint">💡 <code>as HTMLInputElement</code> คือ type assertion — บอก TS ว่า element นี้เป็น input จึงใช้ <code>.value</code> ได้</p>
+          <script type="text/plain" class="ts-solution-src">interface Todo { id: number; text: string; done: boolean; }
+
+let todos: Todo[] = [
+  { id: 1, text: "เรียน TypeScript", done: true },
+  { id: 2, text: "ทำโปรเจกต์", done: false },
+];
+let nextId = 3;
+
+function render(): void {
+  const root = document.getElementById("root")!;
+  root.innerHTML =
+    "&lt;h3&gt;📝 Todo (" + todos.length + ")&lt;/h3&gt;&lt;ul&gt;" +
+    todos.map((t) =&gt; "&lt;li&gt;" + (t.done ? "✅ " : "⬜ ") + t.text + "&lt;/li&gt;").join("") +
+    "&lt;/ul&gt;&lt;input id='inp' placeholder='งานใหม่...' /&gt; &lt;button id='add'&gt;เพิ่ม&lt;/button&gt;";
+  document.getElementById("add")!.onclick = () =&gt; {
+    const inp = document.getElementById("inp") as HTMLInputElement;
+    addTodo(inp.value);
+    inp.value = "";
+  };
+}
+
+function addTodo(text: string): void {
+  if (!text.trim()) return;
+  todos.push({ id: nextId++, text, done: false });
+  render();
+}
+
+render();
+console.log("เริ่มต้น", todos.length, "รายการ");</script>
+        </div>
+
+        <div class="callout info"><span class="c-icon">🏆</span><p>ทำถึงตรงนี้ = คุณใช้ TypeScript สร้างแอปที่โต้ตอบได้จริงแล้ว — type ช่วยกันบั๊ก "ส่งข้อมูลผิดรูป" ตั้งแต่ก่อนรัน</p></div>
+      </section>
+
+      <!-- ================= โปรเจกต์ 6: Landing Page แบบ Tailwind ================= -->
+      <section class="project" id="p6" style="--track-c: var(--tailwind)">
+        <div class="project-head">
+          <span class="project-emoji">🎨</span>
+          <div>
+            <h2>โปรเจกต์ 6 · Responsive Landing Page</h2>
+            <div class="proj-meta">
+              <span class="diff"><i class="on"></i><i class="on"></i><i></i><span class="diff-label">กลาง</span></span>
+              <span class="time-badge">⏱️ ~1 ชั่วโมง</span>
+              <span class="chip" style="--track-c: var(--tailwind)">TailwindCSS</span>
+              <span class="chip" style="--track-c: var(--tailwind)">responsive</span>
+              <span class="chip" style="--track-c: var(--tailwind)">flex/grid</span>
+            </div>
+          </div>
+        </div>
+
+        <ul class="outcomes">
+          <li>ประกอบ hero + กริดฟีเจอร์จาก utility class ล้วน ๆ โดยไม่เขียน CSS เยก</li>
+          <li>ทำให้ responsive: คอลัมน์เดียวบนมือถือ → หลายคอลัมน์บนจอใหญ่ (บท Tailwind ที่ 4)</li>
+          <li>เติม state (hover, transition) ให้ปุ่มและการ์ดดูเป็นมืออาชีพ</li>
+        </ul>
+
+        <ol class="steps">
+          <li>ทำให้ hero เป็น <code>flex flex-col md:flex-row items-center gap-6</code> — ซ้อนบนมือถือ, เรียงข้างบนจอกลาง</li>
+          <li>ทำให้กริดฟีเจอร์เป็น <code>grid grid-cols-1 sm:grid-cols-3 gap-4</code></li>
+          <li>เติม <code>hover:bg-...</code> + <code>transition</code> ให้ปุ่ม CTA และ <code>hover:shadow-lg</code> ให้การ์ด</li>
+          <li>ลองลากความกว้างแผงผลลัพธ์ดู breakpoint เปลี่ยนคอลัมน์จริง</li>
+        </ol>
+
+        <div class="lab" data-mode="tailwind">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 เวิร์กชอป — Landing page แบบ Tailwind</span>
+            <span class="lab-mode">TAILWIND</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>ภารกิจ:</b> เติม utility class ให้ hero responsive + กริด 3 คอลัมน์ + hover/transition ครบ</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">&lt;div class="p-6"&gt;
+  &lt;section class=""&gt;
+    &lt;div&gt;
+      &lt;h1 class="text-3xl md:text-5xl font-extrabold text-slate-800"&gt;สร้างเว็บเร็วด้วย Tailwind&lt;/h1&gt;
+      &lt;p class="mt-3 text-slate-600"&gt;ประกอบ UI จาก utility class ได้ทันที&lt;/p&gt;
+      &lt;button class="mt-4 bg-indigo-600 text-white px-5 py-2.5 rounded-lg"&gt;เริ่มเลย&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="bg-indigo-100 rounded-2xl p-8 text-center text-4xl"&gt;🎨&lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;div class="grid grid-cols-1 gap-4 mt-8"&gt;
+    &lt;div class="p-5 bg-white border rounded-xl"&gt;⚡ เร็ว&lt;/div&gt;
+    &lt;div class="p-5 bg-white border rounded-xl"&gt;📱 Responsive&lt;/div&gt;
+    &lt;div class="p-5 bg-white border rounded-xl"&gt;🎯 สม่ำเสมอ&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์โปรเจกต์ 6"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <p class="lab-hint">💡 เคล็ดลับ: layout (flex/grid) ก่อน → spacing → สี/typography → สุดท้าย state (hover/transition)</p>
+          <script type="text/plain" class="lab-solution-src">&lt;div class="p-6"&gt;
+  &lt;section class="flex flex-col md:flex-row items-center gap-6"&gt;
+    &lt;div&gt;
+      &lt;h1 class="text-3xl md:text-5xl font-extrabold text-slate-800"&gt;สร้างเว็บเร็วด้วย Tailwind&lt;/h1&gt;
+      &lt;p class="mt-3 text-slate-600"&gt;ประกอบ UI จาก utility class ได้ทันที&lt;/p&gt;
+      &lt;button class="mt-4 bg-indigo-600 hover:bg-indigo-700 transition text-white px-5 py-2.5 rounded-lg"&gt;เริ่มเลย&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="bg-indigo-100 rounded-2xl p-8 text-center text-4xl"&gt;🎨&lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8"&gt;
+    &lt;div class="p-5 bg-white border rounded-xl hover:shadow-lg transition"&gt;⚡ เร็ว&lt;/div&gt;
+    &lt;div class="p-5 bg-white border rounded-xl hover:shadow-lg transition"&gt;📱 Responsive&lt;/div&gt;
+    &lt;div class="p-5 bg-white border rounded-xl hover:shadow-lg transition"&gt;🎯 สม่ำเสมอ&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</script>
+        </div>
+
+        <div class="callout info"><span class="c-icon">🏆</span><p>landing page ที่ responsive + มี interaction = ชิ้นงานใส่พอร์ตโฟลิโอได้ทันที และคุณประกอบมันโดยไม่เขียน CSS เยกแม้แต่บรรทัดเดียว</p></div>
+      </section>
+
+      <!-- ================= โปรเจกต์ 7: AI Chatbot ผู้ช่วย ================= -->
+      <section class="project" id="p7" style="--track-c: var(--ai)">
+        <div class="project-head">
+          <span class="project-emoji">🤖</span>
+          <div>
+            <h2>โปรเจกต์ 7 · AI Chatbot ผู้ช่วย (ต่อ Database)</h2>
+            <div class="proj-meta">
+              <span class="diff"><i class="on"></i><i class="on"></i><i class="on"></i><span class="diff-label">ท้าทาย</span></span>
+              <span class="time-badge">⏱️ ~2 ชั่วโมง</span>
+              <span class="chip" style="--track-c: var(--ai)">LLM</span>
+              <span class="chip" style="--track-c: var(--ai)">MCP / tools</span>
+              <span class="chip" style="--track-c: var(--ai)">streaming</span>
+            </div>
+          </div>
+        </div>
+
+        <ul class="outcomes">
+          <li>สร้าง chatbot ที่ตอบโดยดึงข้อมูลจริงจาก "ฐานข้อมูล" ผ่าน tool (แนวคิด RAG + MCP)</li>
+          <li>เห็น streaming — คำตอบไหลทีละชิ้น พร้อม tool-call loop (บท AI ที่ 4, 6)</li>
+          <li>จัด system prompt ให้โมเดลอยู่ในขอบเขต (context engineering) — ปลอดภัยโดยไม่ฝัง API key ใด ๆ</li>
+        </ul>
+
+        <ol class="steps">
+          <li>ตั้ง <code>system</code> ให้ชัดเจน: บทบาท + กฎ "ตอบจาก tool เท่านั้น อย่าเดาราคา/สต็อก"</li>
+          <li>เปิด <code>tools</code> ที่โมเดลเรียกได้: <code>search_db</code>, <code>lookup_order</code>, <code>get_weather</code></li>
+          <li>ลองถามหลายแบบ — ดูว่าโมเดลเลือก tool ถูกตามคำถาม และเห็นบล็อก <code>tool_call → tool_result → คำตอบ</code></li>
+          <li>ของจริง: ส่วนนี้รันผ่าน backend ของคุณที่เก็บ API key — Lab จำลองวงจรเต็มไว้ให้ปลอดภัย</li>
+        </ol>
+
+        <div class="callout warn"><span class="c-icon">⚠️</span><p>Lab นี้ "จำลอง" LLM + tool + DB ทั้งหมดในเบราว์เซอร์ — จึงสอนกลไกได้ครบโดยไม่รั่ว key/ไม่เสียค่าใช้จ่าย ตรงกับบท AI ที่ 7 (อย่าฝัง key ใน front-end)</p></div>
+
+        <div class="ai-lab">
+          <div class="ai-bar">
+            <span class="ai-title">🧪 เวิร์กชอป — AI chatbot + DB</span>
+            <span class="ai-mode">AI</span>
+            <button class="btn btn-sm btn-primary ai-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost ai-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost ai-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="ai-task"><b>ภารกิจ:</b> ปรับ system prompt + เปิด tools ให้ chatbot ตอบโดยดึงข้อมูลจริง — ลองถามเรื่องสินค้า/คำสั่งซื้อ/อากาศ</p>
+          <div class="ai-body">
+            <div class="ai-editor"><textarea class="ai-code" spellcheck="false">// TODO: ตั้ง system ให้ตอบจาก tool เท่านั้น + เปิด tools ที่ต้องการ
+ai.chat({
+  system: "คุณคือผู้ช่วยร้านค้า",
+  tools: [],
+  messages: [
+    { role: "user", content: "ค้นหาสินค้าคำว่า คีย์บอร์ด ให้หน่อย มีของไหม ราคาเท่าไหร่" }
+  ]
+});</textarea></div>
+            <div class="ai-out"></div>
+          </div>
+          <p class="ai-hint">💡 เมื่อเปิด tools ถูก โมเดลจะเรียก <code>search_db</code> เอง — ลองเปลี่ยนคำถามเป็น "คำสั่งซื้อ 2025" หรือ "อากาศเชียงใหม่"</p>
+          <script type="text/plain" class="ai-solution-src">ai.chat({
+  system: [
+    "คุณคือ 'น้องช่วย' ผู้ช่วยร้านค้าออนไลน์ พูดไทย สุภาพ กระชับ",
+    "เมื่อผู้ใช้ถามข้อมูลสินค้า/สต็อก ให้เรียก tool search_db เสมอ",
+    "ตอบโดยอิงผลจาก tool เท่านั้น อย่าเดาราคาหรือสต็อกเอง"
+  ].join("\n"),
+  tools: ["search_db", "lookup_order", "get_weather"],
+  messages: [
+    { role: "user", content: "ค้นหาสินค้าคำว่า คีย์บอร์ด ให้หน่อย มีของไหม ราคาเท่าไหร่" }
+  ]
+});</script>
+        </div>
+
+        <div class="callout info"><span class="c-icon">🏆</span><p><strong>ทำครบ 7 โปรเจกต์ = คุณคือนักสร้างเว็บยุคใหม่แล้ว!</strong> คุณผ่านตั้งแต่โครงสร้าง/สไตล์/การสั่งงาน ไปถึง type-safe code, utility CSS, และแอปที่ต่อกับ AI — ขั้นตอนต่อไป: เอาโปรเจกต์ที่ชอบไปสร้างเป็นไฟล์จริงของตัวเอง แล้วอัปโหลดขึ้น <a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages</a> (ฟรี!) เพื่อมีลิงก์ส่งให้คนอื่นดูได้จริง</p></div>
+      </section>
+
+      <div class="pager">
+        <a href="ai-course.html"><small>← ก่อนหน้า</small><b>AI &amp; Protocols</b></a>
+        <a class="next" href="resources.html"><small>ถัดไป →</small><b>แหล่งเรียนรู้ต่อ</b></a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© <span id="year">2569</span> LearnWeb — <span class="credit"><span class="credit-label">สร้างจาก AI โดย</span><a class="gh-badge" href="https://github.com/WichayaR" target="_blank" rel="noopener" aria-label="GitHub ของ WichayaR"><svg class="gh-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>WichayaR</a></span></span>
+        <span><a href="assessment.html">ทำแบบทดสอบวัดระดับ →</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="to-top" aria-label="กลับขึ้นด้านบน">↑</button>
+
+  <script src="js/main.js"></script>
+  <script src="js/playground.js"></script>
+  <script src="js/ts-lab.js"></script>
+  <script src="js/ai-lab.js"></script>
+</body>
+</html>

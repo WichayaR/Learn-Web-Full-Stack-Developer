@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>คอมพิวเตอร์และอินเทอร์เน็ตทำงานอย่างไร — LearnWeb</title>
+  <meta name="description" content="เข้าใจพื้นฐานคอมพิวเตอร์ อินเทอร์เน็ต HTTP DNS และความปลอดภัย ก่อนเป็นนักพัฒนาเว็บที่เข้าใจระบบอย่างแท้จริง">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem('learnweb-theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+</head>
+<body class="t-cs" data-page="cs">
+
+  <div id="read-progress"></div>
+
+  <nav class="navbar">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>LearnWeb<small>HTML • CSS • JS</small></span>
+      </a>
+            <div class="nav-actions">
+        <a class="nav-cta" href="html-course.html">🚀 เริ่มเรียน</a>
+
+        <button id="theme-toggle" class="theme-switch" role="switch" aria-checked="false" aria-label="สลับโหมดสว่าง/มืด">
+          <span class="ts-track">
+            <span class="ts-knob">
+              <svg class="ts-k-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22"/><line x1="4.9" y1="4.9" x2="6.7" y2="6.7"/><line x1="17.3" y1="17.3" x2="19.1" y2="19.1"/><line x1="2" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22" y2="12"/><line x1="4.9" y1="19.1" x2="6.7" y2="17.3"/><line x1="17.3" y1="6.7" x2="19.1" y2="4.9"/></g></svg>
+              <svg class="ts-k-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            </span>
+          </span>
+        </button>
+        <button id="menu-toggle" class="icon-btn" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <span class="crumb">🏠 <a href="index.html">หน้าแรก</a> → คอมพิวเตอร์และอินเทอร์เน็ต</span>
+      <h1><span class="logo-badge">💻</span> โลกใต้หน้าเว็บ</h1>
+      <p class="desc">นักพัฒนาที่เก่งไม่ใช่แค่เขียนโค้ดเป็น แต่<strong>เข้าใจว่าระบบทำงานอย่างไร</strong> — หลักสูตรนี้จะพาไปดูตั้งแต่เลข 0 กับ 1 ในเครื่องคอมพิวเตอร์ ไปจนถึงการเดินทางของข้อมูลข้ามโลก อ่านก่อนเริ่มเรียนเขียนเว็บก็ได้ หรืออ่านเสริมตอนนี้ก็ดี</p>
+    </div>
+  </header>
+
+  <div class="container course-layout">
+
+    <aside class="toc">
+      <div class="toc-title">สารบัญ (7 บท)</div>
+      <ul>
+        <li><a href="#l1"><span class="n">01</span> คอมพิวเตอร์ทำงานอย่างไร</a></li>
+        <li><a href="#l2"><span class="n">02</span> อินเทอร์เน็ตคืออะไร</a></li>
+        <li><a href="#l3"><span class="n">03</span> Client และ Server</a></li>
+        <li><a href="#l4"><span class="n">04</span> HTTP — ภาษาของเว็บ</a></li>
+        <li><a href="#l5"><span class="n">05</span> DNS — สมุดโทรศัพท์ของเน็ต</a></li>
+        <li><a href="#l6"><span class="n">06</span> URL และการทำงานของเบราว์เซอร์</a></li>
+        <li><a href="#l7"><span class="n">07</span> Hosting, HTTPS และความปลอดภัย</a></li>
+      </ul>
+    </aside>
+
+    <main>
+
+      <!-- ================= บทที่ 1 ================= -->
+      <section class="lesson" id="l1">
+        <div class="lesson-head">
+          <span class="lesson-num">1</span>
+          <h2>คอมพิวเตอร์ทำงานอย่างไร</h2>
+          <span class="tag">พื้นฐานมาก</span>
+        </div>
+
+        <p>คอมพิวเตอร์เป็นแค่เครื่องจักรที่ทำตามคำสั่งทีละข้ออย่างรวดเร็วมหาศาล — หัวใจมี 4 ส่วน:</p>
+        <div class="diagram">
+          <div class="d-box">CPU<small>สมอง — คิดคำนวณ</small></div>
+          <div class="d-box">RAM<small>โต๊ะทำงาน — ชั่วคราว</small></div>
+          <div class="d-box">Storage<small>ตู้เอกสาร — ถาวร</small></div>
+          <div class="d-box alt">Input/Output<small>จอ คีย์บอร์ด เน็ต</small></div>
+        </div>
+        <ul>
+          <li><strong>CPU</strong> — ประมวลผลคำสั่ง เร็วระดับพันล้านคำสั่งต่อวินาที</li>
+          <li><strong>RAM</strong> — ที่วางงาน "ที่กำลังทำ" ปิดเครื่องแล้วหายหมด (จึงต้อง save!)</li>
+          <li><strong>Storage</strong> (SSD/HDD) — เก็บถาวร ไฟล์โค้ดของคุณอยู่ที่นี่</li>
+          <li><strong>ระบบปฏิบัติการ</strong> (Windows/macOS/Linux) — ผู้จัดการที่จัดสรรทุกอย่างให้โปรแกรมต่าง ๆ ใช้ร่วมกันได้</li>
+        </ul>
+
+        <h3>ทุกอย่างคือเลข 0 กับ 1</h3>
+        <p>ข้างในเครื่องมีแค่สวิตช์ "เปิด/ปิด" — เราเรียก 1 bit ว่า <strong>บิต (bit)</strong> และรวม 8 บิตเป็น 1 <strong>ไบต์ (byte)</strong> ตัวอักษร "A" คือ <code>01000001</code> รูป เพลง วิดีโอ ล้วนถูกแปลงเป็นเลขฐานสองทั้งหมด</p>
+
+        <div class="lab" data-mode="js">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 1.1 — สวิตช์ 8 บิต</span>
+            <span class="lab-mode">JS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① คลิกสวิตช์แต่ละบิตดูว่าค่ารวมเปลี่ยนอย่างไร (บิตซ้ายสุดมีค่า 128, ลดลงครึ่งหนึ่งเรื่อย ๆ) ② แก้โค้ดให้แสดงค่าเป็นเลขฐานสองด้วย <code>toString(2)</code> ③ (ท้าทาย) ทำให้คลิกที่ตัวเลขแล้วพิมพ์ค่าเป็น base อื่น ๆ</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">const box = document.querySelector("#bits");
+const total = document.querySelector("#total");
+
+const values = [128, 64, 32, 16, 8, 4, 2, 1];
+const state = [0, 0, 0, 0, 0, 0, 0, 1];  // เริ่มที่ค่า 1
+
+function render() {
+  box.innerHTML = "";
+  state.forEach((bit, i) => {
+    const btn = document.createElement("button");
+    btn.textContent = bit;
+    btn.style.cssText = "width:40px;height:48px;font-size:20px;margin:2px;cursor:pointer;" +
+      "border:2px solid #0e9384;border-radius:8px;" +
+      "background:" + (bit ? "#0e9384" : "#fff") + ";" +
+      "color:" + (bit ? "#fff" : "#333") + ";";
+    btn.addEventListener("click", () => {
+      state[i] = state[i] ? 0 : 1;   // สลับ 0 <-> 1
+      render();
+    });
+    box.append(btn);
+  });
+
+  const sum = state.reduce((s, bit, i) => s + bit * values[i], 0);
+  // TODO: แสดงทั้งเลขฐานสิบและฐานสอง เช่น "5 (00000101)"
+  total.textContent = "ค่า = " + sum;
+}
+
+render();
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 1.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-html-src"><h3 style="font-family:sans-serif;margin-top:0">🔢 สวิตช์ 8 บิต = 1 ไบต์</h3>
+<div id="bits"></div>
+<p id="total" style="font-family:monospace;font-size:20px"></p></script>
+          <script type="text/plain" class="lab-solution-src">const box = document.querySelector("#bits");
+const total = document.querySelector("#total");
+
+const values = [128, 64, 32, 16, 8, 4, 2, 1];
+const state = [0, 0, 0, 0, 0, 0, 0, 1];
+
+function render() {
+  box.innerHTML = "";
+  state.forEach((bit, i) => {
+    const btn = document.createElement("button");
+    btn.textContent = bit;
+    btn.style.cssText = "width:40px;height:48px;font-size:20px;margin:2px;cursor:pointer;" +
+      "border:2px solid #0e9384;border-radius:8px;" +
+      "background:" + (bit ? "#0e9384" : "#fff") + ";" +
+      "color:" + (bit ? "#fff" : "#333") + ";";
+    btn.addEventListener("click", () => {
+      state[i] = state[i] ? 0 : 1;
+      render();
+    });
+    box.append(btn);
+  });
+
+  const sum = state.reduce((s, bit, i) => s + bit * values[i], 0);
+  total.textContent = "ค่า = " + sum + "  (ฐานสอง: " + sum.toString(2).padStart(8, "0") + ")";
+}
+
+render();</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 1</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "ส่วนใดของคอมพิวเตอร์ที่ \"ปิดเครื่องแล้วข้อมูลหายหมด\"?",
+              "options": ["SSD/HDD (Storage)", "RAM", "CPU", "การ์ดจอ"],
+              "answer": 1,
+              "explain": "RAM เก็บงานชั่วคราวระหว่างเครื่องเปิด — นี่คือเหตุผลที่ต้อง save งานลง storage ก่อนปิดเครื่อง"
+            },
+            {
+              "q": "1 ไบต์ (byte) กี่บิต?",
+              "options": ["2 บิต", "8 บิต", "16 บิต", "100 บิต"],
+              "answer": 1,
+              "explain": "1 byte = 8 bits เก็บค่าได้ 0-255 (2⁸ = 256 ค่า) — ตัวอักษร 1 ตัวใน ASCII ใช้ 1 ไบต์พอดี"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 2 ================= -->
+      <section class="lesson" id="l2">
+        <div class="lesson-head">
+          <span class="lesson-num">2</span>
+          <h2>อินเทอร์เน็ตคืออะไร</h2>
+          <span class="tag">พื้นฐานมาก</span>
+        </div>
+
+        <p>"คลาวด์" ไม่มีจริง — อินเทอร์เน็ตคือ<strong>สายเคเบิลจริง ๆ</strong> (ส่วนใหญ่เป็นใยแก้วนำแสงใต้ทะเล!) เชื่อมคอมพิวเตอร์หลายพันล้านเครื่องทั่วโลก ผ่านตัวกลางทางที่เรียกว่า <strong>เราเตอร์ (router)</strong></p>
+
+        <h3>ข้อมูลเดินทางเป็น "พัสดุย่อย"</h3>
+        <p>ไฟล์ใหญ่ ๆ ไม่ถูกส่งเป็นก้อนเดียว แต่ถูกหั่นเป็น<strong>แพ็กเก็ต (packet)</strong> เล็ก ๆ แต่ละแพ็กเก็ตมี "จ่าหน้าซอง" (ที่อยู่ผู้ส่ง-ผู้รับ + ลำดับที่) แล้วเดินทางแยกกันคนละเส้นทางก็ได้ ถึงปลายทางค่อยนำมาเรียงต่อกัน — เหมือนส่งของหลายกล่องไปบ้านเดียวกันคนละขนส่ง</p>
+        <div class="diagram">
+          <div class="d-box">เครื่องคุณ<small>หั่นข้อมูลเป็นแพ็กเก็ต</small></div>
+          <div class="d-arrow">→<small>แพ็กเก็ต 1</small></div>
+          <div class="d-box alt">เราเตอร์<small>ช่วยส่งต่อ</small></div>
+          <div class="d-arrow">→<small>แพ็กเก็ต 2 (คนละทาง)</small></div>
+          <div class="d-box">เซิร์ฟเวอร์<small>เรียงแพ็กเก็ตกลับ</small></div>
+        </div>
+
+        <h3>ที่อยู่ของทุกเครื่อง: IP Address</h3>
+        <p>เครื่องทุกเครื่องในเน็ตมี <strong>IP address</strong> เป็นของตัวเอง เช่น <code>142.250.190.78</code> (IPv4 — เลข 4 ชุด) หรือแบบใหม่ <code>2001:4860:4860::8888</code> (IPv6 — เพราะ IPv4 ใกล้หมดโลก!)</p>
+
+        <div class="lab" data-mode="js">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 2.1 — โรงงานห่อแพ็กเก็ต</span>
+            <span class="lab-mode">JS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ดูโค้ดที่หั่นข้อความเป็นแพ็กเก็ตละ 8 ตัวอักษรพร้อมหมายเลข แล้ว "ส่ง" ทีละห่อด้วย <code>setTimeout</code> ① ลองเปลี่ยนข้อความและขนาดแพ็กเก็ต ② เติมเลขลำดับที่หน้าแพ็กเก็ต <code>#1/5</code> ③ สังเกตว่าปลายทางเรียงกลับได้ถูกต้องแม้ส่งไม่เรียงลำดับ (ลองสลับ order ใน send)</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">const message = "สวัสดีชาวอินเทอร์เน็ต!";
+const log = document.querySelector("#log");
+const SIZE = 8;   // ขนาดแพ็กเก็ต (ตัวอักษร)
+
+// 1) หั่นข้อความเป็นแพ็กเก็ต
+const packets = [];
+for (let i = 0; i < message.length; i += SIZE) {
+  packets.push(message.slice(i, i + SIZE));
+}
+
+// 2) ส่งทีละแพ็กเก็ต (จำลองหน่วงเวลาแบบเน็ตจริง)
+packets.forEach((data, i) => {
+  setTimeout(() => {
+    const p = document.createElement("div");
+    // TODO: เติมเลขลำดับ เช่น "#1: สวัสดีชาวอิน"
+    p.textContent = data;
+    p.style.cssText = "background:#e6f7f4;border:1px solid #0e9384;border-radius:6px;padding:4px 10px;margin:3px 0;font-family:monospace";
+    log.append(p);
+
+    // 3) แพ็กเก็ตครบ → ประกอบคืน
+    if (log.children.length === packets.length) {
+      const done = document.createElement("p");
+      done.textContent = "📦 ประกอบคืนได้: " + packets.join("");
+      log.append(done);
+    }
+  }, 300 * (i + 1));
+});
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 2.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-html-src"><h3 style="font-family:sans-serif;margin-top:0">📦 แพ็กเก็ตกำลังเดินทาง...</h3>
+<div id="log"></div></script>
+          <script type="text/plain" class="lab-solution-src">const message = "สวัสดีชาวอินเทอร์เน็ต!";
+const log = document.querySelector("#log");
+const SIZE = 8;
+
+const packets = [];
+for (let i = 0; i < message.length; i += SIZE) {
+  packets.push(message.slice(i, i + SIZE));
+}
+
+packets.forEach((data, i) => {
+  setTimeout(() => {
+    const p = document.createElement("div");
+    p.textContent = "#" + (i + 1) + "/" + packets.length + ": " + data;
+    p.style.cssText = "background:#e6f7f4;border:1px solid #0e9384;border-radius:6px;padding:4px 10px;margin:3px 0;font-family:monospace";
+    log.append(p);
+
+    if (log.children.length === packets.length) {
+      const done = document.createElement("p");
+      done.textContent = "📦 ประกอบคืนได้: " + packets.join("");
+      log.append(done);
+    }
+  }, 300 * (i + 1));
+});</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 2</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "ข้อมูลในอินเทอร์เน็ตเดินทางอย่างไร?",
+              "options": ["เป็นก้อนเดียวตลอดสาย", "ถูกหั่นเป็นแพ็กเก็ตเล็ก ๆ เดินทางแยกกัน แล้วประกอบคืนที่ปลายทาง", "ส่งผ่านดาวเทียมเท่านั้น", "คัดลอกไฟล์ทั้งไฟล์ไปวางที่เครื่องปลายทาง"],
+              "answer": 1,
+              "explain": "การหั่นเป็นแพ็กเก็ตทำให้ใช้สายร่วมกันได้หลายงาน พร้อมกันหลายล้านคน — ถ้าแพ็กเก็ตหายก็ขอใหม่ได้เฉพาะส่วน"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 3 ================= -->
+      <section class="lesson" id="l3">
+        <div class="lesson-head">
+          <span class="lesson-num">3</span>
+          <h2>Client และ Server</h2>
+          <span class="tag">พื้นฐาน</span>
+        </div>
+
+        <p>โปรแกรมบนเน็ตแบ่งเป็น 2 บทบาท:</p>
+        <div class="diagram">
+          <div class="d-box">📱 Client<small>ผู้ขอ — เบราว์เซอร์, แอป</small></div>
+          <div class="d-arrow">⇄<small>request / response</small></div>
+          <div class="d-box">🖥️ Server<small>ผู้ให้บริการ — เปิดรอ 24 ชม.</small></div>
+        </div>
+        <ul>
+          <li><strong>Client (ไคลเอนต์)</strong> — ฝ่าย "ขอ" เช่น เบราว์เซอร์บนเครื่องคุณ แอปมือถือ</li>
+          <li><strong>Server (เซิร์ฟเวอร์)</strong> — คอมพิวเตอร์ที่ "เปิดรอให้บริการ" ตลอด 24 ชั่วโมง ตอบคำขอจาก client หลายล้านเครื่อง</li>
+        </ul>
+        <p>เปรียบเทียบเหมือน<strong>ร้านอาหาร</strong>: ลูกค้า (client) สั่งอาหาร → พนักงานรับออเดอร์ → ห้องครัว (server) ทำอาหารมาเสิร์ฟ ห้องครัวหนึ่งห้องเสิร์ฟลูกค้าได้ทั้งร้านพร้อมกัน</p>
+
+        <div class="callout info"><span class="c-icon">📌</span><p>เวลาได้ยินว่า "เว็บล่ม" หรือ "server down" หมายความว่าห้องครัวปิด/ยุ่งเกินรับไหว — ไม่ใช่เน็ตของฝ่ายเราเสมอไป และ "เซิร์ฟเวอร์" ก็เป็นแค่คอมพิวเตอร์ธรรมดาที่เปิดโปรแกรมรอรับคำขอ — โน้ตบุ๊กคุณก็เป็นเซิร์ฟเวอร์ได้!</p></div>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p>เว็บนี้ (LearnWeb) เป็นเว็บแบบ <strong>static</strong> — เซิร์ฟเวอร์แค่ "ส่งไฟล์" HTML/CSS/JS ให้เบราว์เซอร์เรนเดอร์เอง ส่วนเว็บแบบ <strong>dynamic</strong> (Facebook, YouTube) เซิร์ฟเวอร์จะ "สร้างหน้า HTML ขึ้นมาใหม่" ต่อผู้ใช้แต่ละคน — เรื่องนี้จะเข้าใจลึกขึ้นเมื่อเรียน Node.js</p></div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 3</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "เบราว์เซอร์บนเครื่องคุณทำหน้าที่อะไรในโมเดล client-server?",
+              "options": ["Server", "Client", "Router", "Database"],
+              "answer": 1,
+              "explain": "เบราว์เซอร์เป็นฝ่าย \"ขอ\" หน้าเว็บจากเซิร์ฟเวอร์ แล้วนำมาแสดงผล — จึงเป็น client"
+            },
+            {
+              "q": "อะไรคือความแตกต่างหลักของ server กับคอมพิวเตอร์ทั่วไป?",
+              "options": ["ฮาร์ดแวร์แรงกว่าเสมอ", "เปิดรอรับคำขอจากเครื่องอื่นตลอด 24 ชั่วโมง", "ใช้ระบบปฏิบัติการพิเศษเท่านั้น", "ต้องอยู่ในดาต้าเซ็นเตอร์เท่านั้น"],
+              "answer": 1,
+              "explain": "server คือ \"บทบาท\" ไม่ใช่ยี่ห้อเครื่อง — โน้ตบุ๊กที่เปิดโปรแกรมรอรับคำขอก็เป็น server ได้"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 4 ================= -->
+      <section class="lesson" id="l4">
+        <div class="lesson-head">
+          <span class="lesson-num">4</span>
+          <h2>HTTP — ภาษาที่ client กับ server ใช้คุยกัน</h2>
+          <span class="tag">พื้นฐาน • สำคัญมาก</span>
+        </div>
+
+        <p><strong>HTTP (HyperText Transfer Protocol)</strong> คือกฎการสนทนา: client ส่ง <strong>request</strong> (คำขอ) → server ตอบ <strong>response</strong> (คำตอบ) ทุกครั้งที่คุณคลิก ลิงก์ กดส่งฟอร์ม คือ HTTP request ทั้งนั้น</p>
+
+        <h3>Request: "ขออะไร ทำอะไร"</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">http</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code>GET /index.html HTTP/1.1          ← method + path
+Host: www.example.com             ← header: ขอเว็บไหน
+Accept-Language: th               ← header: ขอภาษาไทย
+
+POST /login HTTP/1.1              ← ส่งข้อมูล (เช่น ฟอร์มล็อกอิน)
+Content-Type: application/json
+
+{"username":"somchai","password":"..."}   ← body: ข้อมูลที่ส่งไป</code></pre>
+        </div>
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th>Method</th><th>ความหมาย</th><th>ตัวอย่าง</th></tr></thead>
+          <tbody>
+            <tr><td><code>GET</code></td><td>ขอข้อมูล (ไม่มีการแก้ไข)</td><td>เปิดหน้าเว็บ, ค้นหารูป</td></tr>
+            <tr><td><code>POST</code></td><td>ส่งข้อมูลไปสร้าง/ประมวลผล</td><td>สมัครสมาชิก, โพสต์ข้อความ</td></tr>
+            <tr><td><code>PUT</code> / <code>PATCH</code></td><td>แก้ไขข้อมูลที่มีอยู่</td><td>แก้โปรไฟล์</td></tr>
+            <tr><td><code>DELETE</code></td><td>ลบข้อมูล</td><td>ลบโพสต์</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>Response: "ได้ไหม ได้เท่าไร"</h3>
+        <p>ทุกคำตอบมี <strong>status code</strong> — เลข 3 หลักที่สรุปชะตากรรมของคำขอ:</p>
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th>รหัส</th><th>ความหมาย</th><th>จำง่าย ๆ</th></tr></thead>
+          <tbody>
+            <tr><td><code>200</code></td><td>สำเร็จ</td><td>✅ ได้เลยตามขอ</td></tr>
+            <tr><td><code>301</code></td><td>ย้ายถาวร</td><td>📦 ย้ายบ้านแล้ว ตามไปที่นี่</td></tr>
+            <tr><td><code>404</code></td><td>ไม่พบสิ่งที่ขอ</td><td>🤷 ไม่มีหน้านี้อยู่</td></tr>
+            <tr><td><code>500</code></td><td>เซิร์ฟเวอร์พังเอง</td><td>💥 ห้องครัวไฟไหม้ (ไม่ใช่ความผิดคุณ)</td></tr>
+          </tbody>
+        </table></div>
+        <p>กฎจำ: <strong>2xx สำเร็จ • 3xx ไปที่อื่น • 4xx คุณผิด • 5xx เซิร์ฟเวอร์ผิด</strong></p>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p><strong>ลองของจริง:</strong> กด <kbd>F12</kbd> → แท็บ <strong>Network</strong> → รีเฟรชหน้านี้ คุณจะเห็น request ทุกตัวที่เบราว์เซอร์ส่ง (ไฟล์ HTML, CSS, JS, ฟอนต์) พร้อม status code ของแต่ละตัว — นี่คือหน้าต่างสู่วิธีทำงานจริงของเว็บ!</p></div>
+
+        <div class="lab" data-mode="js">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 4.1 — คุณคือเซิร์ฟเวอร์</span>
+            <span class="lab-mode">JS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> เขียนฟังก์ชัน <code>handleRequest(path)</code> ทำหน้าที่เป็นเซิร์ฟเวอร์: <code>"/"</code> → 200 + หน้าแรก, <code>"/about"</code> → 200 + เกี่ยวกับเรา, <code>"/secret"</code> → 403 ห้ามเข้า, path อื่น ๆ → 404 — ระบบจะส่ง request มาทดสอบ 5 ตัว</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">// คุณคือเซิร์ฟเวอร์! เขียน logic ตอบกลับ request
+function handleRequest(path) {
+  // TODO: คืน object { status: เลข, body: "ข้อความ" }
+  // "/"       → 200 "ยินดีต้อนรับสู่หน้าแรก"
+  // "/about"  → 200 "เกี่ยวกับเรา"
+  // "/secret" → 403 "ห้ามเข้า!"
+  // อื่น ๆ    → 404 "ไม่พบหน้านี้"
+}
+
+// ---- ระบบทดสอบ (ไม่ต้องแก้) ----
+["/", "/about", "/secret", "/products", "/nope"].forEach((path) => {
+  const res = handleRequest(path);
+  console.log(`GET ${path} → ${res.status} "${res.body}"`);
+});
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 4.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-solution-src">function handleRequest(path) {
+  if (path === "/") {
+    return { status: 200, body: "ยินดีต้อนรับสู่หน้าแรก" };
+  }
+  if (path === "/about") {
+    return { status: 200, body: "เกี่ยวกับเรา" };
+  }
+  if (path === "/secret") {
+    return { status: 403, body: "ห้ามเข้า!" };
+  }
+  return { status: 404, body: "ไม่พบหน้านี้" };
+}
+
+["/", "/about", "/secret", "/products", "/nope"].forEach((path) => {
+  const res = handleRequest(path);
+  console.log(`GET ${path} → ${res.status} "${res.body}"`);
+});</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 4</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "เปิดหน้าเว็บที่ \"ไม่มีอยู่จริง\" บนเซิร์ฟเวอร์ จะได้รับ status code อะไร?",
+              "options": ["200", "301", "404", "500"],
+              "answer": 2,
+              "explain": "404 Not Found — ฝั่ง client ขอสิ่งที่ไม่มี (4xx = ความผิดฝั่งผู้ขอ)"
+            },
+            {
+              "q": "กดปุ่ม \"ส่งฟอร์มสมัครสมาชิก\" เบราว์เซอร์น่าจะส่ง request แบบใด?",
+              "options": ["GET", "POST", "DELETE", "PING"],
+              "answer": 1,
+              "explain": "POST ใช้ส่งข้อมูลไปให้เซิร์ฟเวอร์สร้าง/ประมวลผล — ต่างจาก GET ที่แค่ขออ่าน"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 5 ================= -->
+      <section class="lesson" id="l5">
+        <div class="lesson-head">
+          <span class="lesson-num">5</span>
+          <h2>DNS — สมุดโทรศัพท์ของอินเทอร์เน็ต</h2>
+          <span class="tag">พื้นฐาน</span>
+        </div>
+
+        <p>เครื่องคุยกันด้วย IP address (เลขจำยาก) แต่คนจำชื่อได้เก่งกว่า — <strong>DNS (Domain Name System)</strong> คือระบบที่แปลชื่ออย่าง <code>www.google.com</code> ให้เป็น IP <code>142.250.190.78</code> โดยอัตโนมัติ</p>
+
+        <h3>คำถามคลาสสิก: "เกิดอะไรขึ้นเมื่อพิมพ์ URL แล้วกด Enter?"</h3>
+        <div class="diagram">
+          <div class="d-box">1️⃣ ถาม DNS<small>ชื่อ → IP</small></div>
+          <div class="d-arrow">→</div>
+          <div class="d-box">2️⃣ เชื่อมต่อ<small>TCP + TLS</small></div>
+          <div class="d-arrow">→</div>
+          <div class="d-box">3️⃣ ส่ง HTTP request<small>GET /</small></div>
+          <div class="d-arrow">→</div>
+          <div class="d-box">4️⃣ เซิร์ฟเวอร์ตอบ<small>HTML + status</small></div>
+          <div class="d-arrow">→</div>
+          <div class="d-box">5️⃣ เบราว์เซอร์วาด<small>HTML→CSS→JS</small></div>
+        </div>
+        <ol>
+          <li><strong>ถาม DNS</strong> — เริ่มจาก cache ในเครื่อง → ผู้ให้บริการ DNS (เช่น 8.8.8.8 ของ Google) → ถามต่อเป็นทอด ๆ จนได้ IP (ผลลัพธ์ถูก cache ไว้ ครั้งหน้าจึงเร็ว)</li>
+          <li><strong>เชื่อมต่อ</strong> — สร้างเส้นทาง TCP ไปยัง IP นั้น (+ จับมือ TLS ถ้าเป็น https)</li>
+          <li><strong>ส่ง HTTP request</strong> — "ขอหน้าแรกหน่อย"</li>
+          <li><strong>เซิร์ฟเวอร์ตอบ</strong> — ส่ง HTML กลับมาพร้อม status 200</li>
+          <li><strong>เบราว์เซอร์วาดหน้า</strong> — อ่าน HTML → โหลด CSS/JS/รูปเพิ่ม (request ย่อยอีกเพียบ!) → วาดขึ้นจอ</li>
+        </ol>
+
+        <div class="callout info"><span class="c-icon">📌</span><p>ทั้งหมดนี้เกิดใน<strong>เสี้ยววินาที</strong> — DNS lookup ปกติใช้เวลา 20-100ms เท่านั้น เพราะมีระบบ cache หลายชั้น (นี่คือเหตุผลที่เว็บโหลดครั้งแรกช้ากว่าครั้งถัดไป)</p></div>
+
+        <div class="lab" data-mode="js">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 5.1 — จำลองการเดินทางของคำขอ</span>
+            <span class="lab-mode">JS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> กดปุ่ม "พิมพ์ URL แล้วกด Enter" เพื่อจำลองการเดินทาง 5 ขั้นตอน ① อ่านโค้ด async/await + setTimeout ที่จำลองเวลาแต่ละขั้น ② เพิ่มขั้นตอนที่ 6: "โหลดรูป 3 รูป" ต่อท้าย ③ (ท้าทาย) สุ่มให้ DNS lookup บางครั้ง "เจอใน cache" (ข้ามขั้น ใช้เวลา 5ms)</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">const log = document.querySelector("#log");
+const btn = document.querySelector("#go");
+
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function visit(url) {
+  log.innerHTML = "";
+  const step = (text) => {
+    const p = document.createElement("p");
+    p.textContent = text;
+    p.style.cssText = "margin:4px 0;font-family:sans-serif;font-size:14px";
+    log.append(p);
+  };
+
+  step("⌨️ พิมพ์ " + url + " แล้วกด Enter");
+  await wait(500);
+  step("🔎 ถาม DNS: " + url + " คือ IP อะไร? → ได้ 142.250.190.78");
+  await wait(600);
+  step("🤝 เชื่อมต่อ TCP + TLS กับเซิร์ฟเวอร์");
+  await wait(500);
+  // TODO: เพิ่มขั้นตอนส่ง request, เซิร์ฟเวอร์ตอบ, เบราว์เซอร์วาดหน้า
+}
+
+btn.addEventListener("click", () => visit("www.google.com"));
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 5.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-html-src"><h3 style="font-family:sans-serif;margin-top:0">🌐 จำลอง: พิมพ์ URL แล้วเกิดอะไรขึ้น</h3>
+<button id="go" style="padding:8px 18px;background:#0e9384;color:#fff;border:none;border-radius:8px;cursor:pointer">พิมพ์ URL แล้วกด Enter</button>
+<div id="log" style="margin-top:10px"></div></script>
+          <script type="text/plain" class="lab-solution-src">const log = document.querySelector("#log");
+const btn = document.querySelector("#go");
+
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function visit(url) {
+  log.innerHTML = "";
+  const step = (text) => {
+    const p = document.createElement("p");
+    p.textContent = text;
+    p.style.cssText = "margin:4px 0;font-family:sans-serif;font-size:14px";
+    log.append(p);
+  };
+
+  step("⌨️ พิมพ์ " + url + " แล้วกด Enter");
+  await wait(500);
+
+  const cached = Math.random() < 0.5;
+  if (cached) {
+    step("🔎 ถาม DNS: เจอใน cache! (ใช้เวลา 5ms) → 142.250.190.78");
+    await wait(150);
+  } else {
+    step("🔎 ถาม DNS: ไม่มีใน cache ต้องถามต่อเป็นทอด ๆ... → 142.250.190.78");
+    await wait(600);
+  }
+
+  step("🤝 เชื่อมต่อ TCP + TLS กับเซิร์ฟเวอร์");
+  await wait(500);
+  step("📤 ส่ง HTTP request: GET /");
+  await wait(400);
+  step("📥 เซิร์ฟเวอร์ตอบ: 200 OK + ไฟล์ HTML");
+  await wait(500);
+  step("🖼️ โหลดทรัพยากรเพิ่ม: style.css, script.js, รูป 3 รูป");
+  await wait(600);
+  step("🎨 เบราว์เซอร์วาดหน้าขึ้นจอ — เสร็จสิ้น!");
+}
+
+btn.addEventListener("click", () => visit("www.google.com"));</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 5</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "DNS ทำหน้าที่อะไร?",
+              "options": ["เข้ารหัสข้อมูล", "แปลชื่อโดเมนเป็น IP address", "ส่งอีเมล", "ป้องกันไวรัส"],
+              "answer": 1,
+              "explain": "DNS คือสมุดโทรศัพท์ของอินเทอร์เน็ต — แปลชื่อที่คนจำได้เป็นเลขที่เครื่องใช้คุยกัน"
+            },
+            {
+              "q": "ทำไมเข้าเว็บเดิม \"ครั้งที่สอง\" ถึงเร็วกว่าครั้งแรก?",
+              "options": ["เซิร์ฟเวอร์จำหน้าคุณได้", "ผลลัพธ์ DNS และไฟล์บางส่วนถูก cache ไว้ในเครื่อง/เบราว์เซอร์แล้ว", "อินเทอร์เน็ตเร็วขึ้นเอง", "เว็บลดขนาดไฟล์ให้ผู้ใช้เก่า"],
+              "answer": 1,
+              "explain": "ระบบ cache หลายชั้น (DNS, เบราว์เซอร์, CDN) เก็บของที่ใช้บ่อยไว้ใกล้ตัว — ไม่ต้องขอจากเซิร์ฟเวอร์ใหม่ทุกครั้ง"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 6 ================= -->
+      <section class="lesson" id="l6">
+        <div class="lesson-head">
+          <span class="lesson-num">6</span>
+          <h2>URL และการทำงานของเบราว์เซอร์</h2>
+          <span class="tag">พื้นฐาน</span>
+        </div>
+
+        <h3>กายวิภาคของ URL</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">url</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code>https://www.example.com:443/products/shoes?color=red&size=42#reviews
+└─┬─┘   └──────┬──────┘└┬┘└──────┬──────┘└────────┬────────┘└─┬─┘
+protocol    domain    port      path            query       fragment
+(วิธีคุย)   (ชื่อเว็บ) (ประตู)  (เส้นทางในเว็บ)  (ตัวกรอง)   (จุดในหน้า)</code></pre>
+        </div>
+        <ul>
+          <li><strong>protocol</strong> — <code>https</code> (เข้ารหัส) / <code>http</code> (ไม่เข้ารหัส)</li>
+          <li><strong>query</strong> — เริ่มด้วย <code>?</code> คั่นคู่ <code>ชื่อ=ค่า</code> ด้วย <code>&amp;</code> ใช้ส่งตัวกรอง/คำค้น</li>
+          <li><strong>fragment</strong> — <code>#ชื่อid</code> กระโดดไปจุดที่มี id นั้นในหน้า (ลิงก์ "กลับขึ้นบน" ก็ใช้สิ่งนี้)</li>
+        </ul>
+
+        <h3>เบราว์เซอร์วาดหน้าเว็บอย่างไร</h3>
+        <p>เมื่อได้ HTML มา เบราว์เซอร์ไม่ได้ "แสดงทันที" แต่ผ่านกระบวนการ:</p>
+        <ol>
+          <li>อ่าน HTML สร้างเป็นต้นไม้ <strong>DOM</strong> (บท JS ที่ 8 คุณสั่งงานต้นไม้นี้แหละ!)</li>
+          <li>โหลด CSS มาสร้าง <strong>CSSOM</strong> แล้วรวมกับ DOM เป็น <strong>render tree</strong></li>
+          <li><strong>Layout</strong> — คำนวณว่าแต่ละ element อยู่ตรงไหน ขนาดเท่าไร (Box Model ทำงานตรงนี้)</li>
+          <li><strong>Paint</strong> — วาดพิกเซลขึ้นจอจริง</li>
+          <li>โหลด JavaScript แล้วรัน — JS อาจแก้ DOM/CSS ทำให้เบราว์เซอร์ต้อง layout/paint ใหม่</li>
+        </ol>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p>เข้าใจกระบวนการนี้แล้วจะเห็นภาพว่าทำไม: ① ใส่ CSS ใน <code>&lt;head&gt;</code> (ให้รู้สไตล์ก่อนวาด) ② ใส่ script ท้าย <code>&lt;body&gt;</code> หรือใส่ <code>defer</code> (กัน JS บล็อกการวาดหน้า) — เทคนิคที่เว็บนี้ใช้อยู่พอดี!</p></div>
+
+        <div class="lab" data-mode="js">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 6.1 — เครื่องชำแหละ URL</span>
+            <span class="lab-mode">JS</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ใช้ object <code>URL</code> ของ JavaScript (มีในตัว!) ชำแหละ URL ที่พิมพ์ ① แสดง protocol, hostname, pathname ② วน <code>searchParams</code> แสดง query ทีละคู่ ③ ลองใส่ URL ของตัวเองดู</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false">const input = document.querySelector("#url");
+const out = document.querySelector("#out");
+const btn = document.querySelector("#parse");
+
+function parse() {
+  out.innerHTML = "";
+  try {
+    const u = new URL(input.value);
+
+    // TODO: แสดง u.protocol, u.hostname, u.pathname, u.hash
+    // และวน u.searchParams ด้วย for...of
+
+  } catch (err) {
+    out.textContent = "⚠️ URL ไม่ถูกต้อง: " + err.message;
+  }
+}
+
+btn.addEventListener("click", parse);
+parse();
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 6.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-html-src"><h3 style="font-family:sans-serif;margin-top:0">🔬 ชำแหละ URL</h3>
+<input id="url" value="https://shop.example.com:443/products/shoes?color=red&size=42#reviews" style="width:100%;padding:8px;font-family:monospace;font-size:12px;box-sizing:border-box">
+<button id="parse" style="margin:8px 0;padding:6px 16px;background:#0e9384;color:#fff;border:none;border-radius:8px;cursor:pointer">ชำแหละ!</button>
+<div id="out" style="font-family:monospace;font-size:13px"></div></script>
+          <script type="text/plain" class="lab-solution-src">const input = document.querySelector("#url");
+const out = document.querySelector("#out");
+const btn = document.querySelector("#parse");
+
+function parse() {
+  out.innerHTML = "";
+  try {
+    const u = new URL(input.value);
+
+    const line = (label, value) => {
+      const p = document.createElement("p");
+      p.style.margin = "3px 0";
+      p.innerHTML = "<b>" + label + ":</b> " + value;
+      out.append(p);
+    };
+
+    line("protocol", u.protocol);
+    line("hostname", u.hostname);
+    line("port", u.port || "(ค่าเริ่มต้น)");
+    line("pathname", u.pathname);
+    line("fragment", u.hash || "(ไม่มี)");
+
+    const params = [...u.searchParams];
+    if (params.length) {
+      params.forEach(([key, value]) => line("query → " + key, value));
+    } else {
+      line("query", "(ไม่มี)");
+    }
+  } catch (err) {
+    out.textContent = "⚠️ URL ไม่ถูกต้อง: " + err.message;
+  }
+}
+
+btn.addEventListener("click", parse);
+parse();</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 6</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "ในส่วน <code>?color=red&size=42</code> ของ URL เรียกว่าอะไร?",
+              "options": ["fragment", "query string", "path", "protocol"],
+              "answer": 1,
+              "explain": "query string เริ่มด้วย ? ใช้ส่งพารามิเตอร์ตัวกรอง/คำค้นไปยังเซิร์ฟเวอร์"
+            },
+            {
+              "q": "DOM ที่คุณใช้ <code>document.querySelector()</code> เลือก element คืออะไร?",
+              "options": ["ไฟล์ HTML บนดิสก์", "โครงสร้างต้นไม้ที่เบราว์เซอร์สร้างจาก HTML ในหน่วยความจำ", "เซิร์ฟเวอร์ของเว็บไซต์", "ชื่ออีกอย่างของ CSS"],
+              "answer": 1,
+              "explain": "เบราว์เซอร์แปลง HTML เป็นต้นไม้ object ใน RAM — JavaScript สั่งแก้ไขต้นไม้นี้ได้สด ๆ คือหัวใจของ DOM"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 7 ================= -->
+      <section class="lesson" id="l7">
+        <div class="lesson-head">
+          <span class="lesson-num">7</span>
+          <h2>Hosting, HTTPS และความปลอดภัย</h2>
+          <span class="tag">พื้นฐาน • บทส่งท้าย</span>
+        </div>
+
+        <h3>เว็บไปอยู่บนอินเทอร์เน็ตได้อย่างไร? — Hosting</h3>
+        <p>ไฟล์เว็บจะออนไลน์ได้ต้องไปวางบน<strong>เครื่องเซิร์ฟเวอร์ที่เปิดตลอด 24 ชม.</strong> เรียกว่า hosting:</p>
+        <ul>
+          <li><strong>Static hosting</strong> (GitHub Pages, Netlify, Vercel) — วางไฟล์ HTML/CSS/JS อย่างเดียว <em>ฟรีและง่ายมาก</em> เหมาะกับเว็บนี้! (บทที่ 7 ของหลักสูตร Git จะพาทำจริง)</li>
+          <li><strong>Shared/VPS/Cloud hosting</strong> — เช่าเครื่องรันโปรแกรมเซิร์ฟเวอร์ (Node.js, ฐานข้อมูล) สำหรับเว็บ dynamic</li>
+        </ul>
+
+        <h3>HTTPS — แม่กุญแจที่ขาดไม่ได้</h3>
+        <p><strong>HTTP ธรรมดาส่งข้อมูลเป็นข้อความเปล่า</strong> — ใครดักฟังระหว่างทาง (เช่น WiFi ร้านกาแฟ) ก็อ่านรหัสผ่านคุณได้ <strong>HTTPS</strong> เข้ารหัสข้อมูลด้วย TLS ทำให้ต่อให้ดักได้ก็อ่านไม่ออก</p>
+        <div class="callout warn"><span class="c-icon">⚠️</span><p>กฎเหล็ก: เว็บที่มีฟอร์มกรอกข้อมูล<strong>ต้องใช้ HTTPS เสมอ</strong> — ดูแม่กุญแจ 🔒 ที่แถบที่อยู่ และอย่ากรอกรหัสผ่านบนเว็บที่ขึ้น "Not Secure" เด็ดขาด</p></div>
+
+        <h3>ความปลอดภัยพื้นฐานของนักพัฒนา</h3>
+        <ul>
+          <li>🔑 <strong>รหัสผ่าน</strong> — ยาว ไม่ซ้ำ ใช้ password manager และเปิด 2FA ทุกที่ที่เปิดได้</li>
+          <li>🎣 <strong>Phishing</strong> — เช็กลิงก์/โดเมนก่อนล็อกอินเสมอ (g00gle.com ≠ google.com)</li>
+          <li>🚫 <strong>ห้าม commit ความลับ</strong> — รหัสผ่าน, API key ห้ามอยู่ในโค้ดที่ขึ้น GitHub (หลักสูตร Git จะสอน <code>.gitignore</code>)</li>
+          <li>💉 <strong>อย่าเชื่อข้อมูลผู้ใช้</strong> — ข้อมูลจากฟอร์ม/URL อาจถูกดัดแปลงได้เสมอ (จะเจอเชิงลึกเมื่อเรียน Node.js)</li>
+        </ul>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — บทส่งท้ายหลักสูตร</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "HTTPS ต่างจาก HTTP อย่างไร?",
+              "options": ["เร็วกว่า 10 เท่า", "เข้ารหัสข้อมูลระหว่างทางด้วย TLS กันการดักฟัง", "ใช้กับมือถือเท่านั้น", "ไม่ต้องมีเซิร์ฟเวอร์"],
+              "answer": 1,
+              "explain": "ตัว S = Secure — ข้อมูลถูกเข้ารหัส ต่อให้ดักฟังได้ก็อ่านไม่ออก สำคัญมากกับรหัสผ่านและข้อมูลส่วนตัว"
+            },
+            {
+              "q": "เว็บ static อย่าง LearnWeb เหมาะกับ hosting แบบใดที่สุด?",
+              "options": ["เช่า VPS ราคาแพง", "Static hosting ฟรี เช่น GitHub Pages", "รันบนเครื่องตัวเองอย่างเดียว", "ต้องซื้อเซิร์ฟเวอร์เท่านั้น"],
+              "answer": 1,
+              "explain": "เว็บที่มีแค่ HTML/CSS/JS ใช้ static hosting ฟรีได้เลย — หลักสูตร Git บทที่ 7 จะพาอัปโหลดเว็บนี้ขึ้น GitHub Pages จริง!"
+            }
+          ]
+          </script>
+        </div>
+
+        <div class="callout info"><span class="c-icon">🎉</span><p><strong>จบหลักสูตรคอมพิวเตอร์และอินเทอร์เน็ตแล้ว!</strong> ตอนนี้คุณเข้าใจ "ภาพใหญ่" ตั้งแต่ระดับบิตจนถึง HTTPS — ความเข้าใจนี้จะทำให้ทุกบทเรียนต่อจากนี้มีความหมายขึ้นอีกเยอะ ไปต่อที่ <a href="git-course.html">หลักสูตร Git &amp; GitHub</a> เพื่อเริ่มทำงานแบบมืออาชีพระดับต่อไปกันเลย</p></div>
+      </section>
+
+      <div class="pager">
+        <a href="index.html"><small>← ก่อนหน้า</small><b>หน้าแรก</b></a>
+        <a class="next" href="git-course.html"><small>บทเรียนถัดไป →</small><b>Git &amp; GitHub — เครื่องมือมืออาชีพ</b></a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© <span id="year">2569</span> LearnWeb — <span class="credit"><span class="credit-label">สร้างจาก AI โดย</span><a class="gh-badge" href="https://github.com/WichayaR" target="_blank" rel="noopener" aria-label="GitHub ของ WichayaR"><svg class="gh-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>WichayaR</a></span></span>
+        <span><a href="git-course.html">ไปหลักสูตร Git &amp; GitHub →</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="to-top" aria-label="กลับขึ้นด้านบน">↑</button>
+
+  <script src="js/main.js"></script>
+  <script src="js/playground.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>

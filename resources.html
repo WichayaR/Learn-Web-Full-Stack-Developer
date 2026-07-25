@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แหล่งเรียนรู้ต่อ — LearnWeb เรียนเขียนเว็บภาษาไทย</title>
+  <meta name="description" content="รวมแหล่งเรียนเขียนเว็บที่ดีที่สุด: MDN, freeCodeCamp, javascript.info ช่องภาษาไทย และเครื่องมือที่นักพัฒนาใช้จริง">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem('learnweb-theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+</head>
+<body class="t-home" data-page="resources">
+
+  <div id="read-progress"></div>
+
+  <nav class="navbar">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>LearnWeb<small>HTML • CSS • JS</small></span>
+      </a>
+            <div class="nav-actions">
+        <a class="nav-cta" href="html-course.html">🚀 เริ่มเรียน</a>
+
+        <button id="theme-toggle" class="theme-switch" role="switch" aria-checked="false" aria-label="สลับโหมดสว่าง/มืด">
+          <span class="ts-track">
+            <span class="ts-knob">
+              <svg class="ts-k-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22"/><line x1="4.9" y1="4.9" x2="6.7" y2="6.7"/><line x1="17.3" y1="17.3" x2="19.1" y2="19.1"/><line x1="2" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22" y2="12"/><line x1="4.9" y1="19.1" x2="6.7" y2="17.3"/><line x1="17.3" y1="6.7" x2="19.1" y2="4.9"/></g></svg>
+              <svg class="ts-k-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            </span>
+          </span>
+        </button>
+        <button id="menu-toggle" class="icon-btn" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <span class="crumb">🏠 <a href="index.html">หน้าแรก</a> → แหล่งเรียนรู้</span>
+      <h1><span class="logo-badge">📚</span> เรียนต่อให้สุดทาง</h1>
+      <p class="desc">เรียนจบจากเว็บนี้คือ "จุดเริ่มต้น" ที่ดี — หน้า นี้รวบรวมแหล่งเรียนรู้ที่ดีที่สุดที่นักพัฒนาเว็บทั่วโลกใช้จริง คัดมาให้แล้วพร้อมคำแนะนำว่าตัวไหนเหมาะกับช่วงไหน</p>
+    </div>
+  </header>
+
+  <div class="container" style="padding: 2.5rem 0 4rem; max-width: 980px;">
+
+    <div class="callout tip reveal">
+      <span class="c-icon">🗺️</span>
+      <p><strong>ลำดับที่แนะนำ:</strong> ① เรียน 3 หลักสูตร + ทำโปรเจกต์ในเว็บนี้ให้ครบ → ② ฝึกโจทย์ที่ freeCodeCamp / Frontend Mentor → ③ ใช้ MDN เป็นพจนานุกรมเปิดดูทุกครั้งที่สงสัย → ④ สร้างโปรเจกต์ของตัวเองแล้วขึ้น GitHub Pages</p>
+    </div>
+
+    <!-- ===== หมวด 1: อ้างอิง ===== -->
+    <section class="res-section reveal" style="--track-c: var(--css)">
+      <h2><span class="res-dot"></span>📖 เอกสารอ้างอิง — เปิดดูได้ตลอดชีวิต</h2>
+      <div class="res-grid">
+        <a class="res-card" href="https://developer.mozilla.org/th/" target="_blank" rel="noopener">
+          <span class="res-name">MDN Web Docs <span class="ext">↗</span></span>
+          <p>คัมภีร์อันดับ 1 ของนักพัฒนาเว็บ ครบทุกแท็ก HTML, ทุก property ของ CSS, ทุกฟีเจอร์ของ JS — มีบางส่วนแปลไทยแล้ว</p>
+          <span class="res-badges"><span class="res-badge">EN + บางส่วน TH</span><span class="res-badge free">ฟรี</span></span>
+        </a>
+        <a class="res-card" href="https://www.w3schools.com/" target="_blank" rel="noopener">
+          <span class="res-name">W3Schools <span class="ext">↗</span></span>
+          <p>อธิบายสั้น กระชับ มีปุ่ม "Try it Yourself" ให้ทดลองทุกหัวข้อ เหมาะกับเปิดดูตัวอย่างเร็ว ๆ ตอนลืมไวยากรณ์</p>
+          <span class="res-badges"><span class="res-badge">EN</span><span class="res-badge free">ฟรี</span></span>
+        </a>
+        <a class="res-card" href="https://javascript.info/" target="_blank" rel="noopener">
+          <span class="res-name">javascript.info <span class="ext">↗</span></span>
+          <p>คอร์ส JavaScript ออนไลน์ที่ละเอียดและลึกที่สุด อ่านตั้งแต่บทแรกถึงบทสุดท้ายได้เหมือนหนังสือหนึ่งเล่ม มีฉบับแปลไทย</p>
+          <span class="res-badges"><span class="res-badge">EN + TH</span><span class="res-badge free">ฟรี</span></span>
+        </a>
+        <a class="res-card" href="https://css-tricks.com/" target="_blank" rel="noopener">
+          <span class="res-name">CSS-Tricks <span class="ext">↗</span></span>
+          <p>บทความ CSS เชิงลึกที่โด่งดังที่สุด — ไกด์ Flexbox และ Grid ของที่นี่คือตำนานที่นักพัฒนาเกือบทุกคนเคยอ่าน</p>
+          <span class="res-badges"><span class="res-badge">EN</span><span class="res-badge free">ฟรี</span></span>
+        </a>
+        <a class="res-card" href="https://web.dev/learn/" target="_blank" rel="noopener">
+          <span class="res-name">web.dev Learn <span class="ext">↗</span></span>
+          <p>คอร์สจากทีม Google สอน HTML, CSS, การทำเว็บเร็ว และการเข้าถึง (a11y) แบบทันสมัย พร้อมแบบฝึกหัดในตัว</p>
+          <span class="res-badges"><span class="res-badge">EN</span><span class="res-badge free">ฟรี</span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== หมวด 2: ฝึกฝน ===== -->
+    <section class="res-section reveal" style="--track-c: var(--js)">
+      <h2><span class="res-dot"></span>🏋️ ฝึกฝีมือ — ยิ่งทำยิ่งเก่ง</h2>
+      <div class="res-grid">
+        <a class="res-card" href="https://www.freecodecamp.org/learn/" target="_blank" rel="noopener">
+          <span class="res-name">freeCodeCamp <span class="ext">↗</span></span>
+          <p>คอร์สฟรีพร้อมใบประกาศ เรียนไปทำโจทย์ไปในตัว — เส้นทาง Responsive Web Design คือขั้นต่อไปที่สมบูรณ์แบบหลังจบเว็บนี้</p>
+          <span class="res-badges"><span class="res-badge">EN</span><span class="res-badge free">ฟรี 100%</span></span>
+        </a>
+        <a class="res-card" href="https://www.frontendmentor.io/" target="_blank" rel="noopener">
+          <span class="res-name">Frontend Mentor <span class="ext">↗</span></span>
+          <p>แจกดีไซน์จริง (Figma/รูป) ให้คุณสร้างเว็บให้เหมือน — ฝึกสายตางานดีไซน์และได้ชิ้นงานใส่พอร์ตโฟลิโอไปในตัว</p>
+          <span class="res-badges"><span class="res-badge">EN</span><span class="res-badge free">โจทย์ฟรีจำนวนมาก</span></span>
+        </a>
+        <a class="res-card" href="https://www.codewars.com/" target="_blank" rel="noopener">
+          <span class="res-name">Codewars <span class="ext">↗</span></span>
+          <p>โจทย์ JavaScript แบบเกม มีระดับสายขาวถึงสายดำ — ฝึกตรรกะการแก้ปัญหาและได้เห็นวิธีคิดของคนอื่นหลังทำเสร็จ</p>
+          <span class="res-badges"><span class="res-badge">EN</span><span class="res-badge free">ฟรี</span></span>
+        </a>
+        <a class="res-card" href="https://codepen.io/" target="_blank" rel="noopener">
+          <span class="res-name">CodePen <span class="ext">↗</span></span>
+          <p>สนามทดลอง HTML/CSS/JS ออนไลน์ — เขียนปุ๊บเห็นผลปั๊บ แชร์ลิงก์ให้เพื่อนดูได้ และดูงานของคนอื่นเป็นแรงบันดาลใจ</p>
+          <span class="res-badges"><span class="res-badge">EN</span><span class="res-badge free">ฟรี</span></span>
+        </a>
+        <a class="res-card" href="https://cssbattle.dev/" target="_blank" rel="noopener">
+          <span class="res-name">CSS Battle <span class="ext">↗</span></span>
+          <p>เกมแข่งเขียน CSS ให้ได้ภาพเหมือนด้วยโค้ดสั้นที่สุด — สนุกมากและทำให้เข้าใจ CSS ลึกขึ้นแบบไม่รู้ตัว</p>
+          <span class="res-badges"><span class="res-badge">EN</span><span class="res-badge free">ฟรี</span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== หมวด 3: ภาษาไทย ===== -->
+    <section class="res-section reveal" style="--track-c: var(--html)">
+      <h2><span class="res-dot"></span>🇹🇭 คอนเทนต์ภาษาไทย</h2>
+      <div class="res-grid">
+        <a class="res-card" href="https://www.youtube.com/@KongRuksiamTutorial" target="_blank" rel="noopener">
+          <span class="res-name">Kong Ruksiam <span class="ext">↗</span></span>
+          <p>ช่อง YouTube สอนเขียนเว็บภาษาไทยที่ครบที่สุดช่องหนึ่ง — มีคอร์ส HTML/CSS/JS ยาวหลายสิบชั่วโมง ดูฟรีทุกคลิป</p>
+          <span class="res-badges"><span class="res-badge th">ไทย</span><span class="res-badge free">ฟรี</span></span>
+        </a>
+        <a class="res-card" href="https://www.borntodev.com/" target="_blank" rel="noopener">
+          <span class="res-name">BorntoDev <span class="ext">↗</span></span>
+          <p>บทความและคอร์สเขียนโปรแกรมภาษาไทยหลากหลาย มีทั้งแบบฟรีและพรีเมียม เหมาะกับคนชอบอ่านประกอบคลิป</p>
+          <span class="res-badges"><span class="res-badge th">ไทย</span><span class="res-badge free">มีเนื้อหาฟรี</span></span>
+        </a>
+        <a class="res-card" href="https://th.javascript.info/" target="_blank" rel="noopener">
+          <span class="res-name">javascript.info ฉบับไทย <span class="ext">↗</span></span>
+          <p>คัมภีร์ JavaScript ฉบับแปลภาษาไทยทั้งเล่ม — อ่านทบทวนบทที่ 10-13 ของเว็บนี้ต่อแบบเจาะลึกได้ทุกหัวข้อ</p>
+          <span class="res-badges"><span class="res-badge th">ไทย</span><span class="res-badge free">ฟรี</span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== หมวด 4: เครื่องมือ ===== -->
+    <section class="res-section reveal" style="--track-c: #0e9384">
+      <h2><span class="res-dot"></span>🛠️ เครื่องมือที่นักพัฒนาใช้จริง</h2>
+      <div class="res-grid">
+        <a class="res-card" href="https://code.visualstudio.com/" target="_blank" rel="noopener">
+          <span class="res-name">Visual Studio Code <span class="ext">↗</span></span>
+          <p>โปรแกรมเขียนโค้ดยอดนิยมอันดับ 1 ของโลก — ฟรี เบา ส่วนขยายเยอะ กด F12 ดูเว็บนี้แล้วอยากเขียนโค้ดเองเมื่อไร เริ่มที่นี่</p>
+          <span class="res-badges"><span class="res-badge">EN</span><span class="res-badge free">ฟรี</span></span>
+        </a>
+        <a class="res-card" href="https://developer.chrome.com/docs/devtools/" target="_blank" rel="noopener">
+          <span class="res-name">Chrome DevTools <span class="ext">↗</span></span>
+          <p>เครื่องมือ F12 ที่คุณใช้ debug มาตลอดในคอร์สนี้ — อ่านคู่มือทางการเพื่อใช้ให้คุ้ม: ตรวจ CSS, จับ network, วัดประสิทธิภาพ</p>
+          <span class="res-badges"><span class="res-badge">EN</span><span class="res-badge free">ฟรี</span></span>
+        </a>
+        <a class="res-card" href="https://fonts.google.com/" target="_blank" rel="noopener">
+          <span class="res-name">Google Fonts <span class="ext">↗</span></span>
+          <p>ฟอนต์ฟรีคุณภาพสูงหลายร้อยแบบ รวมถึงฟอนต์ไทยสวย ๆ อย่าง Prompt, Sarabun, Kanit ที่เว็บนี้ใช้อยู่</p>
+          <span class="res-badges"><span class="res-badge">EN</span><span class="res-badge free">ฟรี</span></span>
+        </a>
+        <a class="res-card" href="https://caniuse.com/" target="_blank" rel="noopener">
+          <span class="res-name">Can I Use <span class="ext">↗</span></span>
+          <p>เช็คว่าฟีเจอร์ CSS/JS ที่อยากใช้ เบราว์เซอร์แต่ละตัวรองรับหรือยัง — คำถาม "ใช้ flex ได้ไหม" จบที่เว็บนี้</p>
+          <span class="res-badges"><span class="res-badge">EN</span><span class="res-badge free">ฟรี</span></span>
+        </a>
+        <a class="res-card" href="https://pages.github.com/" target="_blank" rel="noopener">
+          <span class="res-name">GitHub Pages <span class="ext">↗</span></span>
+          <p>โฮสต์เว็บฟรีจาก GitHub — เรียนจบแล้วเอาโปรเจกต์ขึ้นที่นี่ ได้ลิงก์จริงส่งให้เพื่อนดู และเป็นการฝึกใช้ Git ไปด้วย</p>
+          <span class="res-badges"><span class="res-badge">EN</span><span class="res-badge free">ฟรี</span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== หมวด 5: Modern & AI Stack ===== -->
+    <section class="res-section reveal" style="--track-c: var(--ai)">
+      <h2><span class="res-dot"></span>🚀 Modern &amp; AI Stack — เรียนต่อจาก 5 คอร์สใหม่</h2>
+      <div class="res-grid">
+        <a class="res-card" href="https://www.typescriptlang.org/docs/handbook/" target="_blank" rel="noopener">
+          <span class="res-name">TypeScript Handbook <span class="ext">↗</span></span>
+          <p>คู่มือทางการของ TypeScript — อ่านต่อจากบท 1-6 ของเว็บนี้แบบเจาะลึกทุกฟีเจอร์ ตั้งแต่ Basic Types ถึง Utility Types และ Declaration Files</p>
+          <span class="res-badges"><span class="res-badge">EN</span><span class="res-badge free">ฟรี</span></span>
+        </a>
+        <a class="res-card" href="https://nextjs.org/docs" target="_blank" rel="noopener">
+          <span class="res-name">Next.js Docs <span class="ext">↗</span></span>
+          <p>เอกสารทางการที่อัปเดตตาม App Router — คู่มือ Server/Client Components, data fetching และ deployment ที่ครบและทันสมัยที่สุด</p>
+          <span class="res-badges"><span class="res-badge">EN</span><span class="res-badge free">ฟรี</span></span>
+        </a>
+        <a class="res-card" href="https://tailwindcss.com/docs" target="_blank" rel="noopener">
+          <span class="res-name">Tailwind CSS Docs <span class="ext">↗</span></span>
+          <p>เอกสาร utility class ทุกตัวพร้อมตัวอย่าง — เปิดคู่กับการทำ Lab ของเว็บนี้ จะจำ class ได้เร็วและเห็นภาพการจัด layout ชัดขึ้นมาก</p>
+          <span class="res-badges"><span class="res-badge">EN</span><span class="res-badge free">ฟรี</span></span>
+        </a>
+        <a class="res-card" href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener">
+          <span class="res-name">OWASP Top 10 <span class="ext">↗</span></span>
+          <p>รายการช่องโหว่เว็บที่พบบ่อยที่สุด 10 อันดับ — อ่านคู่กับบท Auth &amp; Security จะเห็นว่า XSS/CSRF/Injection ที่เรียนไปอยู่ใน "ของจริง" อย่างไร</p>
+          <span class="res-badges"><span class="res-badge">EN</span><span class="res-badge free">ฟรี</span></span>
+        </a>
+        <a class="res-card" href="https://ai.google.dev/gemini-api/docs" target="_blank" rel="noopener">
+          <span class="res-name">Gemini API Docs <span class="ext">↗</span></span>
+          <p>คู่มือต่อ LLM ของ Google — ดูโครงสร้าง request, streaming และ function calling ที่ตรงกับบท 3-6 ของเว็บนี้ พร้อมตัวอย่างโค้ด JS</p>
+          <span class="res-badges"><span class="res-badge">EN</span><span class="res-badge free">มีฟรีเทียร์</span></span>
+        </a>
+        <a class="res-card" href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">
+          <span class="res-name">Model Context Protocol <span class="ext">↗</span></span>
+          <p>สเปกมาตรฐานที่ให้ AI เรียก tools/DB ได้ — อ่านต่อจากบท 6 ของเว็บนี้เพื่อเข้าใจ protocol จริงเบื้องหลัง simulator ที่คุณลองเล่น</p>
+          <span class="res-badges"><span class="res-badge">EN</span><span class="res-badge free">ฟรี</span></span>
+        </a>
+      </div>
+    </section>
+
+    <div class="cta-banner reveal">
+      <div>
+        <h3>พร้อมวัดระดับก่อนออกไปลุยโลกจริงหรือยัง?</h3>
+        <p>ทำแบบทดสอบ 80 ข้อให้ครบ 8 วิชา — ได้ 90% ขึ้นไปเมื่อไร ไปต่อได้สบายมาก</p>
+      </div>
+      <a class="btn btn-primary" href="assessment.html">ไปทำแบบทดสอบ →</a>
+    </div>
+
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© <span id="year">2569</span> LearnWeb — <span class="credit"><span class="credit-label">สร้างจาก AI โดย</span><a class="gh-badge" href="https://github.com/WichayaR" target="_blank" rel="noopener" aria-label="GitHub ของ WichayaR"><svg class="gh-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>WichayaR</a></span></span>
+        <span><a href="projects.html">← กลับไปทำโปรเจกต์</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="to-top" aria-label="กลับขึ้นด้านบน">↑</button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>หลักสูตร HTML — LearnWeb เรียนเขียนเว็บภาษาไทย</title>
+  <meta name="description" content="เรียน HTML ภาษาไทย 8 บท ตั้งแต่โครงสร้างเอกสารจนถึง Semantic HTML พร้อม Lab ลงมือทำจริง">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem('learnweb-theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+</head>
+<body class="t-html" data-page="html">
+
+  <div id="read-progress"></div>
+
+  <nav class="navbar">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>LearnWeb<small>HTML • CSS • JS</small></span>
+      </a>
+            <div class="nav-actions">
+        <a class="nav-cta" href="html-course.html">🚀 เริ่มเรียน</a>
+
+        <button id="theme-toggle" class="theme-switch" role="switch" aria-checked="false" aria-label="สลับโหมดสว่าง/มืด">
+          <span class="ts-track">
+            <span class="ts-knob">
+              <svg class="ts-k-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22"/><line x1="4.9" y1="4.9" x2="6.7" y2="6.7"/><line x1="17.3" y1="17.3" x2="19.1" y2="19.1"/><line x1="2" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22" y2="12"/><line x1="4.9" y1="19.1" x2="6.7" y2="17.3"/><line x1="17.3" y1="6.7" x2="19.1" y2="4.9"/></g></svg>
+              <svg class="ts-k-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            </span>
+          </span>
+        </button>
+        <button id="menu-toggle" class="icon-btn" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <span class="crumb">🏠 <a href="index.html">หน้าแรก</a> → หลักสูตร HTML</span>
+      <h1><span class="logo-badge">&lt;HTML&gt;</span> โครงสร้างของหน้าเว็บ</h1>
+      <p class="desc">HTML คือภาษามาร์กอัปที่ใช้กำหนด "โครงสร้างและเนื้อหา" ของทุกหน้าเว็บที่คุณเคยเปิดดู — เรียน 10 บทนี้จบ คุณจะเขียนโครงเว็บได้ทุกแบบ เข้าถึงได้ทุกคน และพร้อมให้เสิร์ชเจอ</p>
+    </div>
+  </header>
+
+  <div class="container course-layout">
+
+    <!-- สารบัญ -->
+    <aside class="toc">
+      <div class="toc-title">สารบัญ (10 บท)</div>
+      <ul>
+        <li><a href="#l1"><span class="n">01</span> รู้จัก HTML และโครงสร้างเอกสาร</a></li>
+        <li><a href="#l2"><span class="n">02</span> แท็ก องค์ประกอบ แอตทริบิวต์</a></li>
+        <li><a href="#l3"><span class="n">03</span> การจัดรูปแบบข้อความ</a></li>
+        <li><a href="#l4"><span class="n">04</span> ลิสต์และลิงก์</a></li>
+        <li><a href="#l5"><span class="n">05</span> รูปภาพและสื่อ</a></li>
+        <li><a href="#l6"><span class="n">06</span> ตาราง</a></li>
+        <li><a href="#l7"><span class="n">07</span> ฟอร์ม</a></li>
+        <li><a href="#l8"><span class="n">08</span> Semantic HTML</a></li>
+        <li><a href="#l9"><span class="n">09</span> Accessibility (a11y)</a></li>
+        <li><a href="#l10"><span class="n">10</span> SEO, meta และ entities</a></li>
+      </ul>
+    </aside>
+
+    <!-- บทเรียน -->
+    <main>
+
+      <!-- ================= บทที่ 1 ================= -->
+      <section class="lesson" id="l1">
+        <div class="lesson-head">
+          <span class="lesson-num">1</span>
+          <h2>รู้จัก HTML และโครงสร้างเอกสาร</h2>
+          <span class="tag">พื้นฐานมาก</span>
+        </div>
+
+        <p><strong>HTML</strong> ย่อมาจาก <em>HyperText Markup Language</em> มันไม่ใช่ภาษาโปรแกรม (ไม่มีตรรกะคำนวณ) แต่เป็นภาษาที่บอกเบราว์เซอร์ว่า "ตรงนี้เป็นหัวข้อ ตรงนี้เป็นย่อหน้า ตรงนี้เป็นรูป" — เปรียบเหมือน<strong>พิมพ์เขียวของบ้าน</strong> ที่บอกว่าตรงไหนคือห้องนอน ห้องครัว ประตู หน้าต่าง ส่วน CSS คือการทาสีตกแต่ง และ JavaScript คือระบบไฟฟ้าที่ทำให้บ้านทำงานได้</p>
+
+        <h3>โครงสร้างพื้นฐานที่ทุกหน้าต้องมี</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">html</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="html">&lt;!DOCTYPE html&gt;
+&lt;html lang="th"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;หน้าเว็บของฉัน&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;สวัสดีชาวโลก&lt;/h1&gt;
+    &lt;p&gt;ย่อหน้าแรกของฉัน&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+
+        <ul>
+          <li><code>&lt;!DOCTYPE html&gt;</code> — ประกาศว่าเอกสารนี้เป็น HTML5 (ต้องมีบรรทัดแรกเสมอ)</li>
+          <li><code>&lt;html&gt;</code> — ครอบเนื้อหาทั้งหน้า <code>lang="th"</code> บอกว่าเป็นภาษาไทย</li>
+          <li><code>&lt;head&gt;</code> — ข้อมูลตั้งค่าที่<strong>ไม่แสดงผล</strong> เช่น ชื่อแท็บ, encoding</li>
+          <li><code>&lt;meta charset="UTF-8"&gt;</code> — สำคัญมาก! ถ้าไม่มีนี้ภาษาไทยอาจกลายเป็นต่างดาว</li>
+          <li><code>&lt;body&gt;</code> — ทุกอย่างที่ผู้ใช้เห็นอยู่ข้างในนี้</li>
+        </ul>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p><strong>วิธีลองด้วยตัวเอง:</strong> เปิด Notepad พิมพ์โค้ดข้างบน บันทึกเป็นไฟล์ <code>index.html</code> (เลือก Save as type เป็น All Files) แล้วดับเบิลคลิกเปิดด้วยเบราว์เซอร์ได้เลย</p></div>
+
+        <div class="lab" data-mode="html">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 1.1 — หน้าเว็บแรกของฉัน</span>
+            <span class="lab-mode">HTML</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① เปลี่ยนข้อความใน <code>&lt;h1&gt;</code> เป็นชื่อของคุณ ② เพิ่ม <code>&lt;p&gt;</code> อีกย่อหน้าแนะนำตัว ③ เปลี่ยน <code>&lt;title&gt;</code> เป็นชื่อหน้าตามใจชอบ แล้วดูผลที่แถบด้านบนของตัวอย่าง</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false"><!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8">
+    <title>หน้าเว็บของฉัน</title>
+  </head>
+  <body>
+    <h1>สวัสดีชาวโลก</h1>
+    <p>ย่อหน้าแรกของฉัน</p>
+  </body>
+</html></textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 1.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <p class="lab-hint">💡 พิมพ์ปุ๊บผลลัพธ์รันให้ปั๊บ (หน่วงนิดเดียว) หรือจะกดปุ่ม ▶ รันเองก็ได้</p>
+          <script type="text/plain" class="lab-solution-src"><!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8">
+    <title>เว็บของสมชาย</title>
+  </head>
+  <body>
+    <h1>สวัสดี ผมชื่อสมชาย</h1>
+    <p>ผมกำลังเรียนเขียนเว็บเป็นครั้งแรก ตื่นเต้นมาก!</p>
+    <p>งานอดิเรกของผมคือเล่นเกมและดูหนัง</p>
+  </body>
+</html></script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 1</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "เนื้อหาที่ผู้ใช้ \"มองเห็น\" บนหน้าเว็บ ต้องวางไว้ในส่วนใด?",
+              "options": ["&lt;head&gt;", "&lt;body&gt;", "&lt;title&gt;", "&lt;meta&gt;"],
+              "answer": 1,
+              "explain": "<head> เก็บข้อมูลตั้งค่าที่ไม่แสดงผล ส่วน <body> คือทุกสิ่งที่ผู้ใช้เห็น"
+            },
+            {
+              "q": "ถ้าเปิดไฟล์ HTML แล้วภาษาไทยกลายเป็นตัวประหลาด น่าจะลืมแท็กใด?",
+              "options": ["<code>&lt;meta charset=\"UTF-8\"&gt;</code>", "<code>&lt;title&gt;</code>", "<code>&lt;h1&gt;</code>", "<code>&lt;!DOCTYPE html&gt;</code>"],
+              "answer": 0,
+              "explain": "charset UTF-8 บอกเบราว์เซอร์ว่าจะถอดรหัสตัวอักษรแบบใด ถ้าขาดไปภาษาไทยอาจเพี้ยน"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 2 ================= -->
+      <section class="lesson" id="l2">
+        <div class="lesson-head">
+          <span class="lesson-num">2</span>
+          <h2>แท็ก องค์ประกอบ และแอตทริบิวต์</h2>
+          <span class="tag">พื้นฐานมาก</span>
+        </div>
+
+        <p>HTML ทำงานด้วย <strong>แท็ก (tag)</strong> ซึ่งส่วนใหญ่มาเป็นคู่: แท็กเปิด <code>&lt;p&gt;</code> และแท็กปิด <code>&lt;/p&gt;</code> (มี slash) ทั้งชุดรวมกันเรียกว่า <strong>องค์ประกอบ (element)</strong></p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">html</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="html">&lt;!-- โครงสร้าง: แท็กเปิด + เนื้อหา + แท็กปิด --&gt;
+&lt;p&gt;นี่คือหนึ่งองค์ประกอบย่อหน้า&lt;/p&gt;
+
+&lt;!-- ซ้อนกันได้ แต่ต้องปิดให้ถูกลำดับ --&gt;
+&lt;p&gt;ฉันมี &lt;strong&gt;ตัวหนา&lt;/strong&gt; อยู่ข้างใน&lt;/p&gt;
+
+&lt;!-- แท็กเดี่ยว (ไม่มีเนื้อหา) ไม่ต้องมีแท็กปิด --&gt;
+&lt;br&gt;   ขึ้นบรรทัดใหม่
+&lt;hr&gt;   เส้นคั่นแนวนอน</code></pre>
+        </div>
+
+        <h3>หัวข้อด้วย h1 – h6</h3>
+        <p><code>&lt;h1&gt;</code> ใหญ่สุดใช้ครั้งเดียวต่อหน้า ไล่ระดับลงไปจนถึง <code>&lt;h6&gt;</code> ที่เล็กสุด — ใช้ตามลำดับขั้นเหมือนสารบัญหนังสือ อย่าข้ามจาก h1 ไป h4</p>
+
+        <h3>แอตทริบิวต์ (Attribute)</h3>
+        <p>แอตทริบิวต์คือ "ข้อมูลเพิ่มเติม" ของแท็ก เขียนในแท็กเปิดเสมอ รูปแบบคือ <code>ชื่อ="ค่า"</code></p>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">html</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="html">&lt;p title="เอาเมาส์มาชี้ดูสิ"&gt;ย่อหน้านี้มีคำอธิบายซ่อนอยู่&lt;/p&gt;
+&lt;p id="intro" class="highlight"&gt;ย่อหน้านี้มีป้ายชื่อไว้ให้ CSS/JS มาเลือกได้&lt;/p&gt;</code></pre>
+        </div>
+        <ul>
+          <li><code>title</code> — ข้อความลอยเมื่อชี้เมาส์</li>
+          <li><code>id</code> — ชื่อเฉพาะตัว ใช้ซ้ำในหน้าไม่ได้ (เหมือนเลขบัตรประชาชน)</li>
+          <li><code>class</code> — ป้ายชื่อที่ใช้ซ้ำได้หลาย element (เหมือนยี่ห้อเสื้อ)</li>
+        </ul>
+
+        <div class="callout warn"><span class="c-icon">⚠️</span><p><strong>ข้อผิดพลาดยอดฮิต:</strong> ① ลืมแท็กปิด ② ปิดแท็กคร่อมกันผิดลำดับ เช่น <code>&lt;p&gt;&lt;strong&gt;...&lt;/p&gt;&lt;/strong&gt;</code> ที่ถูกคือ <code>&lt;p&gt;&lt;strong&gt;...&lt;/strong&gt;&lt;/p&gt;</code> ③ พิมพ์ชื่อแอตทริบิวต์ผิด เช่น <code>targer</code> แทน <code>target</code></p></div>
+
+        <div class="lab" data-mode="html">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 2.1 — ประวัติย่อของฉัน</span>
+            <span class="lab-mode">HTML</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① ใส่ <code>&lt;h2&gt;</code> หัวข้อย่อย 2 หัวข้อ เช่น "การศึกษา" และ "งานอดิเรก" ② คั่นแต่ละส่วนด้วย <code>&lt;hr&gt;</code> ③ ใส่แอตทริบิวต์ <code>title</code> ให้ย่อหน้าใดก็ได้ แล้วเอาเมาส์ชี้ดูผล</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false"><h1>ประวัติย่อของฉัน</h1>
+<p>ฉันชื่อ ....... กำลังเรียนเขียนเว็บ</p>
+
+<!-- เพิ่ม h2, p, hr ต่อตรงนี้ -->
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 2.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-solution-src"><h1>ประวัติย่อของฉัน</h1>
+<p title="ความจริงฉันชอบแมวมากกว่า">ฉันชื่อสมหญิง ชอบสุนัข</p>
+
+<h2>การศึกษา</h2>
+<p>จบมัธยมจากโรงเรียนประจำจังหวัด</p>
+<hr>
+
+<h2>งานอดิเรก</h2>
+<p>วาดรูป อ่านการ์ตูน และเขียนบล็อก</p>
+<hr></script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 2</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "ข้อใดเขียนซ้อนแท็กได้ \"ถูกต้อง\"?",
+              "options": ["<code>&lt;p&gt;&lt;em&gt;ข้อความ&lt;/p&gt;&lt;/em&gt;</code>", "<code>&lt;p&gt;&lt;em&gt;ข้อความ&lt;/em&gt;&lt;/p&gt;</code>", "<code>&lt;p&gt;&lt;em&gt;ข้อความ</code>", "<code>&lt;em&gt;&lt;p&gt;ข้อความ&lt;/em&gt;&lt;/p&gt;</code>"],
+              "answer": 1,
+              "explain": "แท็กที่เปิดทีหลังต้องปิดก่อน (เข้าก่อน-ออกหลัง) เหมือนกล่องที่ซ้อนกัน"
+            },
+            {
+              "q": "id ต่างจาก class อย่างไร?",
+              "options": ["id ใช้ซ้ำได้หลาย element", "class ใช้ได้ครั้งเดียวต่อหน้า", "id ต้องไม่ซ้ำในหน้า ส่วน class ใช้ซ้ำได้", "ไม่ต่างกัน ใช้แทนกันได้"],
+              "answer": 2,
+              "explain": "id เหมือนเลขบัตรประชาชน (หนึ่งเดียวในหน้า) ส่วน class เหมือนป้ายหมวดหมู่ที่ใช้ซ้ำได้"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 3 ================= -->
+      <section class="lesson" id="l3">
+        <div class="lesson-head">
+          <span class="lesson-num">3</span>
+          <h2>การจัดรูปแบบข้อความ</h2>
+          <span class="tag">พื้นฐาน</span>
+        </div>
+
+        <p>HTML มีแท็กจัดรูปแบบข้อความที่ "บอกความหมาย" ไปด้วย ไม่ใช่แค่ทำให้ดูต่าง — หลักการนี้เรียกว่า <strong>semantic</strong> ซึ่งดีต่อ SEO และโปรแกรมอ่านหน้าจอของผู้พิการทางสายตา</p>
+
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th>แท็ก</th><th>ผลที่เห็น</th><th>ความหมาย</th></tr></thead>
+          <tbody>
+            <tr><td><code>&lt;strong&gt;</code></td><td><strong>ตัวหนา</strong></td><td>สำคัญมาก</td></tr>
+            <tr><td><code>&lt;em&gt;</code></td><td><em>ตัวเอียง</em></td><td>เน้นน้ำเสียง</td></tr>
+            <tr><td><code>&lt;mark&gt;</code></td><td>ปากกาเน้นข้อความ</td><td>จุดที่อยากดึงความสนใจ</td></tr>
+            <tr><td><code>&lt;del&gt;</code> / <code>&lt;ins&gt;</code></td><td><del>ขีดฆ่า</del> / <ins>ขีดเส้นใต้</ins></td><td>ลบออก / เพิ่มใหม่</td></tr>
+            <tr><td><code>&lt;sub&gt;</code> / <code>&lt;sup&gt;</code></td><td>H<sub>2</sub>O / x<sup>2</sup></td><td>ตัวห้อย / ตัวยก</td></tr>
+            <tr><td><code>&lt;code&gt;</code></td><td>ฟอนต์โมโนสเปซ</td><td>โค้ดโปรแกรม</td></tr>
+            <tr><td><code>&lt;blockquote&gt;</code></td><td>ย่อหน้าเยื้อง</td><td>อ้างอิงคำพูด</td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">html</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="html">&lt;p&gt;น้ำมีสูตรเคมีคือ H&lt;sub&gt;2&lt;/sub&gt;O และพื้นที่สี่เหลี่ยมคือ กว้าง&lt;sup&gt;2&lt;/sup&gt;&lt;/p&gt;
+
+&lt;blockquote&gt;
+  "การฝึกทุกวันสำคัญกว่าความฉลาด" — นักพัฒนาไร้นาม
+&lt;/blockquote&gt;
+
+&lt;p&gt;พิมพ์ &lt;code&gt;console.log("สวัสดี")&lt;/code&gt; เพื่อแสดงข้อความ&lt;/p&gt;</code></pre>
+        </div>
+
+        <div class="callout info"><span class="c-icon">📌</span><p><code>&lt;b&gt;</code> และ <code>&lt;i&gt;</code> ทำให้ตัวหนา/เอียงได้เหมือนกันแต่<strong>ไม่บอกความหมาย</strong> — สมัยใหม่จึงแนะนำ <code>&lt;strong&gt;</code>/<code>&lt;em&gt;</code> มากกว่า</p></div>
+
+        <div class="lab" data-mode="html">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 3.1 — สรุปสูตรวิทยาศาสตร์</span>
+            <span class="lab-mode">HTML</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① ใช้ <code>&lt;sub&gt;</code> เขียนสูตร CO₂ (คาร์บอนไดออกไซด์) ② ใช้ <code>&lt;sup&gt;</code> เขียน E = mc² ③ ใช้ <code>&lt;mark&gt;</code> เน้นคำสำคัญ 1 คำ ④ ใส่ <code>&lt;blockquote&gt;</code> คำคมที่ตัวเองชอบ</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false"><h1>สรุปสูตรวิทยาศาสตร์</h1>
+
+<p>น้ำ = H2O (เติม sub ให้เลข 2)</p>
+<p>พลังงาน = E = mc2 (เติม sup ให้เลข 2)</p>
+
+<p>คำสำคัญ: ความเร็วแสง</p>
+
+<!-- เพิ่ม blockquote ตรงนี้ -->
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 3.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-solution-src"><h1>สรุปสูตรวิทยาศาสตร์</h1>
+
+<p>คาร์บอนไดออกไซด์ = CO<sub>2</sub></p>
+<p>พลังงาน = E = mc<sup>2</sup></p>
+
+<p>คำสำคัญ: <mark>ความเร็วแสง</mark> มีค่าประมาณ 300,000 กม./วินาที</p>
+
+<blockquote>
+  "จินตนาการสำคัญกว่าความรู้" — อัลเบิร์ต ไอน์สไตน์
+</blockquote></script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 3</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "แท็กใดเหมาะกับการทำ \"ตัวหนาแบบบอกว่าสำคัญ\"?",
+              "options": ["<code>&lt;b&gt;</code>", "<code>&lt;strong&gt;</code>", "<code>&lt;mark&gt;</code>", "<code>&lt;big&gt;</code>"],
+              "answer": 1,
+              "explain": "<strong> บอกทั้งรูปแบบและความสำคัญ ส่วน <b> ให้แค่รูปแบบ"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 4 ================= -->
+      <section class="lesson" id="l4">
+        <div class="lesson-head">
+          <span class="lesson-num">4</span>
+          <h2>ลิสต์และลิงก์</h2>
+          <span class="tag">พื้นฐาน</span>
+        </div>
+
+        <h3>ลิสต์ 3 แบบ</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">html</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="html">&lt;!-- 1) ไม่มีลำดับ (จุด bullet) --&gt;
+&lt;ul&gt;
+  &lt;li&gt;กาแฟ&lt;/li&gt;
+  &lt;li&gt;ชาเขียว&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- 2) มีลำดับ (1, 2, 3) --&gt;
+&lt;ol&gt;
+  &lt;li&gt;ตื่นนอน&lt;/li&gt;
+  &lt;li&gt;แปรงฟัน&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;!-- 3) ลิสต์ซ้อนลิสต์ --&gt;
+&lt;ul&gt;
+  &lt;li&gt;ผลไม้
+    &lt;ul&gt;
+      &lt;li&gt;มะม่วง&lt;/li&gt;
+      &lt;li&gt;ส้ม&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+        </div>
+
+        <h3>ลิงก์ — หัวใจของ "HyperText"</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">html</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="html">&lt;!-- ไปหน้าอื่นในเว็บเรา --&gt;
+&lt;a href="about.html"&gt;เกี่ยวกับเรา&lt;/a&gt;
+
+&lt;!-- ไปเว็บภายนอก เปิดแท็บใหม่ --&gt;
+&lt;a href="https://developer.mozilla.org" target="_blank" rel="noopener"&gt;MDN&lt;/a&gt;
+
+&lt;!-- กระโดดไปจุดที่มี id ในหน้าเดียวกัน --&gt;
+&lt;a href="#contact"&gt;ไปที่ส่วนติดต่อ&lt;/a&gt;
+...
+&lt;h2 id="contact"&gt;ติดต่อเรา&lt;/h2&gt;</code></pre>
+        </div>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p><code>target="_blank"</code> ควรใส่ <code>rel="noopener"</code> เสมอ เพื่อความปลอดภัยของแท็บใหม่</p></div>
+
+        <div class="lab" data-mode="html">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 4.1 — เมนูเว็บโปรด</span>
+            <span class="lab-mode">HTML</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① สร้าง <code>&lt;ol&gt;</code> "ขั้นตอนการทำอาหาร" 3 ขั้นตอน ② สร้าง <code>&lt;ul&gt;</code> "เว็บโปรด" 3 รายการ แต่ละรายการเป็นลิงก์ <code>&lt;a&gt;</code> ไปเว็บจริง (เปิดแท็บใหม่) ③ ใส่ลิงก์ <code>#top</code> ที่ท้ายหน้าให้กระโดดกลับขึ้น <code>&lt;h1 id="top"&gt;</code></p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false"><h1 id="top">สมุดบันทึกของฉัน</h1>
+
+<h2>ขั้นตอนการทำไข่เจียว</h2>
+<!-- สร้าง ol ตรงนี้ -->
+
+<h2>เว็บโปรดของฉัน</h2>
+<!-- สร้าง ul ที่มีลิงก์ตรงนี้ -->
+
+<!-- เพิ่มลิงก์ "กลับขึ้นด้านบน" -->
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 4.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-solution-src"><h1 id="top">สมุดบันทึกของฉัน</h1>
+
+<h2>ขั้นตอนการทำไข่เจียว</h2>
+<ol>
+  <li>ตอกไข่ใส่ชาม ตีให้เข้ากัน</li>
+  <li>ตั้งกระทะ ใส่น้ำมัน รอให้ร้อน</li>
+  <li>เทไข่ลงทอดจนเหลืองกรอบทั้งสองด้าน</li>
+</ol>
+
+<h2>เว็บโปรดของฉัน</h2>
+<ul>
+  <li><a href="https://www.google.com" target="_blank" rel="noopener">Google</a></li>
+  <li><a href="https://www.youtube.com" target="_blank" rel="noopener">YouTube</a></li>
+  <li><a href="https://th.wikipedia.org" target="_blank" rel="noopener">วิกิพีเดียไทย</a></li>
+</ul>
+
+<p><a href="#top">↑ กลับขึ้นด้านบน</a></p></script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 4</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "แท็กใดใช้สร้างรายการย่อยข้างใน <code>&lt;ul&gt;</code> หรือ <code>&lt;ol&gt;</code>?",
+              "options": ["<code>&lt;item&gt;</code>", "<code>&lt;li&gt;</code>", "<code>&lt;list&gt;</code>", "<code>&lt;dl&gt;</code>"],
+              "answer": 1,
+              "explain": "<li> (list item) คือรายการย่อย ต้องอยู่ข้างใน <ul> หรือ <ol> เสมอ"
+            },
+            {
+              "q": "แอตทริบิวต์ใดของ <code>&lt;a&gt;</code> ใช้ระบุปลายทางของลิงก์?",
+              "options": ["src", "link", "href", "to"],
+              "answer": 2,
+              "explain": "href (hypertext reference) คือที่อยู่ปลายทาง ส่วน src ใช้กับรูปและสคริปต์"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 5 ================= -->
+      <section class="lesson" id="l5">
+        <div class="lesson-head">
+          <span class="lesson-num">5</span>
+          <h2>รูปภาพและสื่อ</h2>
+          <span class="tag">พื้นฐาน</span>
+        </div>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">html</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="html">&lt;!-- รูปพื้นฐาน: src = ที่อยู่, alt = คำอธิบาย --&gt;
+&lt;img src="cat.jpg" alt="แมวส้มกำลังนอนหลับ" width="300"&gt;
+
+&lt;!-- รูปพร้อมคำบรรยาย --&gt;
+&lt;figure&gt;
+  &lt;img src="sunset.jpg" alt="พระอาทิตย์ตกที่ทะเล"&gt;
+  &lt;figcaption&gt;รูปที่ 1: พระอาทิตย์ตกที่หาดทรายแก้ว&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;!-- วิดีโอและเสียง --&gt;
+&lt;video src="intro.mp4" controls width="400"&gt;&lt;/video&gt;
+&lt;audio src="song.mp3" controls&gt;&lt;/audio&gt;</code></pre>
+        </div>
+
+        <ul>
+          <li><strong>alt สำคัญมาก</strong> — แสดงเมื่อรูปโหลดไม่ขึ้น, โปรแกรมอ่านหน้าจออ่านให้ผู้พิการฟัง, และดีต่อ SEO</li>
+          <li>ไฟล์รูป: <code>.jpg</code> (ภาพถ่าย), <code>.png</code> (พื้นโปร่งใส), <code>.svg</code> (กราฟิกเวกเตอร์ย่อขยายไม่แตก), <code>.webp</code> (สมัยใหม่ ขนาดเล็ก)</li>
+          <li><code>&lt;img&gt;</code> เป็นแท็กเดี่ยว ไม่ต้องมีแท็กปิด</li>
+        </ul>
+
+        <div class="callout warn"><span class="c-icon">⚠️</span><p>ใน Lab นี้เราใช้รูปจากเว็บภายนอก (picsum.photos) — ถ้าอินเทอร์เน็ตช้า รูปอาจโหลดช้าหน่อย</p></div>
+
+        <div class="lab" data-mode="html">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 5.1 — แกลเลอรีรูปพร้อมคำบรรยาย</span>
+            <span class="lab-mode">HTML</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① ใส่ <code>&lt;img&gt;</code> 2 รูปจาก <code>https://picsum.photos/id/เลข/300/200</code> (เลือกเลข 10–30 ตามชอบ) พร้อม <code>alt</code> ที่อธิบายรูป ② ครอบแต่ละรูปด้วย <code>&lt;figure&gt;</code> + <code>&lt;figcaption&gt;</code></p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false"><h1>แกลเลอรีของฉัน</h1>
+
+<!-- ตัวอย่างรูป (ลองเปลี่ยนเลข id ดู) -->
+<img src="https://picsum.photos/id/10/300/200" alt="ป่าและภูเขา">
+
+<!-- เพิ่ม figure + รูปที่ 2 ตรงนี้ -->
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 5.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-solution-src"><h1>แกลเลอรีของฉัน</h1>
+
+<figure>
+  <img src="https://picsum.photos/id/10/300/200" alt="ป่าและภูเขา">
+  <figcaption>รูปที่ 1: ป่าเขียวกับภูเขาไกล ๆ</figcaption>
+</figure>
+
+<figure>
+  <img src="https://picsum.photos/id/20/300/200" alt="โต๊ะทำงานที่มีแล็ปท็อป">
+  <figcaption>รูปที่ 2: มุมทำงานสุดโปรด</figcaption>
+</figure></script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 5</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "แอตทริบิวต์ <code>alt</code> มีไว้ทำไม?",
+              "options": ["กำหนดขนาดรูป", "อธิบายรูปเมื่อโหลดไม่ขึ้นหรือเพื่อผู้พิการทางสายตา", "ใส่กรอบให้รูป", "ทำให้รูปโหลดเร็วขึ้น"],
+              "answer": 1,
+              "explain": "alt คือข้อความสำรองที่อธิบายรูป — สำคัญมากเรื่องการเข้าถึง (accessibility) และ SEO"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 6 ================= -->
+      <section class="lesson" id="l6">
+        <div class="lesson-head">
+          <span class="lesson-num">6</span>
+          <h2>ตาราง (Table)</h2>
+          <span class="tag">ปานกลาง</span>
+        </div>
+
+        <p>ตารางใช้แสดง<strong>ข้อมูลแบบตารางจริง ๆ</strong> เช่น ตารางเรียน ราคาสินค้า สถิติ — อย่าใช้ตารางเพื่อจัดเลย์เอาต์หน้า (เรื่องนั้นเป็นหน้าที่ของ CSS)</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">html</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="html">&lt;table&gt;
+  &lt;caption&gt;ตารางเรียนภาคเช้า&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;เวลา&lt;/th&gt;
+      &lt;th&gt;วิชา&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;09:00&lt;/td&gt;
+      &lt;td&gt;คณิตศาสตร์&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;10:30&lt;/td&gt;
+      &lt;td&gt;ภาษาอังกฤษ&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+        </div>
+
+        <ul>
+          <li><code>&lt;tr&gt;</code> = แถว (table row) • <code>&lt;th&gt;</code> = หัวตาราง (ตัวหนา+กึ่งกลาง) • <code>&lt;td&gt;</code> = ช่องข้อมูล</li>
+          <li><code>colspan="2"</code> ให้ช่องหนึ่งกินพื้นที่ 2 คอลัมน์ / <code>rowspan</code> สำหรับกินหลายแถว</li>
+        </ul>
+
+        <div class="lab" data-mode="html">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 6.1 — ตารางเรียนของฉัน</span>
+            <span class="lab-mode">HTML</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① สร้างตาราง 3 คอลัมน์ (เวลา / วิชา / ห้อง) มีหัวตารางด้วย <code>&lt;th&gt;</code> ② ใส่ข้อมูลอย่างน้อย 3 แถว ③ ใส่ <code>&lt;caption&gt;</code> ให้ตาราง ④ (ท้าทาย) ใช้ <code>colspan="3"</code> ทำแถว "พักกลางวัน" กินเต็มความกว้าง</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false"><table border="1">
+  <caption>ตารางเรียนวันจันทร์</caption>
+  <tr>
+    <th>เวลา</th>
+    <th>วิชา</th>
+    <th>ห้อง</th>
+  </tr>
+  <tr>
+    <td>09:00</td>
+    <td>คณิตศาสตร์</td>
+    <td>301</td>
+  </tr>
+  <!-- เพิ่มแถวข้อมูลและแถวพักกลางวันตรงนี้ -->
+</table>
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 6.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <p class="lab-hint">💡 ใส่ <code>border="1"</code> ไว้ชั่วคราวให้เห็นเส้นตาราง — ของจริงเราจะตีเส้นด้วย CSS ในบทถัดไป</p>
+          <script type="text/plain" class="lab-solution-src"><table border="1">
+  <caption>ตารางเรียนวันจันทร์</caption>
+  <tr>
+    <th>เวลา</th>
+    <th>วิชา</th>
+    <th>ห้อง</th>
+  </tr>
+  <tr>
+    <td>09:00</td>
+    <td>คณิตศาสตร์</td>
+    <td>301</td>
+  </tr>
+  <tr>
+    <td>10:30</td>
+    <td>ภาษาอังกฤษ</td>
+    <td>205</td>
+  </tr>
+  <tr>
+    <td colspan="3">🍜 พักกลางวัน 12:00 - 13:00</td>
+  </tr>
+  <tr>
+    <td>13:00</td>
+    <td>วิทยาศาสตร์</td>
+    <td>Lab 2</td>
+  </tr>
+</table></script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 6</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "แท็กใดคือ \"ช่องข้อมูลหนึ่งช่อง\" ในตาราง?",
+              "options": ["<code>&lt;tr&gt;</code>", "<code>&lt;td&gt;</code>", "<code>&lt;th&gt;</code>", "<code>&lt;table&gt;</code>"],
+              "answer": 1,
+              "explain": "<td> (table data) คือช่องข้อมูล ส่วน <tr> คือทั้งแถว และ <th> คือช่องหัวตาราง"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 7 ================= -->
+      <section class="lesson" id="l7">
+        <div class="lesson-head">
+          <span class="lesson-num">7</span>
+          <h2>ฟอร์ม (Form)</h2>
+          <span class="tag">ปานกลาง</span>
+        </div>
+
+        <p>ฟอร์มคือช่องทางรับข้อมูลจากผู้ใช้ — สมัครสมาชิก ค้นหาสินค้า ติดต่อเรา ล้วนใช้ฟอร์มทั้งนั้น</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">html</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="html">&lt;form&gt;
+  &lt;label for="name"&gt;ชื่อ:&lt;/label&gt;
+  &lt;input type="text" id="name" placeholder="กรอกชื่อของคุณ" required&gt;
+
+  &lt;label for="email"&gt;อีเมล:&lt;/label&gt;
+  &lt;input type="email" id="email" required&gt;
+
+  &lt;label for="age"&gt;อายุ:&lt;/label&gt;
+  &lt;input type="number" id="age" min="1" max="120"&gt;
+
+  &lt;label for="level"&gt;ระดับ:&lt;/label&gt;
+  &lt;select id="level"&gt;
+    &lt;option&gt;เริ่มต้น&lt;/option&gt;
+    &lt;option&gt;ปานกลาง&lt;/option&gt;
+    &lt;option&gt;ขั้นสูง&lt;/option&gt;
+  &lt;/select&gt;
+
+  &lt;label&gt;
+    &lt;input type="checkbox"&gt; ยอมรับเงื่อนไขการใช้งาน
+  &lt;/label&gt;
+
+  &lt;button type="submit"&gt;ส่งข้อมูล&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+        </div>
+
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th>type ของ input</th><th>ได้เป็น</th></tr></thead>
+          <tbody>
+            <tr><td><code>text</code></td><td>ช่องข้อความบรรทัดเดียว</td></tr>
+            <tr><td><code>email</code> / <code>tel</code> / <code>url</code></td><td>ช่องที่ตรวจรูปแบบอัตโนมัติ + คีย์บอร์ดพิเศษบนมือถือ</td></tr>
+            <tr><td><code>password</code></td><td>ช่องรหัสผ่าน (ซ่อนตัวอักษร)</td></tr>
+            <tr><td><code>number</code></td><td>ตัวเลข พร้อมปุ่มเพิ่ม/ลด</td></tr>
+            <tr><td><code>date</code> / <code>time</code> / <code>color</code></td><td>ปฏิทิน / เวลา / ตัวเลือกสี</td></tr>
+            <tr><td><code>checkbox</code> / <code>radio</code></td><td>ติ๊กได้หลายช่อง / เลือกได้หนึ่งจากกลุ่ม (radio ต้อง <code>name</code> เดียวกัน)</td></tr>
+            <tr><td><code>range</code></td><td>แถบเลื่อนค่า</td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p>ผูก <code>&lt;label for="..."&gt;</code> กับ <code>id</code> ของ input เสมอ — คลิกที่ข้อความแล้วโฟกัสเข้าช่องนั้นเลย และจำเป็นสำหรับผู้พิการทางสายตา</p></div>
+
+        <div class="lab" data-mode="html">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 7.1 — ฟอร์มสมัครสมาชิก</span>
+            <span class="lab-mode">HTML</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> สร้างฟอร์มสมัครสมาชิก ประกอบด้วย ① ชื่อ (<code>text</code>, required) ② อีเมล (<code>email</code>, required) ③ วันเกิด (<code>date</code>) ④ เพศเป็น <code>radio</code> 2 ตัวเลือก (name เดียวกัน) ⑤ <code>&lt;textarea&gt;</code> แนะนำตัว ⑥ ปุ่ม submit — ลองกดส่งโดยไม่กรอกดูว่าเบราว์เซอร์เตือนอะไร</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false"><h1>สมัครสมาชิก</h1>
+
+<form>
+  <label for="name">ชื่อ:</label><br>
+  <input type="text" id="name" required>
+  <br><br>
+
+  <!-- เพิ่มอีเมล, วันเกิด, radio, textarea, ปุ่มส่ง ตรงนี้ -->
+
+</form>
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 7.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-solution-src"><h1>สมัครสมาชิก</h1>
+
+<form>
+  <p>
+    <label for="name">ชื่อ:</label><br>
+    <input type="text" id="name" placeholder="เช่น สมชาย ใจดี" required>
+  </p>
+  <p>
+    <label for="email">อีเมล:</label><br>
+    <input type="email" id="email" placeholder="you@example.com" required>
+  </p>
+  <p>
+    <label for="bd">วันเกิด:</label><br>
+    <input type="date" id="bd">
+  </p>
+  <p>
+    เพศ:
+    <label><input type="radio" name="gender"> ชาย</label>
+    <label><input type="radio" name="gender"> หญิง</label>
+  </p>
+  <p>
+    <label for="bio">แนะนำตัว:</label><br>
+    <textarea id="bio" rows="4" cols="30" placeholder="เล่าเรื่องตัวเองสั้น ๆ"></textarea>
+  </p>
+  <button type="submit">สมัครสมาชิก</button>
+</form></script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 7</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "radio button ที่ให้เลือกได้ \"ข้อเดียว\" จากหลายข้อ ต้องมีอะไรเหมือนกัน?",
+              "options": ["id เดียวกัน", "name เดียวกัน", "class เดียวกัน", "value เดียวกัน"],
+              "answer": 1,
+              "explain": "radio ที่มี name เดียวกันจะอยู่ในกลุ่มเดียว เลือกได้หนึ่งข้อ ส่วน id ต้องไม่ซ้ำกันทุก element"
+            },
+            {
+              "q": "แอตทริบิวต์ใดทำให้ช่องนั้น \"ต้องกรอก\" ก่อนส่งฟอร์ม?",
+              "options": ["important", "validate", "required", "must"],
+              "answer": 2,
+              "explain": "required เป็น built-in validation ของ HTML — เบราว์เซอร์จะบล็อกการส่งและเตือนให้เอง"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 8 ================= -->
+      <section class="lesson" id="l8">
+        <div class="lesson-head">
+          <span class="lesson-num">8</span>
+          <h2>Semantic HTML — เขียนให้มีความหมาย</h2>
+          <span class="tag">ขั้นสูง</span>
+        </div>
+
+        <p><code>&lt;div&gt;</code> คือกล่องอเนกประสงค์ที่<strong>ไม่บอกความหมายอะไรเลย</strong> — ใช้ div ล้วน ๆ เว็บก็แสดงผลได้ แต่คนอ่านโค้ด เสิร์ชเอนจิน และโปรแกรมอ่านหน้าจอจะไม่เข้าใจโครงสร้าง การใช้แท็ก semantic จึงเป็นฝีมือที่แยก "คนเขียนเว็บเป็น" ออกจาก "คนเขียนเว็บเก่ง"</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">html</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="html">&lt;body&gt;
+  &lt;header&gt;          ส่วนหัว: โลโก้ ชื่อเว็บ
+    &lt;nav&gt;           เมนูนำทาง
+      &lt;a href="index.html"&gt;หน้าแรก&lt;/a&gt;
+      &lt;a href="about.html"&gt;เกี่ยวกับ&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;            เนื้อหาหลัก (มี 1 เดียวต่อหน้า)
+    &lt;article&gt;       บทความ/เนื้อหาที่จบในตัว
+      &lt;h1&gt;วิธีชงกาแฟให้อร่อย&lt;/h1&gt;
+      &lt;p&gt;เริ่มจากเมล็ดที่ดี...&lt;/p&gt;
+    &lt;/article&gt;
+
+    &lt;aside&gt;         เนื้อหาเสริม เช่น Sidebar
+      &lt;h2&gt;บทความแนะนำ&lt;/h2&gt;
+    &lt;/aside&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;          ส่วนท้าย: ลิขสิทธิ์ ลิงก์ติดต่อ
+    &lt;p&gt;© 2569 ร้านกาแฟบ้านเรา&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;</code></pre>
+        </div>
+
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th>แท็ก</th><th>ใช้กับ</th></tr></thead>
+          <tbody>
+            <tr><td><code>&lt;header&gt;</code></td><td>ส่วนหัวของหน้าหรือของบทความ</td></tr>
+            <tr><td><code>&lt;nav&gt;</code></td><td>กลุ่มลิงก์นำทางหลัก</td></tr>
+            <tr><td><code>&lt;main&gt;</code></td><td>เนื้อหาหลักหนึ่งเดียวของหน้า</td></tr>
+            <tr><td><code>&lt;section&gt;</code></td><td>กลุ่มเนื้อหาที่มีหัวข้อเดียวกัน</td></tr>
+            <tr><td><code>&lt;article&gt;</code></td><td>เนื้อหาที่สมบูรณ์ในตัวเอง (เอาไปลงที่อื่นได้)</td></tr>
+            <tr><td><code>&lt;aside&gt;</code></td><td>เนื้อหาเสริมที่ไม่ใช่ประเด็นหลัก</td></tr>
+            <tr><td><code>&lt;footer&gt;</code></td><td>ส่วนท้ายของหน้าหรือของบทความ</td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="callout info"><span class="c-icon">🎓</span><p><strong>หลักการจำ:</strong> ถ้าคิดชื่อแท็กไม่ออก ค่อยใช้ <code>&lt;div&gt;</code> — ถามตัวเองก่อนเสมอว่า "ตรงนี้คือ header? nav? section?"</p></div>
+
+        <div class="lab" data-mode="html">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 8.1 — ปรับโครงสร้างให้เป็น Semantic</span>
+            <span class="lab-mode">HTML</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> โครงด้านล่างใช้ <code>&lt;div&gt;</code> ทั้งหมด — เปลี่ยน div แต่ละส่วนเป็นแท็ก semantic ที่เหมาะสม (<code>header</code>, <code>nav</code>, <code>main</code>, <code>article</code>, <code>footer</code>) ผลลัพธ์ที่เห็นจะเหมือนเดิม แต่โค้ดมีความหมายขึ้นมาก!</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false"><div> <!-- ส่วนหัว -->
+  <h1>บล็อกเรียนเขียนโค้ด</h1>
+</div>
+
+<div> <!-- เมนู -->
+  <a href="#">หน้าแรก</a> |
+  <a href="#">บทความ</a> |
+  <a href="#">ติดต่อ</a>
+</div>
+
+<div> <!-- เนื้อหาหลัก -->
+  <div> <!-- บทความ -->
+    <h2>HTML คืออะไร?</h2>
+    <p>HTML คือภาษามาร์กอัปสำหรับสร้างโครงสร้างหน้าเว็บ</p>
+  </div>
+</div>
+
+<div> <!-- ส่วนท้าย -->
+  <p>© 2569 บล็อกเรียนเขียนโค้ด</p>
+</div>
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 8.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-solution-src"><header>
+  <h1>บล็อกเรียนเขียนโค้ด</h1>
+</header>
+
+<nav>
+  <a href="#">หน้าแรก</a> |
+  <a href="#">บทความ</a> |
+  <a href="#">ติดต่อ</a>
+</nav>
+
+<main>
+  <article>
+    <h2>HTML คืออะไร?</h2>
+    <p>HTML คือภาษามาร์กอัปสำหรับสร้างโครงสร้างหน้าเว็บ</p>
+  </article>
+</main>
+
+<footer>
+  <p>© 2569 บล็อกเรียนเขียนโค้ด</p>
+</footer></script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — บทส่งท้ายหลักสูตร HTML</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "แท็กใดควรใช้ครอบ \"เมนูนำทางหลัก\" ของเว็บ?",
+              "options": ["<code>&lt;div&gt;</code>", "<code>&lt;menu&gt;</code>", "<code>&lt;nav&gt;</code>", "<code>&lt;header&gt;</code>"],
+              "answer": 2,
+              "explain": "<nav> มีไว้สำหรับกลุ่มลิงก์นำทางโดยเฉพาะ"
+            },
+            {
+              "q": "ในหนึ่งหน้าเว็บ ควรมี <code>&lt;main&gt;</code> กี่ที่?",
+              "options": ["กี่ที่ก็ได้", "1 ที่", "2 ที่ (บน-ล่าง)", "ไม่มีก็ได้"],
+              "answer": 1,
+              "explain": "<main> คือเนื้อหาหลักหนึ่งเดียวของหน้า จึงควรมีแค่ที่เดียว"
+            }
+          ]
+          </script>
+        </div>
+
+        <div class="callout info"><span class="c-icon">🚀</span><p><strong>เขียนโครงสร้างเป็นทุกแบบแล้ว!</strong> แต่เว็บที่ดีต้อง "เข้าถึงได้ทุกคน" และ "เสิร์ชเจอ" — ไปต่ออีก 2 บทระดับกลางกันเลย</p></div>
+      </section>
+
+      <!-- ================= บทที่ 9 ================= -->
+      <section class="lesson" id="l9">
+        <div class="lesson-head">
+          <span class="lesson-num">9</span>
+          <h2>Accessibility — เว็บที่ทุกคนใช้ได้</h2>
+          <span class="tag">ระดับกลาง</span>
+        </div>
+
+        <p><strong>Accessibility (a11y)</strong> คือการทำเว็บให้คน<strong>ทุกคน</strong>ใช้งานได้ รวมถึงผู้พิการทางสายตาที่ใช้โปรแกรมอ่านหน้าจอ (screen reader) ผู้ที่ถนัดคีย์บอร์ด และผู้สูงอายุ — ไม่ใช่เรื่องเสริม แต่เป็นฝีมือพื้นฐานของนักพัฒนาเว็บมืออาชีพ</p>
+
+        <h3>กฎ 6 ข้อที่ใช้ได้ทันที</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">html</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="html">&lt;!-- 1) ใช้แท็กให้ถูกความหมาย (บทที่ 8) — screen reader เข้าใจทันที --&gt;
+&lt;button&gt;ส่งข้อมูล&lt;/button&gt;        &lt;!-- ✓ ดี: กดได้ โฟกัสได้ อ่านว่า "ปุ่ม" --&gt;
+&lt;div onclick="send()"&gt;ส่ง&lt;/div&gt;    &lt;!-- ✗ เลว: screen reader ไม่รู้ว่าเป็นปุ่ม --&gt;
+
+&lt;!-- 2) alt ทุกรูป (บทที่ 5) --&gt;
+&lt;img src="chart.png" alt="กราฟยอดขายเพิ่มขึ้น 40% ในปี 2569"&gt;
+&lt;img src="deco.svg" alt=""&gt;   &lt;!-- รูปตกแต่งล้วน ๆ ใส่ alt ว่างได้ --&gt;
+
+&lt;!-- 3) label ผูกกับ input เสมอ (บทที่ 7) --&gt;
+&lt;label for="email"&gt;อีเมล&lt;/label&gt;
+&lt;input type="email" id="email"&gt;
+
+&lt;!-- 4) ระบุภาษาของเอกสาร --&gt;
+&lt;html lang="th"&gt;   &lt;!-- screen reader จะออกเสียงภาษาไทยถูก --&gt;
+
+&lt;!-- 5) ลิงก์ต้องอ่านแล้วรู้ว่าจะไปไหน --&gt;
+&lt;a href="report.pdf"&gt;ดาวน์โหลดรายงานประจำปี (PDF)&lt;/a&gt;   &lt;!-- ✓ --&gt;
+&lt;a href="report.pdf"&gt;คลิกที่นี่&lt;/a&gt;                      &lt;!-- ✗ --&gt;
+
+&lt;!-- 6) ARIA — เสริมข้อมูลเมื่อ HTML อย่างเดียวไม่พอ --&gt;
+&lt;button aria-label="ปิดหน้าต่าง"&gt;✕&lt;/button&gt;
+&lt;nav aria-label="เมนูหลัก"&gt;...&lt;/nav&gt;</code></pre>
+        </div>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p><strong>ทดสอบด้วยตัวเอง:</strong> วางเมาส์ไว้ข้าง ๆ แล้วลองใช้งานเว็บของตัวเองด้วยปุ่ม <kbd>Tab</kbd> อย่างเดียว — ไปทุกปุ่มได้ไหม? เห็นชัดไหมว่าโฟกัสอยู่ตรงไหน? นี่คือวิธีที่ผู้ใช้คีย์บอร์ดประสบทุกวัน</p></div>
+
+        <div class="lab" data-mode="html">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 9.1 — ซ่อมเว็บให้เข้าถึงได้</span>
+            <span class="lab-mode">HTML</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> โค้ดด้านล่างมีจุดที่ "เข้าถึงไม่ได้" อยู่ 4 จุด — หาให้เจอแล้วซ่อม: ① ปุ่มที่เป็น <code>&lt;div&gt;</code> ② รูปไม่มี <code>alt</code> ③ input ไม่มี <code>&lt;label&gt;</code> ④ ลิงก์ "คลิกที่นี่" อ่านแล้วไม่รู้จะไปไหน</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false"><h1>ร้านกาแฟบ้านเรา</h1>
+
+<img src="https://picsum.photos/id/30/280/150">
+
+<div style="background:#e44d26;color:#fff;display:inline-block;padding:8px 16px;border-radius:8px">สั่งเลย</div>
+
+<p>สมัครรับข่าวสาร</p>
+<input type="email" placeholder="อีเมลของคุณ">
+
+<p><a href="menu.html">คลิกที่นี่</a></p>
+</textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 9.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <script type="text/plain" class="lab-solution-src"><h1>ร้านกาแฟบ้านเรา</h1>
+
+<img src="https://picsum.photos/id/30/280/150" alt="บรรยากาศร้านกาแฟริมสวน">
+
+<button>สั่งเลย</button>
+
+<label for="email">สมัครรับข่าวสาร (อีเมล)</label><br>
+<input type="email" id="email" placeholder="อีเมลของคุณ">
+
+<p><a href="menu.html">ดูเมนูกาแฟทั้งหมด</a></p></script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 9</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "ทำไมไม่ควรใช้ <code>&lt;div onclick=\"...\"&gt;</code> ทำปุ่ม?",
+              "options": ["div ช้ากว่า button", "screen reader ไม่รู้ว่าเป็นปุ่ม และโฟกัสด้วย Tab ไม่ได้", "div ใช้สีพื้นหลังไม่ได้", "ไม่ต่างกัน ใช้แทนกันได้"],
+              "answer": 1,
+              "explain": "<button> ได้ทั้งความหมาย การโฟกัสคีย์บอร์ด และ event ฟรี ๆ — ใช้แท็กให้ถูกงานเสมอ"
+            },
+            {
+              "q": "แอตทริบิวต์ <code>aria-label</code> มีไว้ทำอะไร?",
+              "options": ["เปลี่ยนสีป้ายกำกับ", "ใส่คำอธิบายให้ element ที่ข้อความบนจอไม่พอสำหรับ screen reader", "จัดตำแหน่งป้าย", "ทำให้ element คลิกได้"],
+              "answer": 1,
+              "explain": "เช่น ปุ่มที่มีแค่เครื่องหมาย ✕ — aria-label=\"ปิดหน้าต่าง\" บอก screen reader ว่าปุ่มนี้ทำอะไร"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 10 ================= -->
+      <section class="lesson" id="l10">
+        <div class="lesson-head">
+          <span class="lesson-num">10</span>
+          <h2>SEO, meta tags, entities และ iframe</h2>
+          <span class="tag">ระดับกลาง • บทส่งท้าย</span>
+        </div>
+
+        <h3>ส่วนหัวที่เสิร์ชเอนจินและโซเชียลอ่าน</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">html</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="html">&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+
+  &lt;!-- SEO: ชื่อแท็บ + คำอธิบายในผลค้นหา Google --&gt;
+  &lt;title&gt;ร้านกาแฟบ้านเรา — กาแฟคั่วสดจากเชียงราย&lt;/title&gt;
+  &lt;meta name="description" content="ร้านกาแฟเล็ก ๆ ใจกลางเมือง กาแฟคั่วสด เบเกอรีอบใหม่ เปิดทุกวัน 7:00-19:00"&gt;
+
+  &lt;!-- Open Graph: การ์ดสวย ๆ เวลาแชร์ลง Facebook/LINE --&gt;
+  &lt;meta property="og:title" content="ร้านกาแฟบ้านเรา"&gt;
+  &lt;meta property="og:description" content="กาแฟคั่วสดจากเชียงราย"&gt;
+  &lt;meta property="og:image" content="https://example.com/cover.jpg"&gt;
+&lt;/head&gt;</code></pre>
+        </div>
+
+        <h3>HTML Entities — เขียนอักขระพิเศษ</h3>
+        <p>ตัวอักษรที่ HTML สงวนไว้ (เช่น <code>&lt;</code>) หรือเคาะยาก ต้องเขียนเป็น "entity":</p>
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th>เขียนว่า</th><th>แสดงผลเป็น</th><th>ใช้เมื่อ</th></tr></thead>
+          <tbody>
+            <tr><td><code>&amp;lt;</code> / <code>&amp;gt;</code></td><td>&lt; / &gt;</td><td>แสดงแท็ก HTML เป็นข้อความ</td></tr>
+            <tr><td><code>&amp;amp;</code></td><td>&amp;</td><td>แสดงเครื่องหมาย &amp;</td></tr>
+            <tr><td><code>&amp;nbsp;</code></td><td>(เว้นวรรคที่ไม่ถูกยุบ)</td><td>บังคับเว้นวรรคหลายช่อง</td></tr>
+            <tr><td><code>&amp;copy;</code> / <code>&amp;#3647;</code></td><td>© / ฿</td><td>สัญลักษณ์ลิขสิทธิ์ / เงินบาท</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>iframe — ฝังเว็บอื่นในเว็บเรา</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">html</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="html">&lt;!-- ฝัง YouTube: กด Share → Embed แล้ววางโค้ดที่ได้ --&gt;
+&lt;iframe width="560" height="315"
+  src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+  title="วิดีโอสอนชงกาแฟ"
+  allowfullscreen&gt;&lt;/iframe&gt;
+
+&lt;!-- ฝัง Google Maps ก็ใช้ iframe แบบเดียวกัน --&gt;</code></pre>
+        </div>
+
+        <div class="lab" data-mode="html">
+          <div class="lab-bar">
+            <span class="lab-title">🧪 Lab 10.1 — หัวเว็บมืออาชีพ + เว็บในเว็บ</span>
+            <span class="lab-mode">HTML</span>
+            <button class="btn btn-sm btn-primary lab-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost lab-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost lab-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="lab-task"><b>โจทย์:</b> ① เติม <code>&lt;title&gt;</code> และ <code>&lt;meta name="description"&gt;</code> ให้หน้าร้านของตัวเอง ② ใช้ <code>&amp;copy;</code> และ <code>&amp;#3647;</code> ในส่วนท้าย ③ ฝัง "เว็บในเว็บ" ด้วย <code>&lt;iframe srcdoc="..."&gt;</code> (srcdoc คือ HTML ที่เขียนตรงเข้าไปใน iframe — ลองทำการ์ดใบเล็ก ๆ ข้างใน)</p>
+          <div class="lab-body">
+            <div class="lab-editor"><textarea class="lab-code" spellcheck="false"><!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <!-- เติม title และ meta description ตรงนี้ -->
+</head>
+<body>
+  <h1>ร้านกาแฟบ้านเรา</h1>
+  <p>เมนูกาแฟเริ่มต้นที่ 45 บาท</p>
+
+  <!-- เติม iframe srcdoc การ์ดใบเล็กตรงนี้ -->
+
+  <p>2569 ร้านกาแฟบ้านเรา</p> <!-- ใช้ &copy; และ &#3647; ตรงนี้ -->
+</body>
+</html></textarea></div>
+            <div class="lab-preview">
+              <div class="lab-preview-frame"><iframe title="ผลลัพธ์ Lab 10.1"></iframe></div>
+              <div class="lab-console" hidden><div class="con-head">Console</div><div class="con-lines"></div></div>
+            </div>
+          </div>
+          <p class="lab-hint">💡 วิดีโอ YouTube/Google Maps จริงต้องใช้โค้ด embed จากเว็บนั้น — ใน Lab นี้ใช้ <code>srcdoc</code> เพื่อให้เห็นหลักการทำงานของ iframe โดยไม่ต้องออกอินเทอร์เน็ต</p>
+          <script type="text/plain" class="lab-solution-src"><!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ร้านกาแฟบ้านเรา — กาแฟคั่วสดจากเชียงราย</title>
+  <meta name="description" content="ร้านกาแฟเล็ก ๆ ใจกลางเมือง กาแฟคั่วสด เบเกอรีอบใหม่ เปิดทุกวัน">
+</head>
+<body>
+  <h1>ร้านกาแฟบ้านเรา</h1>
+  <p>เมนูกาแฟเริ่มต้นที่ 45 บาท</p>
+
+  <iframe srcdoc="<h3 style='font-family:sans-serif'>☕ โปรวันนี้</h3><p style='font-family:sans-serif'>ลาเต้แก้วที่ 2 ลด 50%</p>"
+    width="240" height="110" title="โปรโมชั่นวันนี้"
+    style="border:2px dashed #e44d26;border-radius:12px"></iframe>
+
+  <p>&copy; 2569 ร้านกาแฟบ้านเรา — ราคาเริ่มต้น &#3647;45</p>
+</body>
+</html></script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — บทส่งท้ายหลักสูตร HTML</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "แท็กใดสำคัญที่สุดต่อ \"ชื่อเรื่องที่แสดงในผลค้นหา Google\"?",
+              "options": ["<code>&lt;h1&gt;</code>", "<code>&lt;title&gt;</code>", "<code>&lt;meta charset&gt;</code>", "<code>&lt;header&gt;</code>"],
+              "answer": 1,
+              "explain": "<title> คือชื่อแท็บและเป็นชื่อหลักที่ Google ใช้แสดงผลค้นหา — ควรเขียนให้กระชับและมีคำสำคัญ"
+            },
+            {
+              "q": "ถ้าอยากแสดงข้อความ \"<code>&lt;p&gt;</code>\" บนหน้าเว็บเป็นข้อความธรรมดา ต้องเขียนอย่างไร?",
+              "options": ["<code>&lt;p&gt;</code> ตรง ๆ", "<code>&amp;lt;p&amp;gt;</code>", "<code>\\&lt;p\\&gt;</code>", "ใส่ในเครื่องหมายคำพูด"],
+              "answer": 1,
+              "explain": "ต้องแปลง < และ > เป็น entity (&amp;lt; &amp;gt;) ไม่อย่างนั้นเบราว์เซอร์จะนึกว่าเป็นแท็กจริง"
+            }
+          ]
+          </script>
+        </div>
+
+        <div class="callout info"><span class="c-icon">🎉</span><p><strong>จบหลักสูตร HTML แล้ว!</strong> คุณเขียนโครงสร้างเว็บได้ทุกแบบ เข้าถึงได้ทุกคน และพร้อมให้เสิร์ชเจอ — ขั้นตอนต่อไปคือทำให้มันสวย ไปต่อที่ <a href="css-course.html">หลักสูตร CSS</a> แล้วอย่าลืมทำ<a href="assessment.html">แบบทดสอบ HTML</a> วัดความแน่นด้วยนะ</p></div>
+      </section>
+
+      <div class="pager">
+        <a href="index.html"><small>← ก่อนหน้า</small><b>หน้าแรก</b></a>
+        <a class="next" href="css-course.html"><small>บทเรียนถัดไป →</small><b>หลักสูตร CSS — จัดสไตล์ให้สวยงาม</b></a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© <span id="year">2569</span> LearnWeb — <span class="credit"><span class="credit-label">สร้างจาก AI โดย</span><a class="gh-badge" href="https://github.com/WichayaR" target="_blank" rel="noopener" aria-label="GitHub ของ WichayaR"><svg class="gh-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>WichayaR</a></span></span>
+        <span><a href="assessment.html">ทำแบบทดสอบ HTML →</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="to-top" aria-label="กลับขึ้นด้านบน">↑</button>
+
+  <script src="js/main.js"></script>
+  <script src="js/playground.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>
