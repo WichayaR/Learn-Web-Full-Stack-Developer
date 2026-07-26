@@ -156,7 +156,8 @@ h1 {
         <h3>Selector แบบต่าง ๆ</h3>
         <div class="code-block">
           <div class="code-bar"><span class="code-lang">css</span><button class="copy-btn">คัดลอก</button></div>
-<pre><code data-lang="css">p { }          /* เลือก tag p ทุกตัว */
+<pre><code data-lang="css">* { }          /* universal — เลือก "ทุกตัว" ในหน้า */
+p { }          /* เลือก tag p ทุกตัว */
 .card { }      /* เลือก class="card" (จุด = class) */
 #hero { }      /* เลือก id="hero" (# = id) */
 h1, h2 { }     /* เลือกหลายตัวพร้อมกัน (คั่นด้วย ,) */
@@ -164,6 +165,36 @@ article p { }  /* p ที่อยู่ข้างใน article (เว้�
 nav > a { }    /* a ที่เป็น "ลูกโดยตรง" ของ nav */
 a:hover { }    /* เลือกตามสถานะ (pseudo-class) เช่น ตอนชี้เมาส์ */</code></pre>
         </div>
+        <div class="callout tip"><span class="c-icon">🌐</span><p><strong>universal selector (<code>*</code>)</strong> เลือกทุก element ในหน้า — ใช้บ่อยสุดตอน "รีเซ็ต" ค่าเริ่มต้น เช่น <code>* { margin: 0; box-sizing: border-box; }</code> (เว็บนี้ก็ใช้!) แต่มันมี specificity ต่ำสุดและกวาดทุกตัว จึงควรใช้เฉพาะจุดที่จำเป็น ไม่ใช่จัดสไตล์หลัก</p></div>
+
+        <h3>Attribute selectors — เลือกตาม attribute</h3>
+        <p>นอกจาก tag/class/id CSS ยังเลือกจาก <strong>attribute ของ HTML</strong> ได้ด้วย — สะดวกมากเวลาจะจัดสไตล์ลิงก์ ช่องกรอกข้อมูล หรือ element ที่มี <code>data-*</code> โดยไม่ต้องเพิ่ม class ให้เปลือง:</p>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">css</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="css">[href] { }               /* มี attribute href (ค่าอะไรก็ได้) */
+[type="email"] { }       /* type เท่ากับ "email" เป๊ะ */
+[href^="https"] { }      /* href ขึ้นต้นด้วย "https" (^ = เริ่มต้น) */
+[href$=".pdf"] { }       /* href ลงท้ายด้วย ".pdf" ($ = ลงท้าย) */
+[href*="youtube"] { }    /* href มี "youtube" อยู่ตรงไหนก็ได้ (* = ที่ไหนก็ได้) */
+[class~="card"] { }      /* class มีคำว่า "card" เป็นคำ ๆ (คั่นด้วยช่องว่าง) */
+[lang|="en"] { }         /* lang คือ "en" หรือขึ้นต้น "en-" (| = คำนำหน้า) */</code></pre>
+        </div>
+
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th>รูปแบบ</th><th>ความหมาย</th><th>ตัวอย่าง</th><th>จับอะไร</th></tr></thead>
+          <tbody>
+            <tr><td><code>[attr]</code></td><td>มี attribute นี้</td><td><code>[disabled]</code></td><td>ทุก element ที่ถูก disable</td></tr>
+            <tr><td><code>[attr="v"]</code></td><td>ค่าเท่ากับ v เป๊ะ</td><td><code>[type="email"]</code></td><td>ช่องกรอกอีเมล</td></tr>
+            <tr><td><code>[attr^="v"]</code></td><td>ค่า<strong>ขึ้นต้น</strong>ด้วย v</td><td><code>[href^="https"]</code></td><td>ลิงก์ปลอดภัย</td></tr>
+            <tr><td><code>[attr$="v"]</code></td><td>ค่า<strong>ลงท้าย</strong>ด้วย v</td><td><code>[href$=".pdf"]</code></td><td>ลิงก์ไฟล์ PDF</td></tr>
+            <tr><td><code>[attr*="v"]</code></td><td>ค่า<strong>มี</strong> v อยู่ตรงไหนก็ได้</td><td><code>[href*="youtube"]</code></td><td>ลิงก์ยูทูบ</td></tr>
+            <tr><td><code>[attr~="v"]</code></td><td>ค่ามี v เป็น<strong>คำ</strong> (คั่นช่องว่าง)</td><td><code>[class~="card"]</code></td><td>element ที่มี class card</td></tr>
+            <tr><td><code>[attr|="v"]</code></td><td>ค่าคือ v หรือ v-…</td><td><code>[lang|="en"]</code></td><td>en, en-US, en-GB</td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="attr-lab"></div>
+        <div class="callout tip"><span class="c-icon">🎯</span><p><strong>จำสัญลักษณ์:</strong> <code>^</code> ชี้ขึ้น = "ขึ้นต้น" · <code>$</code> ห้อยท้าย = "ลงท้าย" · <code>*</code> = ที่ไหนก็ได้ · <code>~</code> = เป็นคำ ๆ · <code>|</code> = คำนำหน้า — ลองกด selector แต่ละตัวในกล่องด้านบน ดูว่า element ไหนถูกไฮไลต์ (ใช้ <code>querySelectorAll</code> จริงเหมือนเบราว์เซอร์)</p></div>
 
         <h3>ความสัมพันธ์ระหว่าง element — 4 combinators</h3>
         <p>selector ไม่ได้เลือกได้แค่ "ตัวเดียว" — คุณบอก<strong>ความสัมพันธ์</strong>ระหว่าง element ได้ด้วยเครื่องหมายที่เรียกว่า <strong>combinator</strong> ก่อนอื่นดูต้นไม้ของ HTML นี้ก่อน (สำคัญมาก — combinator ทุกตัวอ้างอิงความสัมพันธ์ในต้นไม้นี้):</p>
@@ -286,6 +317,18 @@ a:hover {
               "options": ["selector", "value", "property", "at-rule"],
               "answer": 2,
               "explain": "color คือ property (คุณสมบัติที่สั่ง) ส่วน red คือ value, h1 คือ selector, และทั้งบรรทัดรวมกันคือ rule หนึ่งข้อ"
+            },
+            {
+              "q": "<code>[href$=\".pdf\"]</code> เลือกอะไร?",
+              "options": ["ลิงก์ที่มี .pdf อยู่ตรงไหนก็ได้", "ลิงก์ที่ลงท้ายด้วย .pdf", "ลิงก์ที่ขึ้นต้นด้วย .pdf", "ทุก element ที่มี href"],
+              "answer": 1,
+              "explain": "$ = ลงท้าย — ใช้จับลิงก์ไฟล์ PDF ได้โดยไม่ต้องเติม class"
+            },
+            {
+              "q": "อยากเลือกเฉพาะลิงก์ที่<strong>ขึ้นต้น</strong>ด้วย <code>https</code> ใช้ข้อใด?",
+              "options": ["<code>[href*=\"https\"]</code>", "<code>[href$=\"https\"]</code>", "<code>[href^=\"https\"]</code>", "<code>[href=\"https\"]</code>"],
+              "answer": 2,
+              "explain": "^ = ขึ้นต้น • * = มีอยู่ตรงไหนก็ได้ • $ = ลงท้าย • = คือต้องเท่ากันเป๊ะทั้งค่า"
             }
           ]
           </script>
@@ -1139,33 +1182,94 @@ img { display: inline-block; } /* เข้าแถวเหมือน inline
           <span class="tag">ระดับกลาง</span>
         </div>
 
-        <p>สองตัวนี้ชื่อคล้ายกันแต่คนละเรื่อง: <strong>pseudo-class</strong> (จุดเดียว <code>:hover</code>) เลือก element ตาม "สถานะ" ส่วน <strong>pseudo-element</strong> (จุดสองจุด <code>::before</code>) "เสกชิ้นส่วนใหม่" เข้าไปใน element โดยไม่ต้องแก้ HTML</p>
+        <p>สองตัวนี้ชื่อคล้ายกันแต่คนละเรื่อง: <strong>pseudo-class</strong> (จุดเดียว <code>:hover</code>) เลือก element ตาม "สถานะ/ตำแหน่ง" ส่วน <strong>pseudo-element</strong> (จุดสองจุด <code>::before</code>) "เสกชิ้นส่วนใหม่" เข้าไปใน element โดยไม่ต้องแก้ HTML — บทนี้รวบรวม selector กลุ่ม <code>:</code> และ <code>::</code> ที่ใช้บ่อยในงานจริง แบ่งเป็น 4 กลุ่มใหญ่</p>
 
+        <h3>1) ตอบสนองผู้ใช้ + สถานะลิงก์</h3>
+        <p>pseudo-class ที่เจอบ่อยที่สุดคือพวกที่เปลี่ยนตาม<strong>การกระทำของผู้ใช้</strong> และ<strong>สถานะของลิงก์</strong>:</p>
         <div class="code-block">
           <div class="code-bar"><span class="code-lang">css</span><button class="copy-btn">คัดลอก</button></div>
-<pre><code data-lang="css">/* ---- pseudo-class: เลือกตามสถานะ ---- */
+<pre><code data-lang="css">/* ตอบสนองผู้ใช้ */
 a:hover { }              /* ชี้เมาส์ */
-input:focus { }          /* กำลังพิมพ์/โฟกัส */
-li:first-child { }       /* ตัวแรก */
-li:last-child { }        /* ตัวท้าย */
-li:nth-child(odd) { }    /* ตัวคี่ (even = ตัวคู่) */
-p:not(.skip) { }         /* ทุก p ที่ไม่มี class skip */
+a:active { }             /* กำลังกดคลิกค้างอยู่ */
+input:focus { }          /* กำลังพิมพ์ / โฟกัสอยู่ */
 
-/* ---- pseudo-element: เสกชิ้นส่วนใหม่ ---- */
+/* สถานะลิงก์ */
+a:link { }               /* ลิงก์ที่ยังไม่เคยคลิก */
+a:visited { }            /* ลิงก์ที่เคยคลิกแล้ว */</code></pre>
+        </div>
+        <div class="callout warn"><span class="c-icon">⚠️</span><p><strong>กฎ LVHA:</strong> ถ้าใช้ทั้ง 4 ตัวของลิงก์ ต้องเขียนเรียง <code>:link → :visited → :hover → :active</code> (จำว่า <em>"LoVe HAte"</em>) — เพราะทั้ง 4 ตัวมี specificity เท่ากัน ตัวที่เขียนทีหลังจึงชนะ ถ้าเรียงผิด <code>:hover</code> อาจไม่ทำงาน</p></div>
+
+        <h3>2) structural — เลือกตามตำแหน่งใน parent</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">css</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="css">li:first-child { }       /* li ตัวแรกใน parent */
+li:last-child { }        /* li ตัวท้าย */
+li:only-child { }        /* li ที่เป็นลูกคนเดียว */
+li:nth-child(odd) { }    /* ตัวคี่ (even = คู่, 3n = ทุก 3 ตัว) */
+
+p:first-of-type { }      /* p ตัวแรก "ในหมู่ p ด้วยกัน" */
+p:nth-of-type(2) { }     /* p ตัวที่ 2 */
+img:only-of-type { }     /* img ตัวเดียวใน parent */
+
+div:empty { }            /* div ที่ไม่มีลูกเลย (แม้แต่ข้อความ) */</code></pre>
+        </div>
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th>คู่ที่คนสับสน</th><th>นับยังไง</th><th>ตัวอย่าง</th></tr></thead>
+          <tbody>
+            <tr><td><code>:nth-child(2)</code></td><td>นับ<strong>ลูกทุกตัว</strong>ไม่สน tag แล้วดูว่าตัวที่ 2 ใช่ tag นี้ไหม</td><td>ถ้าลูกคือ <code>h2, p, p</code> → <code>p:nth-child(2)</code> จับ p ตัวแรก</td></tr>
+            <tr><td><code>:nth-of-type(2)</code></td><td>นับ<strong>เฉพาะ tag เดียวกัน</strong> แล้วเอาตัวที่ 2</td><td>จากชุดเดิม → <code>p:nth-of-type(2)</code> จับ p ตัวที่สอง</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>3) ฟอร์ม + pseudo-class สมัยใหม่</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">css</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="css">/* ฟอร์ม */
+input:checked { }        /* checkbox/radio ที่ถูกติ๊ก */
+input:disabled { }       /* ช่องที่ถูกปิดใช้งาน */
+input:enabled { }        /* ช่องที่ใช้งานได้ */
+
+/* โฟกัสแบบละเอียด */
+form:focus-within { }    /* form ที่ "มีลูกข้างใน" กำลังถูกโฟกัส */
+button:focus-visible { } /* โฟกัสที่เห็นชัด (กด Tab) ไม่ใช่คลิกเมาส์ */
+
+/* ตัวกรอง / ล้ำสมัย */
+p:not(.skip) { }         /* ทุก p ที่ "ไม่" มี class skip */
+:is(h1, h2, h3) { }      /* จับ h1 หรือ h2 หรือ h3 (เขียนย่อ) */
+:where(.a, .b) { }       /* เหมือน :is() แต่ specificity = 0 */
+article:has(img) { }     /* article ที่ "ข้างในมี img" (parent selector!) */
+
+/* พิเศษ */
+:root { }                /* element ราก (= html) — ไว้ตั้งตัวแปร CSS */
+section:target { }       /* section ที่ถูกชี้มาจากลิงก์ #id */</code></pre>
+        </div>
+        <div class="callout info"><span class="c-icon">🧠</span><p><strong>:is() vs :where():</strong> ผลการเลือกเหมือนกันเป๊ะ ต่างกันที่ <code>:is()</code> คิด specificity จาก selector ข้างใน แต่ <code>:where()</code> = 0 เสมอ — จึงเหมาะกับ "ค่าเริ่มต้น" ที่อยากให้ override ง่าย ๆ ส่วน <code>:has()</code> คือ "parent selector" ที่รอกันมานาน — เลือกพ่อจากลูกข้างในได้!</p></div>
+
+        <h3>4) pseudo-element — เสกชิ้นส่วนใหม่ (<code>::</code>)</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">css</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="css">/* เสกชิ้นส่วนก่อน/หลัง element (ต้องมี content เสมอ) */
 .required::after {
-  content: " *";         /* ต้องมี content เสมอ (ว่าง ๆ ก็ต้องใส่) */
+  content: " *";         /* ว่าง ๆ ก็ต้องใส่ content */
   color: #d64545;
 }
-
 .quote::before {
   content: "“";
   font-size: 2.5em;
   color: #2965f1;
   display: block;
-}</code></pre>
-        </div>
+}
 
-        <div class="callout tip"><span class="c-icon">💡</span><p><code>::before</code>/<code>::after</code> + <code>content</code> คือคู่หูที่ใช้ทำ: เครื่องหมายคำพูดตกแต่ง, bullet แบบกำหนดเอง, ป้าย "New!", เส้นใต้แอนิเมต, tooltip — โดย HTML สะอาดเหมือนเดิม</p></div>
+/* จัดสไตล์ "ส่วนหนึ่ง" ของข้อความ */
+p::first-line { }        /* บรรทัดแรกของย่อหน้า */
+p::first-letter { }      /* ตัวอักษรตัวแรก (ทำ drop cap ตัวใหญ่ ๆ) */
+
+/* ส่วนที่เกี่ยวกับผู้ใช้ */
+input::placeholder { }   /* ข้อความตัวอย่างในช่องกรอก */
+::selection { }          /* ข้อความที่ถูกไฮไลต์เลือก (ลากเมาส์) */
+li::marker { }           /* จุด bullet / หมายเลขของลิสต์ */</code></pre>
+        </div>
+        <div class="callout tip"><span class="c-icon">💡</span><p><code>::before</code>/<code>::after</code> + <code>content</code> คือคู่หูที่ใช้ทำ: เครื่องหมายคำพูดตกแต่ง, bullet แบบกำหนดเอง, ป้าย "New!", เส้นใต้แอนิเมต, tooltip — โดย HTML สะอาดเหมือนเดิม • ส่วน <code>::selection</code> ใช้เปลี่ยนสีตอนผู้ใช้ลากเลือกข้อความ (เว็บนี้ก็ทำ! ลองลากเลือกข้อความดู)</p></div>
 
         <div class="lab" data-mode="css">
           <div class="lab-bar">
@@ -1245,6 +1349,30 @@ tr:hover { background: #cfe0ff; }
               "options": ["display", "content", "position", "z-index"],
               "answer": 1,
               "explain": "ไม่มี content (แม้แต่ \"\") pseudo-element จะไม่ถูกสร้าง — กฎเหล็กของ ::before/::after"
+            },
+            {
+              "q": "ใช้ pseudo-class ของลิงก์ทั้ง 4 ตัว ต้องเรียงลำดับอย่างไรถึงจะทำงานถูก?",
+              "options": [":hover → :active → :link → :visited", ":link → :visited → :hover → :active", ":visited → :link → :active → :hover", "เรียงยังไงก็ได้"],
+              "answer": 1,
+              "explain": "กฎ LVHA (LoVe HAte) — ทั้ง 4 ตัวมี specificity เท่ากัน ตัวเขียนทีหลังชนะ จึงต้องเรียง :link → :visited → :hover → :active"
+            },
+            {
+              "q": "<code>p:nth-child(2)</code> ต่างจาก <code>p:nth-of-type(2)</code> ยังไง?",
+              "options": ["ไม่ต่างกันเลย", "nth-child นับลูกทุกตัวไม่สน tag / nth-of-type นับเฉพาะ p ด้วยกัน", "nth-of-type เร็วกว่า", "nth-child ใช้กับ p ไม่ได้"],
+              "answer": 1,
+              "explain": "nth-child(2) = ลูกตัวที่ 2 (นับทุก tag) แล้วเช็คว่าใช่ p ไหม — ส่วน nth-of-type(2) = นับเฉพาะ p แล้วเอาตัวที่ 2"
+            },
+            {
+              "q": "pseudo-class ใดได้ฉายาว่า \"parent selector\" เพราะเลือกพ่อจากลูกข้างในได้?",
+              "options": [":is()", ":where()", ":has()", ":not()"],
+              "answer": 2,
+              "explain": "article:has(img) = เลือก article ที่ข้างในมี img — ความสามารถที่ CSS รอมานานหลายปี"
+            },
+            {
+              "q": "เลือก checkbox ที่ถูกติ๊กแล้ว ใช้ pseudo-class ใด?",
+              "options": [":selected", ":checked", ":active", ":ticked"],
+              "answer": 1,
+              "explain": "input:checked — ใช้จัดสไตล์ช่องที่ติ๊กแล้ว เช่น ทำ custom checkbox"
             }
           ]
           </script>

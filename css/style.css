@@ -1497,6 +1497,32 @@ body.drawer-open { overflow: hidden; }   /* ล็อก scroll พื้นห�
 .comb-readout b { color: #7fd6c2; }
 .comb-readout .cr-desc { color: #a5d98d; }
 
+/* ---------- attribute selector lab ---------- */
+.attr-lab { margin: 1.6rem 0; border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border)); border-radius: var(--radius); overflow: hidden; background: var(--surface-2); box-shadow: var(--shadow-sm); }
+.attr-bar { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; padding: .6rem .9rem; background: color-mix(in srgb, var(--accent) 12%, var(--surface)); border-bottom: 1px solid var(--border); }
+.attr-bar .attr-title { font-family: 'Prompt'; font-weight: 600; font-size: .92rem; }
+.attr-controls { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; padding: .7rem .9rem; border-bottom: 1px solid var(--border); background: var(--surface); }
+.attr-seg { display: inline-flex; flex-wrap: wrap; gap: 5px; }
+.attr-seg button { font-family: 'JetBrains Mono'; font-size: .78rem; font-weight: 700; padding: .35rem .65rem; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface-2); color: var(--muted); cursor: pointer; transition: all .16s; }
+.attr-seg button:hover { color: var(--text); border-color: var(--accent); transform: translateY(-1px); }
+.attr-seg button.on { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: var(--shadow-sm); }
+.attr-reset { font-family: 'Sarabun'; font-size: .82rem; padding: .35rem .8rem; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface-2); color: var(--muted); cursor: pointer; transition: all .16s; }
+.attr-reset:hover { color: var(--bad); border-color: var(--bad); }
+.attr-stage { display: flex; flex-wrap: wrap; gap: 10px; padding: 16px; background: radial-gradient(var(--border) 1px, transparent 1px) 0 0 / 16px 16px, var(--surface); }
+.attr-stage .ab-item { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; border: 1px dashed var(--border-strong); border-radius: 10px; padding: 9px 12px; background: var(--surface); transition: background .2s, border-color .2s, box-shadow .2s, transform .2s; }
+.attr-stage .ab-src { font-family: 'JetBrains Mono'; font-size: .66rem; color: var(--muted); background: var(--surface-2); padding: 2px 6px; border-radius: 5px; }
+.attr-stage .ab-item.hit { background: var(--accent-soft); border: 2px solid var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); transform: translateY(-2px); }
+.attr-stage .ab-item.hit .ab-src { color: var(--accent-strong); font-weight: 700; }
+.attr-stage a { color: var(--accent); text-decoration: none; font-size: .85rem; }
+.attr-stage input { font-size: .8rem; padding: 3px 6px; max-width: 130px; }
+.attr-stage button { font-size: .8rem; }
+.attr-stage .tag { font-size: .82rem; }
+.attr-stage p { margin: 0; font-size: .82rem; }
+.attr-readout { padding: .7rem .9rem; background: var(--code-bg); color: var(--code-text); font-family: 'JetBrains Mono'; font-size: .8rem; line-height: 1.6; }
+.attr-readout .ar-sel { color: #82aaff; font-weight: 700; }
+.attr-readout b { color: #7fd6c2; }
+.attr-readout .ar-desc { color: #a5d98d; }
+
 /* ---------- ลดการเคลื่อนไหว ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }

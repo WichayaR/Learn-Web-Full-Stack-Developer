@@ -273,7 +273,76 @@
     readout.innerHTML = '<span class="cr-desc">กด selector ด้านบนเพื่อดูว่าแต่ละ combinator เลือก element ไหน</span>';
   }
 
+  /* ===================== ATTRIBUTE SELECTORS ===================== */
+  function initAttr(lab) {
+    const SAMPLE = [
+      { tag: 'a', attrs: { href: 'https://example.com' }, text: 'example.com' },
+      { tag: 'a', attrs: { href: 'https://youtube.com/watch' }, text: 'youtube' },
+      { tag: 'a', attrs: { href: '/local' }, text: 'ลิงก์ภายใน' },
+      { tag: 'a', attrs: { href: 'report.pdf' }, text: 'report.pdf' },
+      { tag: 'input', attrs: { type: 'email', placeholder: 'type=email' } },
+      { tag: 'input', attrs: { type: 'text', placeholder: 'type=text' } },
+      { tag: 'button', attrs: { disabled: '' }, text: 'disabled' },
+      { tag: 'div', attrs: { 'data-role': 'card' }, text: 'data-role=card' },
+      { tag: 'span', attrs: { class: 'tag big' }, text: 'class="tag big"' },
+      { tag: 'p', attrs: { lang: 'en-US' }, text: 'lang=en-US' },
+      { tag: 'p', attrs: { lang: 'th' }, text: 'lang=th' },
+    ];
+    const SELS = [
+      { sel: '[href]', desc: 'มี href (ค่าอะไรก็ได้)' },
+      { sel: '[href^="https"]', desc: '^ ขึ้นต้นด้วย https' },
+      { sel: '[href$=".pdf"]', desc: '$ ลงท้ายด้วย .pdf' },
+      { sel: '[href*="youtube"]', desc: '* มี youtube อยู่' },
+      { sel: '[type="email"]', desc: '= เท่ากับ email เป๊ะ' },
+      { sel: '[disabled]', desc: 'มี attribute disabled' },
+      { sel: '[class~="big"]', desc: '~ มีคำว่า "big" เป็นคำ ๆ' },
+      { sel: '[lang|="en"]', desc: '| คือ en หรือขึ้นต้น en-' },
+    ];
+    const bar = el('div', 'attr-bar', '<span class="attr-title">🎯 Attribute Selectors — กดแล้วดูว่าจับตัวไหน</span>');
+    const ctrls = el('div', 'attr-controls');
+    const seg = el('div', 'attr-seg');
+    const stage = el('div', 'attr-stage');
+    const readout = el('div', 'attr-readout');
+
+    SAMPLE.forEach((s) => {
+      const item = el('div', 'ab-item');
+      const attrStr = Object.keys(s.attrs).map((k) => (s.attrs[k] === '' ? k : k + '="' + s.attrs[k] + '"')).join(' ');
+      item.appendChild(el('code', 'ab-src', '&lt;' + s.tag + (attrStr ? ' ' + attrStr : '') + '&gt;'));
+      const real = document.createElement(s.tag);
+      Object.keys(s.attrs).forEach((k) => real.setAttribute(k, s.attrs[k]));
+      if (s.text != null) real.textContent = s.text;
+      item.appendChild(real);
+      stage.appendChild(item);
+    });
+    stage.addEventListener('click', (e) => { if (e.target.tagName === 'A') e.preventDefault(); });
+
+    const btns = {};
+    function clearHits() { stage.querySelectorAll('.ab-item').forEach((n) => n.classList.remove('hit')); }
+    SELS.forEach((c) => {
+      const b = el('button', null, esc(c.sel)); b.type = 'button';
+      b.addEventListener('click', () => {
+        Object.values(btns).forEach((x) => x.classList.remove('on'));
+        b.classList.add('on');
+        clearHits();
+        const hits = stage.querySelectorAll(c.sel);
+        hits.forEach((n) => { const it = n.closest('.ab-item'); if (it) it.classList.add('hit'); });
+        readout.innerHTML = '<span class="ar-sel">' + esc(c.sel) + '</span> จับได้ <b>' + hits.length + '</b> ตัว — <span class="ar-desc">' + esc(c.desc) + '</span>';
+      });
+      btns[c.sel] = b; seg.appendChild(b);
+    });
+    const reset = el('button', 'attr-reset', 'ล้าง'); reset.type = 'button';
+    reset.addEventListener('click', () => {
+      Object.values(btns).forEach((x) => x.classList.remove('on'));
+      clearHits();
+      readout.innerHTML = '<span class="ar-desc">กด attribute selector ด้านบนเพื่อดูว่าแต่ละแบบจับ element ไหน</span>';
+    });
+    ctrls.appendChild(seg); ctrls.appendChild(reset);
+    lab.append(bar, ctrls, stage, readout);
+    readout.innerHTML = '<span class="ar-desc">กด attribute selector ด้านบนเพื่อดูว่าแต่ละแบบจับ element ไหน</span>';
+  }
+
   document.querySelectorAll('.boxmodel-lab').forEach(initBoxModel);
   document.querySelectorAll('.flex-lab').forEach(initFlex);
   document.querySelectorAll('.comb-lab').forEach(initCombinator);
+  document.querySelectorAll('.attr-lab').forEach(initAttr);
 })();
