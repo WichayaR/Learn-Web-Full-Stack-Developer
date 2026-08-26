@@ -33,7 +33,7 @@
       { nav: 'html', href: 'html-course.html', ico: '&lt;/&gt;', ic: '#e44d26', name: 'HTML', meta: 'โครงสร้าง • 10 บท' },
       { nav: 'css', href: 'css-course.html', ico: '{ }', ic: '#2965f1', name: 'CSS', meta: 'จัดสไตล์ • 11 บท' },
       { nav: 'js', href: 'js-course.html', ico: 'JS', ic: '#caa212', name: 'JavaScript', meta: 'เขียนโปรแกรม • 13 บท' },
-      { nav: 'react', href: 'react-course.html', ico: '⚛️', ic: '#0891b2', name: 'React', meta: 'component • 8 บท' },
+      { nav: 'react', href: 'react-course.html', ico: '⚛️', ic: '#0891b2', name: 'React', meta: 'UI & MERN • 10 บท' },
     ] },
     { name: 'Backend & Data', gc: '#059669', items: [
       { nav: 'node', href: 'node-course.html', ico: '🟢', ic: '#4f8a3d', name: 'Node.js', meta: 'เซิร์ฟเวอร์ • 8 บท' },

@@ -41,8 +41,8 @@
     '    if(root){try{root.unmount()}catch(x){}}' +
     '    r.innerHTML="";root=ReactDOM.createRoot(r);' +
     '    var render=function(el){root.render(el)};' +
-    '    (new Function("React","ReactDOM","useState","useEffect","useRef","useMemo","useCallback","render",compiled+"\\n//# sourceURL=lab.jsx"))' +
-    '      (React,ReactDOM,React.useState,React.useEffect,React.useRef,React.useMemo,React.useCallback,render);' +
+    '    (new Function("React","ReactDOM","useState","useEffect","useRef","useMemo","useCallback","useContext","createContext","useReducer","useId","render",compiled+"\\n//# sourceURL=lab.jsx"))' +
+    '      (React,ReactDOM,React.useState,React.useEffect,React.useRef,React.useMemo,React.useCallback,React.useContext,React.createContext,React.useReducer,React.useId,render);' +
     '    send({ok:true});' +
     '  }catch(e){send({err:e.message})}' +
     '}' +

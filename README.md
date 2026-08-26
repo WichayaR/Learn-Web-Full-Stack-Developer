@@ -62,13 +62,13 @@ streaming และ tool-call (MCP) ให้เห็นภาพ — ทั้
 
 | กลุ่ม | หลักสูตร (จำนวนบท) |
 |---|---|
-| **Frontend** | HTML (10) · CSS (11) · JavaScript (13) · React (8) |
+| **Frontend** | HTML (10) · CSS (11) · JavaScript (13) · React (10) |
 | **Backend & Data** | Node.js (8) · SQL & Database (9) · MongoDB (8) |
 | **Modern Stack** | TypeScript (8) · TailwindCSS (7) · Next.js (8) |
 | **Security & AI** | Auth & Web Security (8) · AI & Modern Protocols (8) |
 | **พื้นฐาน & เครื่องมือ** | คอมพิวเตอร์ & อินเทอร์เน็ต (7) · Terminal & File System (6) · Git & GitHub (8) · System & Business Design (6) |
 
-> รวม **133 บทเรียน** — ทุกบทประกอบด้วย คำอธิบาย → ตัวอย่างโค้ด → Lab ลงมือทำ → Checkpoint ท้ายบท
+> รวม **135 บทเรียน** — ทุกบทประกอบด้วย คำอธิบาย → ตัวอย่างโค้ด → Lab ลงมือทำ → Checkpoint ท้ายบท
 
 นอกจากคอร์สเรียน ยังมีหน้าเสริม:
 - 🛠️ **Project Workshop** — เวิร์กชอปสร้างของจริง **7 ชิ้น** เรียงจากง่ายไปท้าทาย (การ์ดโปรไฟล์, เครื่องคิดเลข,
@@ -85,7 +85,7 @@ streaming และ tool-call (MCP) ให้เห็นภาพ — ทั้
 | ประเภท | จำนวน | ตัวอย่าง |
 |---|---|---|
 | **Lab generic** (เขียนโค้ดเห็นผล) | 57 | HTML/CSS/JS/Tailwind — แก้ใน textarea แล้วเรนเดอร์ใน iframe |
-| **Lab simulator** (จำลองระบบ) | 46 | React, Node, SQL, Mongo, TypeScript, AI chatbot |
+| **Lab simulator** (จำลองระบบ) | 48 | React, Node, SQL, Mongo, TypeScript, AI chatbot |
 | **Lab พิเศษ** (interactive widget) | 4 | Git terminal จำลอง, BMC เติมได้, Use Case builder |
 | **Project workshop** | 7 | โปรเจกต์ครบวงจรใน `projects.html` |
 
@@ -117,7 +117,7 @@ Learn Web - Full Stack Developer/
 ├── html-course.html        หลักสูตร HTML (10 บท)
 ├── css-course.html         หลักสูตร CSS (11 บท)
 ├── js-course.html          หลักสูตร JavaScript (13 บท)
-├── react-course.html       หลักสูตร React (8 บท)
+├── react-course.html       หลักสูตร React (10 บท)
 ├── ts-course.html          หลักสูตร TypeScript (8 บท)
 ├── tailwind-course.html    หลักสูตร TailwindCSS (7 บท)
 ├── next-course.html        หลักสูตร Next.js (8 บท)

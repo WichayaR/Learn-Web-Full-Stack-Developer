@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>React — LearnWeb เรียนเขียนเว็บภาษาไทย</title>
-  <meta name="description" content="เรียน React ภาษาไทย 8 บท ตั้งแต่ component/JSX ถึง state, useEffect และ fetch API พร้อม playground เขียน JSX เห็นผลจริง">
+  <meta name="description" content="เรียน React ภาษาไทย 10 บท ตั้งแต่สถาปัตยกรรม MERN, JSX, Props, useState, useEffect, Context API ถึง React Router และ API Integration พร้อม interactive playground เห็นผลจริง">
   <link rel="stylesheet" href="css/style.css">
   <script>
     document.documentElement.dataset.theme =
@@ -16,13 +16,14 @@
 
   <div id="read-progress"></div>
 
+  <!-- ========== Navbar ========== -->
   <nav class="navbar">
     <div class="container">
       <a class="brand" href="index.html">
         <span class="brand-mark">&lt;/&gt;</span>
         <span>LearnWeb<small>HTML • CSS • JS</small></span>
       </a>
-            <div class="nav-actions">
+      <div class="nav-actions">
         <a class="nav-cta" href="html-course.html">🚀 เริ่มเรียน</a>
 
         <button id="theme-toggle" class="theme-switch" role="switch" aria-checked="false" aria-label="สลับโหมดสว่าง/มืด">
@@ -38,27 +39,31 @@
     </div>
   </nav>
 
+  <!-- ========== Page Header ========== -->
   <header class="page-header">
     <div class="container">
       <span class="crumb">🏠 <a href="index.html">หน้าแรก</a> → React</span>
-      <h1><span class="logo-badge">⚛️</span> React — สร้าง UI แบบ component</h1>
-      <p class="desc">เมื่อหน้าเว็บเริ่มซับซ้อน การแก้ DOM ด้วยมือ (บท JS ที่ 8) เริ่มปวดหัว — <strong>React</strong> คือ library ที่ให้คุณบอก "หน้าตาควรเป็นอย่างไร" จาก<strong>ข้อมูล (state)</strong> แล้วมันจัดการ DOM ให้เอง และที่พิเศษ: <strong>ทุก Lab คุณเขียน JSX แล้วเห็น component render จริง</strong> คลิกปุ่มแล้ว state เปลี่ยนต่อหน้า (ต้องต่ออินเทอร์เน็ตครั้งเดียวเพื่อโหลด React)</p>
+      <h1><span class="logo-badge">⚛️</span> React — สร้าง UI ยุคใหม่ <br>แบบ Component &amp; MERN Stack</h1>
+      <p class="desc">เมื่อหน้าเว็บเริ่มซับซ้อน การแก้ไข DOM ด้วยมือเริ่มจัดการยาก — <strong>React</strong> คือไลบรารีที่เปลี่ยนวิธีคิดมาเป็น <strong>UI = f(state)</strong> โดยบอกว่า "หน้าตาควรเป็นอย่างไรจากข้อมูล (state)" แล้ว React จัดการเรนเดอร์ให้เองอย่างแม่นยำ พร้อมเชื่อมต่อสถาปัตยกรรม <strong>MERN Stack</strong> และ <strong>React Playground</strong> ที่คุณเขียน JSX แล้วเห็นผลตอบสนองทันทีในเบราว์เซอร์!</p>
     </div>
   </header>
 
   <div class="container course-layout">
 
+    <!-- ========== สารบัญ (10 บท) ========== -->
     <aside class="toc">
-      <div class="toc-title">สารบัญ (8 บท)</div>
+      <div class="toc-title">สารบัญ (10 บท)</div>
       <ul>
-        <li><a href="#l1"><span class="n">01</span> React และ component แรก</a></li>
-        <li><a href="#l2"><span class="n">02</span> JSX</a></li>
-        <li><a href="#l3"><span class="n">03</span> Props</a></li>
-        <li><a href="#l4"><span class="n">04</span> State (useState)</a></li>
-        <li><a href="#l5"><span class="n">05</span> Events</a></li>
-        <li><a href="#l6"><span class="n">06</span> useEffect และ list</a></li>
-        <li><a href="#l7"><span class="n">07</span> ยก state ขึ้น + render ตามเงื่อนไข</a></li>
-        <li><a href="#l8"><span class="n">08</span> fetch ข้อมูลใน React</a></li>
+        <li><a href="#l1"><span class="n">01</span> ภาพรวม, MERN &amp; Mental Model</a></li>
+        <li><a href="#l2"><span class="n">02</span> โครงสร้างไฟล์, JSX &amp; Vite/Tailwind</a></li>
+        <li><a href="#l3"><span class="n">03</span> Props — การส่งต่อข้อมูลพ่อสู่ลูก</a></li>
+        <li><a href="#l4"><span class="n">04</span> State &amp; useState — ความจำของ UI</a></li>
+        <li><a href="#l5"><span class="n">05</span> Events &amp; Controlled Components</a></li>
+        <li><a href="#l6"><span class="n">06</span> Lifting State, Conditional &amp; Lists</a></li>
+        <li><a href="#l7"><span class="n">07</span> useEffect — Side Effects &amp; Lifecycle</a></li>
+        <li><a href="#l8"><span class="n">08</span> Context API — จัดการ State ส่วนกลาง</a></li>
+        <li><a href="#l9"><span class="n">09</span> React Router — ระบบเส้นทางและ SPA</a></li>
+        <li><a href="#l10"><span class="n">10</span> API Integration &amp; MERN Stack</a></li>
       </ul>
     </aside>
 
@@ -68,64 +73,114 @@
       <section class="lesson" id="l1">
         <div class="lesson-head">
           <span class="lesson-num">1</span>
-          <h2>React คืออะไร และ component แรก</h2>
-          <span class="tag">พื้นฐานมาก</span>
+          <h2>ภาพรวม, สถาปัตยกรรม MERN และ React Mental Model</h2>
+          <span class="tag">ภาพรวม • สถาปัตยกรรม</span>
         </div>
 
-        <p>React มองหน้าเว็บเป็น<strong>ชิ้นส่วนย่อย ๆ (component)</strong> ที่ประกอบกัน — ปุ่มหนึ่งอัน, การ์ดหนึ่งใบ, ฟอร์มหนึ่งชุด ล้วนเป็น component ที่รับข้อมูลเข้าและ "render" หน้าตาออกมา เหมือนฟังก์ชันที่รับ input คืน UI</p>
+        <p><strong>React</strong> คือ JavaScript Library สำหรับสร้าง User Interface (UI) ที่ได้รับความนิยมสูงสุดในโลก พัฒนาโดย Meta โดยมีแหล่งเรียนรู้ทางการคือ <strong><a href="https://react.dev" target="_blank" rel="noopener">react.dev</a></strong> (Learn React) และมีวิสัยทัศน์หลัก (<strong>Our North Star</strong>) ร่วมกันคือ <em>"มุ่งเน้นการทำให้การพัฒนา User Experience (UX) ที่ดีเยี่ยมทำได้ง่ายที่สุด"</em></p>
+
+        <h3>1. สถาปัตยกรรม MERN Stack (Full-Stack Architecture)</h3>
+        <p>ในการพัฒนาเว็บแอปพลิเคชันยุคใหม่ MERN Stack แบ่งบทบาทหน้าที่การทำงานอย่างเป็นระบบและชัดเจน:</p>
 
         <div class="code-block">
-          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
-<pre><code data-lang="js">// component = ฟังก์ชันที่ชื่อขึ้นด้วยตัวพิมพ์ใหญ่ คืน JSX (หน้าตา)
-function Welcome() {
-  return &lt;h1&gt;สวัสดี React!&lt;/h1&gt;;
-}
-
-// render = เอา component ไปแสดง (Lab จัดการให้ คุณแค่เรียก)
-render(&lt;Welcome /&gt;);</code></pre>
+          <div class="code-bar"><span class="code-lang">ascii</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code>┌────────────────────────┐         HTTP Request (JSON)         ┌────────────────────────┐
+│  Client / Front End    │ ─────────────────────────────────&gt; │   Server / Backend     │
+│  (React.js + Hooks)    │ &lt;───────────────────────────────── │  (Node.js + Express)   │
+└────────────────────────┘        HTTP Response (Data/UI)      └───────────┬────────────┘
+                                                                           │ Data Request
+                                                                           │ &amp; Response
+                                                               ┌───────────▼────────────┐
+                                                               │       Database         │
+                                                               │  (MongoDB / Mongoose)  │
+                                                               └────────────────────────┘</code></pre>
         </div>
 
-        <p>แก่นของ React คือสูตรนี้: <strong>UI = f(state)</strong> — หน้าตา (UI) เป็นผลลัพธ์ของข้อมูล (state) เมื่อ state เปลี่ยน React จะ render หน้าตาใหม่ให้เอง คุณไม่ต้องไป <code>querySelector</code> + แก้ทีละจุดอีก</p>
+        <ul>
+          <li><strong>Client / Front End (React)</strong>: รับผิดชอบการแสดงผล UI, รับการกดคลิกจากผู้ใช้, และส่ง <strong>HTTP Request</strong> ขอข้อมูลจากเซิร์ฟเวอร์ พร้อมนำ <strong>HTTP Response</strong> มาแสดงผล</li>
+          <li><strong>Server / Backend (Node.js &amp; Express)</strong>: รับ Request, ตรวจสอบสิทธิ์ (Auth), ประมวลผล Business Logic, และคุยกับ Database</li>
+          <li><strong>Database (MongoDB / SQL)</strong>: จัดเก็บข้อมูลถาวร ตอบสนอง Data Request/Response กับฝั่ง Backend</li>
+        </ul>
 
-        <div class="callout tip"><span class="c-icon">💡</span><p><strong>กติกาของ Lab:</strong> เขียน component แล้วบรรทัดท้ายเรียก <code>render(&lt;ชื่อ /&gt;)</code> — คลิกปุ่มในช่องผลลัพธ์ขวาเพื่อดูว่า component ตอบสนองได้ (ต้องต่ออินเทอร์เน็ตครั้งแรกเพื่อโหลด React)</p></div>
+        <h3>2. React Mental Model — มอง UI เป็นต้นไม้และตัวต่อ</h3>
+        <p>การเข้าใจ React ต้องเริ่มจากการปรับวิธีคิด (Mental Model):</p>
+        <ul>
+          <li><strong>Component เสมือนตัวต่อเลโก้ (Lego Bricks)</strong>: เราสร้างชิ้นส่วนเล็ก ๆ เช่น <code>&lt;Button /&gt;</code>, <code>&lt;Card /&gt;</code>, <code>&lt;Navbar /&gt;</code> แล้วนำมาประกอบกันเป็นหน้าจอใหญ่</li>
+          <li><strong>UI Tree (ต้นไม้ของ Component)</strong>: React จัดการชิ้นส่วนเป็นลำดับชั้น (Hierarchy) จาก Parent component ลงไปยัง Child component</li>
+          <li><strong>Declarative UI (UI = f(state))</strong>: แทนที่จะสั่งทีละขั้นว่า "ไปหา element นี้แล้วเปลี่ยนสี" (Imperative DOM) เราแค่ประกาศว่า <em>"ถ้าข้อมูล (state) มีค่าเป็น X หน้าตาต้องเป็นแบบนี้"</em> แล้ว React จะคำนวณความต่างและอัปเดตหน้าจอให้อัตโนมัติ</li>
+        </ul>
+
+        <h3>3. Virtual DOM &amp; วงจรการแสดงผล 4 ขั้นตอน (Rendering Process)</h3>
+        <p>เวลาที่ข้อมูลในหน้าเว็บเปลี่ยน React มีกระบวนการอัปเดตหน้าจอที่มีประสิทธิภาพสูงผ่าน 4 ขั้นตอน:</p>
+
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th>ขั้นตอน</th><th>ชื่อกระบวนการ</th><th>สิ่งที่เกิดขึ้น</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1. Trigger</strong></td><td>กระตุ้นการ Render</td><td>เกิดขึ้นเมื่อหน้าเว็บโหลดครั้งแรก (Initial render) หรือเมื่อ State มีการเปลี่ยนแปลง (เช่น กดปุ่มแล้วเรียก <code>setState</code>)</td></tr>
+            <tr><td><strong>2. Render</strong></td><td>ประมวลผล Component</td><td>React เรียกฟังก์ชัน Component เพื่อสร้าง <strong>Virtual DOM</strong> (โครงสร้าง UI จำลองในหน่วยความจำ)</td></tr>
+            <tr><td><strong>3. Commit</strong></td><td>นำไปปรับใช้จริง</td><td>React นำผลลัพธ์จาก Virtual DOM ไปเขียนลงใน <strong>Real DOM</strong> ของเบราว์เซอร์ โดยใช้ <strong>Reconciler / Diffing Algorithm</strong> เพื่อแก้เฉพาะจุดที่เปลี่ยนแปลงจริง ๆ</td></tr>
+            <tr><td><strong>4. Browser Paint</strong></td><td>วาดพิกเซลบนหน้าจอ</td><td>เบราว์เซอร์ทำการ Paint พิกเซลใหม่ลงบนหน้าจอให้ผู้ใช้มองเห็น</td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p><strong>ทำไม React ถึงเร็ว?</strong> เพราะการแก้ Real DOM โดยตรงกินพลังงานเครื่องมาก React จึงใช้ <strong>Diffing Algorithm</strong> เปรียบเทียบ Virtual DOM ต้นไม้เก่ากับต้นไม้ใหม่ แล้วอัปเดตเฉพาะ Node ที่เปลี่ยนเท่านั้น ไม่ต้องล้างสร้างใหม่ทั้งหน้า</p></div>
 
         <div class="react-lab">
           <div class="react-bar">
-            <span class="react-title">🧪 Lab 1.1 — component แรกที่คลิกได้</span>
+            <span class="react-title">🧪 Lab 1.1 — Component แรกและสูตร UI = f(state)</span>
             <span class="react-mode">JSX</span>
             <button class="btn btn-sm btn-primary react-run">▶ รัน</button>
             <button class="btn btn-sm btn-ghost react-reset">↺ รีเซ็ต</button>
             <button class="btn btn-sm btn-ghost react-solution">💡 ดูเฉลย</button>
           </div>
-          <p class="react-task"><b>โจทย์:</b> ① รันดู component <code>Card</code> ที่ render ชื่อและปุ่ม ② แก้ข้อความใน JSX แล้วดูผลอัปเดต (พิมพ์แล้วรันอัตโนมัติ) ③ ลองเพิ่มแท็ก <code>&lt;p&gt;</code> อีกย่อหน้า</p>
+          <p class="react-task"><b>โจทย์:</b> ① ดูโค้ด Component <code>App</code> ที่คืน UI ตามสูตร UI = f(state) ② แก้ไขข้อความในป้าย Badge และเพิ่มข้อความแนะนำตัว ③ สังเกตว่า React เรนเดอร์ component เข้าไปยัง <code>render(&lt;App /&gt;)</code> ด้านล่าง</p>
           <div class="react-body">
-            <div class="react-editor"><textarea class="react-code" spellcheck="false">function Card() {
+            <div class="react-editor"><textarea class="react-code" spellcheck="false">function App() {
+  const stack = "MERN Stack";
+  const concept = "UI = f(state)";
+
   return (
-    &lt;div style={{ padding: 16, border: "2px solid #0891b2", borderRadius: 12, fontFamily: "sans-serif" }}&gt;
-      &lt;h2 style={{ margin: 0 }}&gt;สวัสดี React ⚛️&lt;/h2&gt;
-      &lt;p&gt;นี่คือ component แรกของฉัน&lt;/p&gt;
-      &lt;button&gt;คลิกฉัน&lt;/button&gt;
+    &lt;div style={{ padding: 20, fontFamily: "sans-serif", background: "#f8fafc", borderRadius: 12, border: "2px solid #0891b2" }}&gt;
+      &lt;span style={{ background: "#0891b2", color: "#fff", padding: "4px 10px", borderRadius: 20, fontSize: 12, fontWeight: "bold" }}&gt;
+        ⚛️ React Core
+      &lt;/span&gt;
+      &lt;h2 style={{ color: "#0f172a", marginTop: 12 }}&gt;สถาปัตยกรรม {stack}&lt;/h2&gt;
+      &lt;p style={{ color: "#475569", lineHeight: 1.6 }}&gt;
+        หัวใจสำคัญของ React คือ &lt;strong style={{ color: "#0891b2" }}&gt;{concept}&lt;/strong&gt; — เมื่อข้อมูลเปลี่ยน หน้าจอจะอัปเดตอัตโนมัติผ่าน Virtual DOM Diffing
+      &lt;/p&gt;
+      &lt;button style={{ background: "#0891b2", color: "#fff", border: "none", padding: "8px 16px", borderRadius: 6, cursor: "pointer" }}&gt;
+        เริ่มต้นเรียนรู้ 🚀
+      &lt;/button&gt;
     &lt;/div&gt;
   );
 }
 
-render(&lt;Card /&gt;);
+render(&lt;App /&gt;);
 </textarea></div>
             <div class="react-preview"></div>
           </div>
-          <p class="react-hint">💡 สังเกต <code>style={{ ... }}</code> — ใน JSX การใส่ style ใช้ object (วงเล็บปีกกาสองชั้น) และชื่อ property เป็น camelCase เช่น <code>borderRadius</code></p>
-          <script type="text/plain" class="react-solution-src">function Card() {
+          <p class="react-hint">💡 สังเกตการใส่ <code>{stack}</code> และ <code>{concept}</code> ใน JSX — ปีกกา <code>{ }</code> คือประตูเปิดให้เขียนนิพจน์ JavaScript ลงในแท็กหน้าตาได้โดยตรง</p>
+          <script type="text/plain" class="react-solution-src">function App() {
+  const stack = "MERN Stack (React + Node + Mongo)";
+  const concept = "UI = f(state)";
+
   return (
-    &lt;div style={{ padding: 16, border: "2px solid #0891b2", borderRadius: 12, fontFamily: "sans-serif" }}&gt;
-      &lt;h2 style={{ margin: 0 }}&gt;สวัสดี React ⚛️&lt;/h2&gt;
-      &lt;p&gt;นี่คือ component แรกของฉัน&lt;/p&gt;
-      &lt;p style={{ color: "#666" }}&gt;ย่อหน้าที่เพิ่มใหม่ ✨&lt;/p&gt;
-      &lt;button&gt;คลิกฉัน&lt;/button&gt;
+    &lt;div style={{ padding: 20, fontFamily: "sans-serif", background: "#f8fafc", borderRadius: 12, border: "2px solid #0891b2" }}&gt;
+      &lt;span style={{ background: "#0891b2", color: "#fff", padding: "4px 10px", borderRadius: 20, fontSize: 12, fontWeight: "bold" }}&gt;
+        ⚛️ React Core (JSD13)
+      &lt;/span&gt;
+      &lt;h2 style={{ color: "#0f172a", marginTop: 12 }}&gt;สถาปัตยกรรม {stack}&lt;/h2&gt;
+      &lt;p style={{ color: "#475569", lineHeight: 1.6 }}&gt;
+        หัวใจสำคัญของ React คือ &lt;strong style={{ color: "#0891b2" }}&gt;{concept}&lt;/strong&gt; — มอง UI เป็นตัวต่อ Lego ที่ประกอบกันบน UI Tree
+      &lt;/p&gt;
+      &lt;button style={{ background: "#0891b2", color: "#fff", border: "none", padding: "8px 16px", borderRadius: 6, cursor: "pointer", fontWeight: "bold" }}&gt;
+        พร้อมลุยบทที่ 2 🚀
+      &lt;/button&gt;
     &lt;/div&gt;
   );
 }
 
-render(&lt;Card /&gt;);
+render(&lt;App /&gt;);
 </script>
         </div>
 
@@ -134,16 +189,37 @@ render(&lt;Card /&gt;);
           <script type="application/json" class="cp-data">
           [
             {
-              "q": "แก่นของ React ที่บอกว่า \"หน้าตาเป็นผลลัพธ์ของข้อมูล\" เขียนเป็นสูตรได้ว่าอย่างไร?",
-              "options": ["UI = f(state)", "DOM = HTML + CSS", "render = querySelector", "app = npm start"],
-              "answer": 0,
-              "explain": "UI = f(state) — คุณจัดการข้อมูล (state) แล้ว React คำนวณหน้าตาให้เอง ไม่ต้องแก้ DOM ด้วยมือ"
+              "q": "ข้อใดเรียงลำดับขั้นตอนของ React Rendering Process ได้ถูกต้อง?",
+              "options": [
+                "Commit → Paint → Trigger → Render",
+                "Trigger → Render → Commit → Browser Paint",
+                "Paint → Commit → Render → Trigger",
+                "Render → Diffing → Trigger → Paint"
+              ],
+              "answer": 1,
+              "explain": "ลำดับคือ 1) Trigger (เหตุกระตุ้น) → 2) Render (คำนวณ Virtual DOM) → 3) Commit (เขียนลง Real DOM) → 4) Browser Paint (วาดพิกเซลขึ้นจอ)"
             },
             {
-              "q": "component ใน React คืออะไร?",
-              "options": ["ไฟล์ CSS", "ฟังก์ชันที่ชื่อขึ้นด้วยตัวพิมพ์ใหญ่และคืน JSX (หน้าตา)", "ตัวแปร global", "คำสั่ง SQL"],
+              "q": "ใน MERN Stack ส่วน Client (React) ทำหน้าที่คุยกับ Server ผ่านอะไร?",
+              "options": [
+                "SQL Query โดยตรง",
+                "HTTP Request / HTTP Response (รับ-ส่งข้อมูล JSON)",
+                "FTP File Upload",
+                "Direct Memory Access"
+              ],
               "answer": 1,
-              "explain": "component = ฟังก์ชันคืน UI — ชื่อต้องขึ้นด้วยตัวพิมพ์ใหญ่เพื่อให้ React แยกจากแท็ก HTML ธรรมดา"
+              "explain": "React อยู่ฝั่ง Client ติดต่อกับ Backend ผ่าน HTTP Request/Response โดยส่งข้อมูลแบบ JSON ไม่ต่อฐานข้อมูลโดยตรงเพื่อความปลอดภัย"
+            },
+            {
+              "q": "Diffing Algorithm ของ React ทำงานอย่างไร?",
+              "options": [
+                "ลบ DOM เก่าทิ้งทั้งหมดแล้ววาดใหม่ทุกครั้ง",
+                "เปรียบเทียบ Virtual DOM เก่าและใหม่ เพื่ออัปเดตเฉพาะ Element ที่เปลี่ยนแปลงจริงลง Real DOM",
+                "แปลง JSX เป็นภาษา C++",
+                "ส่งโค้ดไปให้ Browser Paint ทันทีโดยไม่ตรวจเช็ก"
+              ],
+              "answer": 1,
+              "explain": "Diffing Algorithm จะเทียบต้นไม้ Virtual DOM ใน RAM และเคาะเฉพาะส่วนที่ต่างไปอัปเดต Real DOM ทำให้ประหยัดทรัพยากรและทำงานได้เร็วมาก"
             }
           ]
           </script>
@@ -154,101 +230,153 @@ render(&lt;Card /&gt;);
       <section class="lesson" id="l2">
         <div class="lesson-head">
           <span class="lesson-num">2</span>
-          <h2>JSX — เขียน HTML ใน JavaScript</h2>
-          <span class="tag">พื้นฐาน</span>
+          <h2>โครงสร้างโปรเจกต์, JSX และ Tooling (Vite + Tailwind)</h2>
+          <span class="tag">โครงสร้าง • ไวยากรณ์</span>
         </div>
 
-        <p><strong>JSX</strong> คือ syntax ที่ให้เขียนหน้าตาคล้าย HTML ลงใน JS ได้เลย — แต่จริง ๆ มันถูกแปลง (โดย Babel) เป็น <code>React.createElement(...)</code> ข้างหลัง ดังนั้นจึงมีกฎต่างจาก HTML นิดหน่อย:</p>
+        <p><strong>JSX (JavaScript XML)</strong> คือส่วนขยายไวยากรณ์ที่ช่วยให้เราเขียนโครงสร้างหน้าตาเสมือน HTML ภายในไฟล์ JavaScript ได้โดยตรง เบื้องหลังจะถูกคอมไพล์เป็นคำสั่ง <code>React.createElement(...)</code></p>
 
+        <h3>1. กฎเหล็ก 5 ข้อของ JSX Syntax</h3>
         <div class="code-block">
-          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
-<pre><code data-lang="js">const name = "สมชาย";
-const items = ["กาแฟ", "ชา", "น้ำ"];
+          <div class="code-bar"><span class="code-lang">jsx</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="jsx">// 1. คืนค่าได้เพียง Root เดียว หรือห่อด้วย Fragment &lt;&gt;...&lt;/&gt;
+// 2. ฝังนิพจน์ JS ด้วย { }
+// 3. แท็กเดี่ยวต้องปิดตัวเองเสมอ เช่น &lt;img /&gt;, &lt;input /&gt;, &lt;br /&gt;
+// 4. Attribute เป็น camelCase: class -&gt; className, for -&gt; htmlFor
+// 5. style รับ JavaScript Object: style={{ color: "red", fontSize: 16 }}
 
-function App() {
+function ProfileCard() {
+  const user = { name: "กานต์", role: "Frontend Dev", online: true };
+
   return (
-    &lt;div&gt;
-      {/* 1) ฝังค่า JS ด้วย { } */}
-      &lt;h1&gt;สวัสดี {name}&lt;/h1&gt;
-
-      {/* 2) attribute เป็น camelCase: class -&gt; className, onclick -&gt; onClick */}
-      &lt;input className="box" placeholder="พิมพ์ตรงนี้" /&gt;
-
-      {/* 3) แท็กเดี่ยวต้องปิดตัวเอง: &lt;br /&gt; &lt;img /&gt; */}
-      &lt;img src="cat.jpg" alt="แมว" /&gt;
-
-      {/* 4) วนลูปสร้าง list ด้วย map */}
-      &lt;ul&gt;
-        {items.map((it) =&gt; &lt;li key={it}&gt;{it}&lt;/li&gt;)}
-      &lt;/ul&gt;
-
-      {/* 5) คืนได้ "ก้อนเดียว" — ครอบด้วย &lt;div&gt; หรือ &lt;&gt;...&lt;/&gt; (fragment) */}
-    &lt;/div&gt;
+    &lt;&gt;
+      &lt;div className="card-box" style={{ padding: 16, borderRadius: 8 }}&gt;
+        &lt;img src="avatar.png" alt={user.name} /&gt;
+        &lt;h3&gt;{user.name}&lt;/h3&gt;
+        &lt;p&gt;ตำแหน่ง: {user.role}&lt;/p&gt;
+        {user.online &amp;&amp; &lt;span className="badge"&gt;🟢 พร้อมทำงาน&lt;/span&gt;}
+      &lt;/div&gt;
+    &lt;/&gt;
   );
 }</code></pre>
         </div>
 
+        <h3>2. ระบบโมดูล: Default Export vs Named Export</h3>
+        <p>การแบ่ง Component ออกเป็นไฟล์ย่อย ๆ มีรูปแบบการ Export/Import หลัก 2 แบบ:</p>
+
         <div class="table-wrap"><table class="content-table">
-          <thead><tr><th>HTML</th><th>JSX</th><th>เหตุผล</th></tr></thead>
+          <thead><tr><th>ประเภท</th><th>การส่งออก (Export)</th><th>การนำเข้า (Import)</th><th>ความเหมาะสม</th></tr></thead>
           <tbody>
-            <tr><td><code>class</code></td><td><code>className</code></td><td>class เป็นคำสงวนของ JS</td></tr>
-            <tr><td><code>for</code></td><td><code>htmlFor</code></td><td>for เป็นคำสงวนของ JS</td></tr>
-            <tr><td><code>style="..."</code></td><td><code>style={{ ... }}</code></td><td>style รับ object</td></tr>
-            <tr><td><code>&lt;br&gt;</code></td><td><code>&lt;br /&gt;</code></td><td>แท็กเดี่ยวต้องปิด</td></tr>
+            <tr>
+              <td><strong>Default Export</strong></td>
+              <td><code>export default App;</code></td>
+              <td><code>import App from './App';</code><br><em>(ตั้งชื่ออื่นตอน import ได้)</em></td>
+              <td>ใช้สำหรับ <strong>1 Component หลัก</strong> ต่อ 1 ไฟล์</td>
+            </tr>
+            <tr>
+              <td><strong>Named Export</strong></td>
+              <td><code>export const Button = () =&gt; ...;</code><br><code>export { Card, Badge };</code></td>
+              <td><code>import { Button, Card } from './ui';</code><br><em>(ชื่อต้องตรงกับที่ export)</em></td>
+              <td>ใช้สำหรับส่งออก <strong>หลาย Component หรือ Helper Function</strong> ในไฟล์เดียว</td>
+            </tr>
           </tbody>
         </table></div>
 
-        <div class="callout warn"><span class="c-icon">⚠️</span><p><strong>error ยอดฮิตของ JSX:</strong> ① ลืมปิดแท็กเดี่ยว ② ใช้ <code>class</code> แทน <code>className</code> ③ คืนหลายแท็กโดยไม่ครอบ ④ ลืม <code>{ }</code> รอบค่า JS — ถ้า Lab ขึ้นแถบแดง ให้อ่านข้อความ มันมักบอกบรรทัดที่ผิด</p></div>
+        <h3>3. Tooling ยุคใหม่: Vite + React และ Tailwind CSS</h3>
+        <p>ในโปรเจกต์จริง เราใช้ <strong>Vite</strong> เป็น build tool เพราะเร็วและเบากว่าเครื่องมือรุ่นเก่ามาก:</p>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">terminal</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code># 1. สร้างโปรเจกต์ React ด้วย Vite
+npm create vite@latest my-app -- --template react
+
+# 2. เข้าโฟลเดอร์และติดตั้ง dependencies
+cd my-app
+npm install
+
+# 3. ติดตั้ง Tailwind CSS สำหรับแต่งสไตล์ด้วย Utility Classes
+npm install -D tailwindcss postcss autoprefixer
+npx tailwindcss init -p
+
+# 4. รัน Local Development Server
+npm run dev</code></pre>
+        </div>
+
+        <div class="callout info"><span class="c-icon">📌</span><p><strong>Build Time vs Runtime Data:</strong><br>
+        • <strong>Build Time (Static Data)</strong>: ข้อมูลที่ฝังมากับโค้ด เช่น รูปภาพที่ <code>import</code> หรือไฟล์ config JSON ที่คงที่<br>
+        • <strong>Runtime Data (Dynamic Data)</strong>: ข้อมูลที่เปลี่ยนแปลงได้ขณะแอปทำงาน เช่น ข้อมูลที่ดึงจาก API Backend หรือ State ที่ผู้ใช้พิมพ์ในฟอร์ม</p></div>
 
         <div class="react-lab">
           <div class="react-bar">
-            <span class="react-title">🧪 Lab 2.1 — ฝังค่าและวนลูปใน JSX</span>
+            <span class="react-title">🧪 Lab 2.1 — JSX, Component ย่อย และ Dynamic Expression</span>
             <span class="react-mode">JSX</span>
             <button class="btn btn-sm btn-primary react-run">▶ รัน</button>
             <button class="btn btn-sm btn-ghost react-reset">↺ รีเซ็ต</button>
             <button class="btn btn-sm btn-ghost react-solution">💡 ดูเฉลย</button>
           </div>
-          <p class="react-task"><b>โจทย์:</b> ① แก้ตัวแปร <code>user</code> เป็นข้อมูลของคุณ แล้วฝังลง JSX ด้วย <code>{ }</code> ② วน <code>hobbies</code> ด้วย <code>.map()</code> เป็น <code>&lt;li&gt;</code> (อย่าลืม <code>key</code>) ③ ลองลบ <code>key</code> ดู — React จะเตือนใน console (ถ้าเห็น)</p>
+          <p class="react-task"><b>โจทย์:</b> ① สร้าง component ย่อย <code>SkillBadge</code> ที่แสดงชื่อทักษะ ② ใน <code>DeveloperProfile</code> ให้นำ <code>skills</code> มาวนลูปแสดงด้วย <code>.map()</code> พร้อมใส่ <code>key</code> ③ ใส่เงื่อนไขแสดงข้อความสถานะ</p>
           <div class="react-body">
-            <div class="react-editor"><textarea class="react-code" spellcheck="false">const user = { name: "สมชาย", age: 20 };
-const hobbies = ["อ่านหนังสือ", "เล่นเกม", "เขียนโค้ด"];
+            <div class="react-editor"><textarea class="react-code" spellcheck="false">const skills = ["React", "JavaScript", "Tailwind CSS", "Node.js"];
 
-function Profile() {
+function SkillBadge({ name }) {
   return (
-    &lt;div style={{ fontFamily: "sans-serif" }}&gt;
-      &lt;h2&gt;{user.name} (อายุ {user.age})&lt;/h2&gt;
-      &lt;p&gt;งานอดิเรก:&lt;/p&gt;
-      &lt;ul&gt;
-        {hobbies.map((h) =&gt; (
-          &lt;li key={h}&gt;{h}&lt;/li&gt;
+    &lt;span style={{ background: "#e0f2fe", color: "#0369a1", padding: "4px 8px", borderRadius: 4, marginRight: 6, fontSize: 13, display: "inline-block" }}&gt;
+      #{name}
+    &lt;/span&gt;
+  );
+}
+
+function DeveloperProfile() {
+  const dev = { name: "สมชาย นักพัฒนา", experience: 2, available: true };
+
+  return (
+    &lt;div style={{ fontFamily: "sans-serif", padding: 16, border: "1px solid #cbd5e1", borderRadius: 8 }}&gt;
+      &lt;h3 style={{ margin: "0 0 8px" }}&gt;{dev.name}&lt;/h3&gt;
+      &lt;p style={{ color: "#64748b", margin: "4px 0" }}&gt;ประสบการณ์: {dev.experience} ปี&lt;/p&gt;
+      &lt;p style={{ margin: "8px 0 4px", fontWeight: "bold" }}&gt;ทักษะ:&lt;/p&gt;
+      &lt;div&gt;
+        {skills.map((skill) =&gt; (
+          &lt;SkillBadge key={skill} name={skill} /&gt;
         ))}
-      &lt;/ul&gt;
+      &lt;/div&gt;
     &lt;/div&gt;
   );
 }
 
-render(&lt;Profile /&gt;);
+render(&lt;DeveloperProfile /&gt;);
 </textarea></div>
             <div class="react-preview"></div>
           </div>
-          <script type="text/plain" class="react-solution-src">const user = { name: "สมหญิง", age: 22 };
-const hobbies = ["วาดรูป", "ดูหนัง", "วิ่ง", "ทำอาหาร"];
+          <script type="text/plain" class="react-solution-src">const skills = ["React", "JavaScript", "Tailwind CSS", "Node.js", "MongoDB"];
 
-function Profile() {
+function SkillBadge({ name }) {
   return (
-    &lt;div style={{ fontFamily: "sans-serif" }}&gt;
-      &lt;h2&gt;{user.name} (อายุ {user.age})&lt;/h2&gt;
-      &lt;p&gt;งานอดิเรก {hobbies.length} อย่าง:&lt;/p&gt;
-      &lt;ul&gt;
-        {hobbies.map((h, i) =&gt; (
-          &lt;li key={i}&gt;{h}&lt;/li&gt;
+    &lt;span style={{ background: "#e0f2fe", color: "#0369a1", padding: "4px 8px", borderRadius: 4, marginRight: 6, marginBottom: 4, fontSize: 13, display: "inline-block" }}&gt;
+      #{name}
+    &lt;/span&gt;
+  );
+}
+
+function DeveloperProfile() {
+  const dev = { name: "สมชาย นักพัฒนา", experience: 3, available: true };
+
+  return (
+    &lt;div style={{ fontFamily: "sans-serif", padding: 16, border: "1px solid #cbd5e1", borderRadius: 8, background: "#ffffff" }}&gt;
+      &lt;div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}&gt;
+        &lt;h3 style={{ margin: 0, color: "#0f172a" }}&gt;{dev.name}&lt;/h3&gt;
+        {dev.available &amp;&amp; &lt;span style={{ color: "#16a34a", fontSize: 12, fontWeight: "bold" }}&gt;● เปิดรับงาน&lt;/span&gt;}
+      &lt;/div&gt;
+      &lt;p style={{ color: "#64748b", margin: "6px 0 12px" }}&gt;ประสบการณ์: {dev.experience} ปี&lt;/p&gt;
+      &lt;p style={{ margin: "8px 0 6px", fontWeight: "bold", color: "#334155" }}&gt;ทักษะความสามารถ:&lt;/p&gt;
+      &lt;div&gt;
+        {skills.map((skill) =&gt; (
+          &lt;SkillBadge key={skill} name={skill} /&gt;
         ))}
-      &lt;/ul&gt;
+      &lt;/div&gt;
     &lt;/div&gt;
   );
 }
 
-render(&lt;Profile /&gt;);
+render(&lt;DeveloperProfile /&gt;);
 </script>
         </div>
 
@@ -257,16 +385,26 @@ render(&lt;Profile /&gt;);
           <script type="application/json" class="cp-data">
           [
             {
-              "q": "ใน JSX จะใส่ class ให้ element ต้องเขียนว่าอย่างไร?",
-              "options": ["class", "className", "cssClass", "klass"],
-              "answer": 1,
-              "explain": "class เป็นคำสงวนของ JS — JSX จึงใช้ className แทน (เช่นเดียวกับ for → htmlFor)"
+              "q": "ทำไมใน JSX เราจึงต้องใช้ `className` แทน `class`?",
+              "options": [
+                "เพราะ class เป็นคำสงวน (Reserved Keyword) ในภาษา JavaScript",
+                "เพื่อทำให้โค้ดรันได้เร็วขึ้น",
+                "บังคับโดยมาตรฐาน HTML5",
+                "ไม่มีความต่างกัน ใช้คำไหนก็ได้"
+              ],
+              "answer": 0,
+              "explain": "เพราะ JSX คือ JavaScript โดย `class` ถูกใช้สำหรับการประกาศคลาสใน JS อยู่แล้ว JSX จึงใช้ `className` แทน (เช่นเดียวกับ `for` → `htmlFor`)"
             },
             {
-              "q": "ทำไม .map() สร้าง list ใน JSX ถึงต้องใส่ key?",
-              "options": ["เพื่อกำหนดสี", "เพื่อให้ React ติดตามแต่ละรายการได้เวลาอัปเดต (ประสิทธิภาพ + ความถูกต้อง)", "บังคับโดย Babel", "ไม่ใส่ก็ได้ไม่มีผล"],
+              "q": "ข้อใดอธิบายความแตกต่างระหว่าง Default Export และ Named Export ได้ถูกต้อง?",
+              "options": [
+                "Default Export ส่งออกได้หลายตัวในไฟล์เดียว แต่ Named Export ส่งออกได้ตัวเดียว",
+                "Default Export เหมาะสำหรับ 1 คอมโพเนนต์หลักต่อไฟล์ ส่วน Named Export ส่งออกได้หลายค่าพร้อมกันในปีกกา { }",
+                "Named Export ไม่สามารถตั้งชื่อตอน import ได้ แต่ Default Export บังคับต้องชื่อตรงกันเป๊ะ",
+                "ทั้งสองแบบเหมือนกันทุกประการ"
+              ],
               "answer": 1,
-              "explain": "key ช่วยให้ React รู้ว่ารายการไหนเพิ่ม/ลบ/ย้าย — ทำให้อัปเดต DOM ได้ถูกและเร็ว ควรเป็นค่าที่ unique"
+              "explain": "Default Export มีได้ 1 ตัวต่อไฟล์และตั้งชื่อใหม่ตอน import ได้ ส่วน Named Export ส่งออกได้หลายตัวและต้อง import ใน { } ด้วยชื่อที่ตรงกัน"
             }
           ]
           </script>
@@ -277,60 +415,92 @@ render(&lt;Profile /&gt;);
       <section class="lesson" id="l3">
         <div class="lesson-head">
           <span class="lesson-num">3</span>
-          <h2>Props — ส่งข้อมูลเข้า component</h2>
-          <span class="tag">พื้นฐาน</span>
+          <h2>Props — การส่งต่อข้อมูลพ่อสู่ลูก (Data Passing)</h2>
+          <span class="tag">พื้นฐานสำคัญ</span>
         </div>
 
-        <p><strong>props</strong> (properties) คือข้อมูลที่ component พ่อส่งให้ลูก — เหมือน "ส่งค่าเข้าฟังก์ชัน" ทำให้ component เดียวกันใช้ซ้ำด้วยข้อมูลต่างกัน</p>
+        <p><strong>Props (ย่อมาจาก Properties)</strong> คือช่องทางส่งข้อมูลจาก Parent Component ลงไปยัง Child Component เปรียบเสมือนการ <strong>ส่ง Parameter หรือ Argument เข้าฟังก์ชัน</strong> ทำให้เราสามารถนำ Component เดียวกันมาใช้ซ้ำ (Reusable) ด้วยข้อมูลที่ต่างกันได้</p>
 
         <div class="code-block">
-          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
-<pre><code data-lang="js">// component รับ props เป็น object (มัก destructuring ออกมา)
-function Avatar({ name, color }) {
+          <div class="code-bar"><span class="code-lang">jsx</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="jsx">// 1. Child รับ props เป็น Object (นิยมทำ Destructuring)
+function ProductCard({ title, price, isFeatured = false, onBuy }) {
   return (
-    &lt;div style={{ padding: 8, borderLeft: `4px solid ${color}` }}&gt;
-      &lt;strong&gt;{name}&lt;/strong&gt;
+    &lt;div className="product-card"&gt;
+      &lt;h4&gt;{title} {isFeatured &amp;&amp; &lt;span&gt;⭐ แนะนำ&lt;/span&gt;}&lt;/h4&gt;
+      &lt;p&gt;ราคา: {price.toLocaleString()} บาท&lt;/p&gt;
+      &lt;button onClick={() =&gt; onBuy(title)}&gt;สั่งซื้อ&lt;/button&gt;
     &lt;/div&gt;
   );
 }
 
-// ส่ง props เข้าไป
-function App() {
+// 2. Parent ส่ง props ลงไป
+function ProductList() {
+  const handlePurchase = (item) =&gt; alert("คุณกดซื้อ: " + item);
+
   return (
     &lt;div&gt;
-      &lt;Avatar name="สมชาย" color="#0891b2" /&gt;
-      &lt;Avatar name="สมหญิง" color="#e44d26" /&gt;
+      &lt;ProductCard title="คีย์บอร์ดกลไก" price={2590} isFeatured onBuy={handlePurchase} /&gt;
+      &lt;ProductCard title="เมาส์ไร้สาย" price={890} onBuy={handlePurchase} /&gt;
     &lt;/div&gt;
   );
 }</code></pre>
         </div>
 
-        <div class="callout info"><span class="c-icon">📌</span><p><strong>props อ่านอย่างเดียว (read-only)</strong> — component ลูกห้ามแก้ props ที่ได้รับ ถ้าอยากเปลี่ยนค่าได้ ต้องใช้ <strong>state</strong> (บทถัดไป) กฎนี้ทำให้ข้อมูลไหลทางเดียว (พ่อ → ลูก) ติดตามง่าย</p></div>
+        <h3>กฎเหล็กของ Props (Read-Only / Pure Function)</h3>
+        <div class="callout warn"><span class="c-icon">⚠️</span><p><strong>Props เป็นแบบอ่านอย่างเดียว (Read-Only Immutable):</strong> คอมโพเนนต์ลูก<strong>ห้ามแก้ไขค่า props โดยตรง</strong> (เช่น ห้ามเขียน <code>props.price = 500</code>) ข้อมูลใน React ไหลในทิศทางเดียว (Unidirectional / Top-Down) หากต้องการเปลี่ยนค่า ต้องใช้ <strong>State</strong> ของคอมโพเนนต์พ่อหรือส่ง Callback ฟังก์ชันขึ้นไป</p></div>
+
+        <h3>การใช้ <code>children</code> Prop สำหรับ Layout / Container</h3>
+        <p><code>children</code> คือ prop พิเศษที่ React ส่งให้โดยอัตโนมัติเมื่อเราใส่เนื้อหาไว้ระหว่างแท็กเปิด-ปิดของ Component:</p>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">jsx</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="jsx">function ModalBox({ title, children }) {
+  return (
+    &lt;div className="modal-overlay"&gt;
+      &lt;div className="modal-content"&gt;
+        &lt;h3&gt;{title}&lt;/h3&gt;
+        &lt;div className="modal-body"&gt;{children}&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+
+// การเรียกใช้: สิ่งที่อยู่ข้างในจะถูกส่งเข้า children
+&lt;ModalBox title="ยืนยันการทำรายการ"&gt;
+  &lt;p&gt;คุณต้องการลบข้อมูลนี้หรือไม่? การกระทำนี้ไม่สามารถย้อนกลับได้&lt;/p&gt;
+  &lt;button&gt;ยืนยัน&lt;/button&gt;
+&lt;/ModalBox&gt;</code></pre>
+        </div>
 
         <div class="react-lab">
           <div class="react-bar">
-            <span class="react-title">🧪 Lab 3.1 — component ใช้ซ้ำด้วย props</span>
+            <span class="react-title">🧪 Lab 3.1 — Reusable Card และ Children Prop</span>
             <span class="react-mode">JSX</span>
             <button class="btn btn-sm btn-primary react-run">▶ รัน</button>
             <button class="btn btn-sm btn-ghost react-reset">↺ รีเซ็ต</button>
             <button class="btn btn-sm btn-ghost react-solution">💡 ดูเฉลย</button>
           </div>
-          <p class="react-task"><b>โจทย์:</b> ① สร้าง component <code>Product</code> ที่รับ props <code>name</code>, <code>price</code> ② ใน <code>App</code> เรียก <code>&lt;Product /&gt;</code> 3 ครั้งด้วยข้อมูลต่างกัน ③ เพิ่ม prop <code>sale</code> (boolean) แล้วแสดงป้าย "ลดราคา!" เมื่อเป็น true</p>
+          <p class="react-task"><b>โจทย์:</b> ① สร้าง component <code>ContainerCard</code> ที่รับ <code>title</code> และ <code>children</code> ② เรียกใช้ <code>ContainerCard</code> 2 กล่องโดยใส่เนื้อหาด้านในต่างกัน ③ ส่งฟังก์ชันผ่าน prop <code>onAction</code> เพื่อให้ปุ่มตอบสนอง</p>
           <div class="react-body">
-            <div class="react-editor"><textarea class="react-code" spellcheck="false">function Product({ name, price }) {
+            <div class="react-editor"><textarea class="react-code" spellcheck="false">function ContainerCard({ title, borderColor = "#0891b2", children }) {
   return (
-    &lt;div style={{ border: "1px solid #ddd", borderRadius: 8, padding: 10, margin: 6, fontFamily: "sans-serif" }}&gt;
-      &lt;div style={{ fontWeight: "bold" }}&gt;{name}&lt;/div&gt;
-      &lt;div style={{ color: "#0891b2" }}&gt;{price} บาท&lt;/div&gt;
+    &lt;div style={{ borderTop: `4px solid ${borderColor}`, padding: 14, borderRadius: 8, background: "#fff", boxShadow: "0 2px 8px rgba(0,0,0,0.06)", marginBottom: 12, fontFamily: "sans-serif" }}&gt;
+      &lt;h4 style={{ margin: "0 0 8px", color: "#1e293b" }}&gt;{title}&lt;/h4&gt;
+      &lt;div&gt;{children}&lt;/div&gt;
     &lt;/div&gt;
   );
 }
 
 function App() {
   return (
-    &lt;div&gt;
-      &lt;Product name="เสื้อยืด" price={290} /&gt;
-      &lt;Product name="หมวก" price={190} /&gt;
+    &lt;div style={{ background: "#f1f5f9", padding: 12, borderRadius: 10 }}&gt;
+      &lt;ContainerCard title="📦 ข้อมูลคอร์สเรียน"&gt;
+        &lt;p style={{ margin: 0, color: "#475569" }}&gt;วิชา React Core &amp; MERN Stack (JSD13)&lt;/p&gt;
+      &lt;/ContainerCard&gt;
+
+      &lt;ContainerCard title="🔔 ประกาศสำคัญ" borderColor="#f59e0b"&gt;
+        &lt;p style={{ margin: 0, color: "#475569" }}&gt;อย่าลืมทำ Checkpoint ท้ายบทเรียนเพื่อสะสมความเข้าใจ!&lt;/p&gt;
+      &lt;/ContainerCard&gt;
     &lt;/div&gt;
   );
 }
@@ -339,23 +509,29 @@ render(&lt;App /&gt;);
 </textarea></div>
             <div class="react-preview"></div>
           </div>
-          <script type="text/plain" class="react-solution-src">function Product({ name, price, sale }) {
+          <script type="text/plain" class="react-solution-src">function ContainerCard({ title, borderColor = "#0891b2", children }) {
   return (
-    &lt;div style={{ border: "1px solid #ddd", borderRadius: 8, padding: 10, margin: 6, fontFamily: "sans-serif" }}&gt;
-      &lt;div style={{ fontWeight: "bold" }}&gt;
-        {name} {sale &amp;&amp; &lt;span style={{ color: "#e44d26" }}&gt;🔥 ลดราคา!&lt;/span&gt;}
-      &lt;/div&gt;
-      &lt;div style={{ color: "#0891b2" }}&gt;{price} บาท&lt;/div&gt;
+    &lt;div style={{ borderTop: `4px solid ${borderColor}`, padding: 14, borderRadius: 8, background: "#fff", boxShadow: "0 2px 8px rgba(0,0,0,0.06)", marginBottom: 12, fontFamily: "sans-serif" }}&gt;
+      &lt;h4 style={{ margin: "0 0 8px", color: "#1e293b" }}&gt;{title}&lt;/h4&gt;
+      &lt;div&gt;{children}&lt;/div&gt;
     &lt;/div&gt;
   );
 }
 
 function App() {
+  const notify = (msg) =&gt; alert("📢 " + msg);
+
   return (
-    &lt;div&gt;
-      &lt;Product name="เสื้อยืด" price={290} sale /&gt;
-      &lt;Product name="หมวก" price={190} /&gt;
-      &lt;Product name="กระเป๋า" price={650} sale /&gt;
+    &lt;div style={{ background: "#f1f5f9", padding: 12, borderRadius: 10 }}&gt;
+      &lt;ContainerCard title="📦 ข้อมูลคอร์สเรียน" borderColor="#0891b2"&gt;
+        &lt;p style={{ margin: "0 0 8px", color: "#475569" }}&gt;วิชา React Core &amp; MERN Stack (JSD13)&lt;/p&gt;
+        &lt;button onClick={() =&gt; notify("คุณเลือกดูเนื้อหาคอร์ส")}&gt;ดูรายละเอียด&lt;/button&gt;
+      &lt;/ContainerCard&gt;
+
+      &lt;ContainerCard title="🔔 ประกาศสำคัญ" borderColor="#e11d48"&gt;
+        &lt;p style={{ margin: "0 0 8px", color: "#475569" }}&gt;ยินดีต้อนรับนักเรียนทุกคนสู่การเรียนรู้ React!&lt;/p&gt;
+        &lt;button onClick={() =&gt; notify("รับทราบประกาศเรียบร้อย")}&gt;รับทราบ&lt;/button&gt;
+      &lt;/ContainerCard&gt;
     &lt;/div&gt;
   );
 }
@@ -369,10 +545,26 @@ render(&lt;App /&gt;);
           <script type="application/json" class="cp-data">
           [
             {
-              "q": "component ลูกควรทำอย่างไรกับ props ที่ได้รับ?",
-              "options": ["แก้ค่าได้เสรี", "อ่านอย่างเดียว (read-only) — ถ้าอยากเปลี่ยนได้ให้ใช้ state", "ต้องลบก่อนใช้", "เก็บลง localStorage"],
+              "q": "ถ้า Component ลูกต้องการเปลี่ยนแปลงค่า Props ที่ได้รับจาก Parent ควรทำอย่างไร?",
+              "options": [
+                "เขียนแก้ไขค่า props นั้นตรง ๆ ได้ทันที",
+                "Props เป็น Read-Only ห้ามแก้ตรง ๆ — ต้องให้ Parent ส่ง Callback function หรือ State setter ลงมาให้ลูกเรียก",
+                "ลบ props ทิ้งแล้วสร้างใหม่",
+                "แปลง props ให้เป็นตัวแปร global"
+              ],
               "answer": 1,
-              "explain": "props ไหลทางเดียวจากพ่อ→ลูกและอ่านอย่างเดียว — การเปลี่ยนค่าได้คือหน้าที่ของ state"
+              "explain": "Props อ่านได้อย่างเดียว (Read-Only) หากต้องการให้ข้อมูลเปลี่ยน ลูกต้องเรียกฟังก์ชันที่พ่อส่งมาเพื่ออัปเดต State ที่ฝั่งพ่อ"
+            },
+            {
+              "q": "prop ชื่อ `children` ใน React มีบทบาทอย่างไร?",
+              "options": [
+                "ใช้สำหรับนับจำนวนคอมโพเนนต์ลูก",
+                "ใช้สำหรับรับ Element หรือข้อความที่อยู่ภายในแท็กเปิด-ปิดของ Component มาเรนเดอร์ในจุดที่ต้องการ",
+                "ใช้กำหนดอายุของ User",
+                "ใช้สำหรับต่อฐานข้อมูลลูก"
+              ],
+              "answer": 1,
+              "explain": "children ช่วยให้สร้าง Component สไตล์ Container/Layout Wrapper ได้ โดยเนื้อหาที่ถูกห่อจะถูกส่งเข้ามาใน prop ชื่อ children อัตโนมัติ"
             }
           ]
           </script>
@@ -383,80 +575,185 @@ render(&lt;App /&gt;);
       <section class="lesson" id="l4">
         <div class="lesson-head">
           <span class="lesson-num">4</span>
-          <h2>State — ความจำที่ทำให้ component มีชีวิต (useState)</h2>
-          <span class="tag">พื้นฐาน • สำคัญมาก</span>
+          <h2>State &amp; useState — ความจำและการ Re-render</h2>
+          <span class="tag">หัวใจสำคัญ • React Hook</span>
         </div>
 
-        <p><strong>state</strong> คือข้อมูลที่ component "จำ" ไว้และ<strong>เปลี่ยนได้</strong> — และเมื่อมันเปลี่ยน React จะ render component ใหม่อัตโนมัติ นี่คือหัวใจของ UI ที่ตอบสนองได้</p>
+        <p><strong>State</strong> คือ "ความจำ (Memory)" ภายในคอมโพเนนต์ — เป็นตัวแปรพิเศษที่เมื่อค่าของมันเปลี่ยน React จะทำการ <strong>Trigger การ Re-render</strong> เพื่ออัปเดตหน้าจอให้ตรงกับข้อมูลล่าสุดโดยอัตโนมัติ</p>
+
+        <h3>ความต่างระหว่างตัวแปรธรรมดา vs useState Hook</h3>
+        <ul>
+          <li><strong>ตัวแปรธรรมดา (<code>let count = 0</code>)</strong>: เมื่อเปลี่ยนค่า ค่าในหน่วยความจำเปลี่ยน แต่ React <em>ไม่รู้</em> จึงไม่เกิดการวาดหน้าจอใหม่ และเมื่อฟังก์ชันรันจบ ค่าจะถูกรีเซ็ต</li>
+          <li><strong>useState Hook (<code>const [count, setCount] = useState(0)</code>)</strong>: React จะจดจำค่าไว้ข้ามรอบการเรนเดอร์ และเมื่อเราเรียก <code>setCount(newValue)</code> จะเป็นสัญญาณสั่งให้ React Re-render ทันที</li>
+        </ul>
 
         <div class="code-block">
-          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
-<pre><code data-lang="js">function Counter() {
-  // useState คืน [ค่าปัจจุบัน, ฟังก์ชันสำหรับเปลี่ยนค่า]
+          <div class="code-bar"><span class="code-lang">jsx</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="jsx">import { useState } from 'react';
+
+function Counter() {
+  // useState คืนค่า [ค่าปัจจุบัน, ฟังก์ชันอัปเดตค่า]
   const [count, setCount] = useState(0);
+
+  // การอัปเดตแบบ Functional Update (ปลอดภัยเมื่อเรียกถี่ ๆ)
+  const handleIncrement = () =&gt; {
+    setCount((prevCount) =&gt; prevCount + 1);
+  };
 
   return (
     &lt;div&gt;
-      &lt;p&gt;นับ: {count}&lt;/p&gt;
-      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;+1&lt;/button&gt;
+      &lt;h3&gt;จำนวนนับ: {count}&lt;/h3&gt;
+      &lt;button onClick={handleIncrement}&gt;+ เพิ่ม&lt;/button&gt;
       &lt;button onClick={() =&gt; setCount(0)}&gt;รีเซ็ต&lt;/button&gt;
     &lt;/div&gt;
   );
 }</code></pre>
         </div>
 
-        <div class="callout warn"><span class="c-icon">⚠️</span><p><strong>ห้ามแก้ state ตรง ๆ</strong> เช่น <code>count = 5</code> จะไม่ทำให้ render ใหม่ — ต้องใช้ <code>setCount(5)</code> เสมอ และถ้า state เป็น array/object ต้อง<strong>สร้างอันใหม่</strong> (เช่น <code>setList([...list, x])</code>) ไม่ใช่ push เข้าอันเดิม</p></div>
+        <h3>ตารางเปรียบเทียบ Props vs State (จำง่ายใน 1 นาที)</h3>
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th>ประเด็นเปรียบเทียบ</th><th>Props (Properties)</th><th>State (Local State)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>ที่มาของข้อมูล</strong></td><td>ส่งมาจาก Parent Component (ภายนอก)</td><td>สร้างและจัดการภายใน Component ตัวเอง</td></tr>
+            <tr><td><strong>การแก้ไขข้อมูล</strong></td><td><strong>Read-Only</strong> (ห้ามคอมโพเนนต์ลูกแก้เอง)</td><td><strong>แก้ไขได้</strong> โดยเรียกฟังก์ชัน setter (เช่น <code>setState</code>)</td></tr>
+            <tr><td><strong>เปรียบเสมือน</strong></td><td>พัสดุ/อาร์กิวเมนต์ที่ส่งเข้ามา</td><td>สมุดจดบันทึกความจำส่วนตัวของคอมโพเนนต์</td></tr>
+            <tr><td><strong>เมื่อค่าเปลี่ยน</strong></td><td>Parent จะส่งค่าใหม่ลงมาให้ลูก Re-render</td><td>React จะสั่ง Re-render คอมโพเนนต์นี้ทันที</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>กฎเหล็ก Immutability (ห้าม Mutate State โดยตรง)</h3>
+        <p>ใน React ห้ามแก้ไขค่าใน Array หรือ Object เดิมโดยเด็ดขาด เพราะ React ตรวจสอบการเปลี่ยนแปลงโดยเทียบ Memory Reference — ต้อง <strong>สร้าง Object / Array ก้อนใหม่เสมอ</strong> โดยใช้ Spread Operator <code>...</code> หรือ method ที่คืนค่าใหม่:</p>
+
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th>กรณี</th><th>❌ วิธีที่ผิด (Mutation)</th><th>✅ วิธีที่ถูกต้อง (Immutable)</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>เพิ่มใน Array</strong></td>
+              <td><code>list.push(newItem); setList(list);</code></td>
+              <td><code>setList([...list, newItem]);</code></td>
+            </tr>
+            <tr>
+              <td><strong>ลบจาก Array</strong></td>
+              <td><code>list.splice(index, 1); setList(list);</code></td>
+              <td><code>setList(list.filter(item =&gt; item.id !== targetId));</code></td>
+            </tr>
+            <tr>
+              <td><strong>แก้ไขใน Object</strong></td>
+              <td><code>user.name = "ใหม่"; setUser(user);</code></td>
+              <td><code>setUser({ ...user, name: "ใหม่" });</code></td>
+            </tr>
+            <tr>
+              <td><strong>แก้ไขสมาชิกใน Array</strong></td>
+              <td><code>list[0].done = true; setList(list);</code></td>
+              <td><code>setList(list.map(it =&gt; it.id === id ? { ...it, done: true } : it));</code></td>
+            </tr>
+          </tbody>
+        </table></div>
 
         <div class="react-lab">
           <div class="react-bar">
-            <span class="react-title">🧪 Lab 4.1 — ตัวนับที่คลิกได้จริง</span>
+            <span class="react-title">🧪 Lab 4.1 — จัดการ State แบบ Array &amp; Immutability</span>
             <span class="react-mode">JSX</span>
             <button class="btn btn-sm btn-primary react-run">▶ รัน</button>
             <button class="btn btn-sm btn-ghost react-reset">↺ รีเซ็ต</button>
             <button class="btn btn-sm btn-ghost react-solution">💡 ดูเฉลย</button>
           </div>
-          <p class="react-task"><b>โจทย์:</b> ① รันแล้วคลิกปุ่ม +1 / -1 / รีเซ็ต ดู state เปลี่ยนและหน้า render ใหม่ ② เพิ่ม state <code>step</code> ที่เลือกได้ว่ากดทีละกี่ ③ (ท้าทาย) ทำให้ปุ่ม -1 กดต่ำกว่า 0 ไม่ได้</p>
+          <p class="react-task"><b>โจทย์:</b> ① สร้างระบบ Todo List ที่มี state เป็น Array ของข้อความ ② เพิ่มปุ่มลบรายการแต่ละแถวโดยใช้ <code>.filter()</code> ③ เพิ่มปุ่มเคลียร์รายการทั้งหมด</p>
           <div class="react-body">
-            <div class="react-editor"><textarea class="react-code" spellcheck="false">function Counter() {
-  const [count, setCount] = useState(0);
+            <div class="react-editor"><textarea class="react-code" spellcheck="false">function TodoApp() {
+  const [todos, setTodos] = useState(["ทบทวน MERN Stack", "ทำความเข้าใจ Virtual DOM"]);
+  const [input, setInput] = useState("");
+
+  const handleAdd = () =&gt; {
+    if (!input.trim()) return;
+    // สร้าง Array ก้อนใหม่ด้วย Spread Operator
+    setTodos([...todos, input]);
+    setInput("");
+  };
+
+  const handleDelete = (indexToDelete) =&gt; {
+    setTodos(todos.filter((_, idx) =&gt; idx !== indexToDelete));
+  };
 
   return (
-    &lt;div style={{ fontFamily: "sans-serif", textAlign: "center" }}&gt;
-      &lt;h1 style={{ fontSize: 48 }}&gt;{count}&lt;/h1&gt;
-      &lt;button onClick={() =&gt; setCount(count - 1)}&gt;-1&lt;/button&gt;
-      &lt;button onClick={() =&gt; setCount(0)}&gt;รีเซ็ต&lt;/button&gt;
-      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;+1&lt;/button&gt;
+    &lt;div style={{ fontFamily: "sans-serif", padding: 16 }}&gt;
+      &lt;h3 style={{ margin: "0 0 10px" }}&gt;📝 รายการสิ่งที่ต้องทำ ({todos.length})&lt;/h3&gt;
+      &lt;div style={{ display: "flex", gap: 8, marginBottom: 12 }}&gt;
+        &lt;input
+          value={input}
+          onChange={(e) =&gt; setInput(e.target.value)}
+          placeholder="พิมพ์งานใหม่..."
+          style={{ padding: "6px 10px", flex: 1, borderRadius: 6, border: "1px solid #cbd5e1" }}
+        /&gt;
+        &lt;button onClick={handleAdd} style={{ padding: "6px 14px", background: "#0891b2", color: "#fff", border: "none", borderRadius: 6 }}&gt;
+          + เพิ่ม
+        &lt;/button&gt;
+      &lt;/div&gt;
+      &lt;ul style={{ paddingLeft: 20, margin: 0 }}&gt;
+        {todos.map((todo, idx) =&gt; (
+          &lt;li key={idx} style={{ marginBottom: 6 }}&gt;
+            {todo} &lt;button onClick={() =&gt; handleDelete(idx)} style={{ marginLeft: 8, color: "#dc2626", border: "none", background: "none", cursor: "pointer" }}&gt;✕ ลบ&lt;/button&gt;
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
     &lt;/div&gt;
   );
 }
 
-render(&lt;Counter /&gt;);
+render(&lt;TodoApp /&gt;);
 </textarea></div>
             <div class="react-preview"></div>
           </div>
-          <script type="text/plain" class="react-solution-src">function Counter() {
-  const [count, setCount] = useState(0);
-  const [step, setStep] = useState(1);
+          <script type="text/plain" class="react-solution-src">function TodoApp() {
+  const [todos, setTodos] = useState(["ทบทวน MERN Stack", "ทำความเข้าใจ Virtual DOM", "ฝึกใช้ useState และ Immutability"]);
+  const [input, setInput] = useState("");
+
+  const handleAdd = () =&gt; {
+    if (!input.trim()) return;
+    setTodos([...todos, input.trim()]);
+    setInput("");
+  };
+
+  const handleDelete = (indexToDelete) =&gt; {
+    setTodos(todos.filter((_, idx) =&gt; idx !== indexToDelete));
+  };
 
   return (
-    &lt;div style={{ fontFamily: "sans-serif", textAlign: "center" }}&gt;
-      &lt;h1 style={{ fontSize: 48 }}&gt;{count}&lt;/h1&gt;
-      &lt;div&gt;
-        step:
-        &lt;select value={step} onChange={(e) =&gt; setStep(Number(e.target.value))}&gt;
-          &lt;option value={1}&gt;1&lt;/option&gt;
-          &lt;option value={5}&gt;5&lt;/option&gt;
-          &lt;option value={10}&gt;10&lt;/option&gt;
-        &lt;/select&gt;
+    &lt;div style={{ fontFamily: "sans-serif", padding: 16, background: "#fff", borderRadius: 8 }}&gt;
+      &lt;div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}&gt;
+        &lt;h3 style={{ margin: 0, color: "#0f172a" }}&gt;📝 รายการสิ่งที่ต้องทำ ({todos.length})&lt;/h3&gt;
+        {todos.length &gt; 0 &amp;&amp; (
+          &lt;button onClick={() =&gt; setTodos([])} style={{ fontSize: 12, color: "#64748b", border: "1px solid #cbd5e1", background: "#f8fafc", padding: "4px 8px", borderRadius: 4, cursor: "pointer" }}&gt;
+            ล้างทั้งหมด
+          &lt;/button&gt;
+        )}
       &lt;/div&gt;
-      &lt;button onClick={() =&gt; setCount(Math.max(0, count - step))}&gt;-&lt;/button&gt;
-      &lt;button onClick={() =&gt; setCount(0)}&gt;รีเซ็ต&lt;/button&gt;
-      &lt;button onClick={() =&gt; setCount(count + step)}&gt;+&lt;/button&gt;
+      &lt;div style={{ display: "flex", gap: 8, marginBottom: 12 }}&gt;
+        &lt;input
+          value={input}
+          onChange={(e) =&gt; setInput(e.target.value)}
+          placeholder="พิมพ์งานใหม่แล้วกดเพิ่ม..."
+          style={{ padding: "6px 10px", flex: 1, borderRadius: 6, border: "1px solid #cbd5e1" }}
+        /&gt;
+        &lt;button onClick={handleAdd} style={{ padding: "6px 14px", background: "#0891b2", color: "#fff", border: "none", borderRadius: 6, cursor: "pointer" }}&gt;
+          + เพิ่ม
+        &lt;/button&gt;
+      &lt;/div&gt;
+      &lt;ul style={{ paddingLeft: 20, margin: 0 }}&gt;
+        {todos.map((todo, idx) =&gt; (
+          &lt;li key={idx} style={{ marginBottom: 6, color: "#334155" }}&gt;
+            &lt;span&gt;{todo}&lt;/span&gt;
+            &lt;button onClick={() =&gt; handleDelete(idx)} style={{ marginLeft: 8, color: "#dc2626", border: "none", background: "none", cursor: "pointer", fontWeight: "bold" }}&gt;
+              ✕ ลบ
+            &lt;/button&gt;
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
     &lt;/div&gt;
   );
 }
 
-render(&lt;Counter /&gt;);
+render(&lt;TodoApp /&gt;);
 </script>
         </div>
 
@@ -465,16 +762,26 @@ render(&lt;Counter /&gt;);
           <script type="application/json" class="cp-data">
           [
             {
-              "q": "ทำไมต้องเปลี่ยน state ผ่าน setXxx() แทนการกำหนดค่าตรง ๆ?",
-              "options": ["เพราะ const แก้ไม่ได้", "เพราะการเรียก setter เป็นการบอก React ว่าข้อมูลเปลี่ยนแล้ว ให้ render ใหม่", "เพราะเร็วกว่า", "ไม่ต่างกัน"],
+              "q": "ทำไมการเขียน `todos.push(newItem)` แล้วตามด้วย `setTodos(todos)` จึงไม่ทำให้หน้าจอแสดงผลใหม่อย่างถูกต้อง?",
+              "options": [
+                "เพราะ push เป็นคำสั่งเฉพาะของ Node.js",
+                "เพราะ React เทียบการเปลี่ยนแปลงจาก Memory Reference เมื่อ Array ตัวเดิมถูก Mutate React จะคิดว่าข้อมูลไม่เปลี่ยน จึงไม่ Re-render",
+                "เพราะ useState ไม่รองรับ Array",
+                "เพราะต้องแปลงเป็น JSON ก่อน"
+              ],
               "answer": 1,
-              "explain": "setter เป็นสัญญาณให้ React จัดการ re-render — การแก้ตัวแปรตรง ๆ React ไม่รู้ จึงไม่อัปเดตหน้าจอ"
+              "explain": "React ใช้ Shallow Comparison ในการเช็ก State การแก้ไข Array/Object เดิมไม่เปลี่ยน Reference จึงต้องสร้างสำเนาใหม่ด้วย `[...todos, newItem]`"
             },
             {
-              "q": "ถ้า state เป็น array อยากเพิ่มสมาชิก ควรทำอย่างไร?",
-              "options": ["list.push(x) แล้ว setList(list)", "setList([...list, x]) สร้าง array ใหม่", "list[list.length] = x", "delete list แล้วสร้างใหม่"],
+              "q": "การอัปเดตแบบ `setCount(prev => prev + 1)` เรียกว่าอะไร และมีประโยชน์อย่างไร?",
+              "options": [
+                "Global Update — ทำให้ทุกไฟล์เปลี่ยนพร้อมกัน",
+                "Functional Update — ดึงค่า State ล่าสุดที่แม่นยำ ป้องกันปัญหา Race Condition เมื่อมีการอัปเดตหลายครั้งติดกัน",
+                "Async Mutate — เพื่อยิงข้อมูลไปเซิร์ฟเวอร์",
+                "Direct Re-render — สั่งให้เบราว์เซอร์รีโหลดหน้าเว็บ"
+              ],
               "answer": 1,
-              "explain": "ต้องส่ง array \"อันใหม่\" ให้ setter — การ mutate อันเดิม React อาจตรวจไม่เจอการเปลี่ยนแปลง ใช้ spread สร้างสำเนา"
+              "explain": "Functional Update รับประกันว่าเราจะได้ค่า State ล่าสุด (prev) เสมอ แม้คำสั่งจะถูกเรียกต่อกันหลายรอบใน Batch เดียวกัน"
             }
           ]
           </script>
@@ -485,88 +792,192 @@ render(&lt;Counter /&gt;);
       <section class="lesson" id="l5">
         <div class="lesson-head">
           <span class="lesson-num">5</span>
-          <h2>Events — รับการกระทำจากผู้ใช้</h2>
-          <span class="tag">พื้นฐาน</span>
+          <h2>Event Handling และ Controlled Components</h2>
+          <span class="tag">การโต้ตอบ • ฟอร์ม</span>
         </div>
 
-        <p>React จัดการ event ผ่าน props อย่าง <code>onClick</code>, <code>onChange</code>, <code>onSubmit</code> (สังเกต camelCase) — ค่าที่ใส่คือ<strong>ฟังก์ชัน</strong>ที่จะรันเมื่อเหตุการณ์เกิด</p>
+        <p>React จัดการ Event ผ่านระบบ <strong>Synthetic Event</strong> (อีเวนต์จำลองที่ครอบอีเวนต์ของเบราว์เซอร์จริง เพื่อให้ทำงานได้เหมือนกัน 100% ในทุกบราวเซอร์) โดยใช้ไวยากรณ์ camelCase เช่น <code>onClick</code>, <code>onChange</code>, <code>onSubmit</code></p>
+
+        <h3>1. การส่ง Function Handler ให้ Event</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">jsx</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="jsx">function ButtonDemo() {
+  const handleClick = (message) =&gt; {
+    alert("ข้อความ: " + message);
+  };
+
+  return (
+    &lt;div&gt;
+      {/* ส่งฟังก์ชันอ้างอิง (ห้ามใส่วงเล็บเรียก handleClick() ทันที) */}
+      &lt;button onClick={() =&gt; handleClick("ยินดีต้อนรับ")}&gt;คลิกรับข้อความ&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <div class="callout warn"><span class="c-icon">⚠️</span><p><strong>ข้อผิดพลาดคลาสสิกของมือใหม่ (Event Handlers):</strong><br>
+        ❌ <code>onClick={handleClick()}</code> — การใส่วงเล็บ <code>()</code> จะทำให้ฟังก์ชันถูกสั่งรัน<strong>ทันทีตอนที่กำลังเรนเดอร์หน้าเว็บ</strong> ไม่ได้รอให้ผู้ใช้คลิกจริง (และอาจทำให้เกิด Infinite Loop หากในฟังก์ชันมี setState)<br>
+        ✅ <code>onClick={handleClick}</code> — ส่งชื่อฟังก์ชันไปเป็น Callback Reference เพื่อรอให้เกิดการคลิกจริง ๆ<br>
+        ✅ <code>onClick={() =&gt; handleClick("ข้อความ")}</code> — หากต้องการส่ง Argument ให้ครอบด้วย Arrow Function</p></div>
+
+        <h3>2. Controlled Components (แหล่งความจริงเดียวของฟอร์ม)</h3>
+        <p>ใน HTML ดั้งเดิม element เช่น <code>&lt;input&gt;</code> หรือ <code>&lt;textarea&gt;</code> จะเก็บค่าไว้ในตัวเอง แต่ใน React แนวทางมาตรฐานคือ <strong>Controlled Component</strong> ซึ่งผูกค่าของ input เข้ากับ <strong>React State</strong> โดยตรง:</p>
 
         <div class="code-block">
-          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
-<pre><code data-lang="js">function Form() {
-  const [text, setText] = useState("");
+          <div class="code-bar"><span class="code-lang">jsx</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="jsx">function LoginForm() {
+  const [formData, setFormData] = useState({ email: "", password: "", remember: false });
+
+  const handleChange = (e) =&gt; {
+    const { name, value, type, checked } = e.target;
+    setFormData({
+      ...formData,
+      [name]: type === "checkbox" ? checked : value
+    });
+  };
 
   const handleSubmit = (e) =&gt; {
-    e.preventDefault();          // กันหน้า reload (เหมือนบท JS ที่ 9)
-    alert("ส่ง: " + text);
+    e.preventDefault(); // ป้องกันเบราว์เซอร์รีโหลดหน้าเว็บ
+    console.log("ส่งข้อมูลเข้า Backend:", formData);
   };
 
   return (
     &lt;form onSubmit={handleSubmit}&gt;
-      &lt;input value={text} onChange={(e) =&gt; setText(e.target.value)} /&gt;
-      &lt;button type="submit"&gt;ส่ง&lt;/button&gt;
+      &lt;input name="email" value={formData.email} onChange={handleChange} placeholder="อีเมล" /&gt;
+      &lt;input name="password" type="password" value={formData.password} onChange={handleChange} /&gt;
+      &lt;label&gt;
+        &lt;input name="remember" type="checkbox" checked={formData.remember} onChange={handleChange} /&gt;
+        จำฉันไว้ในระบบ
+      &lt;/label&gt;
+      &lt;button type="submit"&gt;เข้าสู่ระบบ&lt;/button&gt;
     &lt;/form&gt;
   );
 }</code></pre>
         </div>
 
-        <p>สังเกต pattern <code>value={text}</code> + <code>onChange={...setText}</code> — นี่เรียกว่า <strong>controlled input</strong>: ค่าในช่องถูกควบคุมโดย state ทำให้ "state = สิ่งที่เห็นในช่อง" เสมอ ติดตามและ validate ง่าย</p>
+        <div class="callout tip"><span class="c-icon">💡</span><p><strong>ข้อดีของ Controlled Component:</strong> ทำให้ React State เป็น <em>Single Source of Truth</em> ทำให้เราสามารถ Validate ข้อมูลสดขณะพิมพ์ (Live validation), ปิดปุ่ม Submit เมื่อข้อมูลไม่ครบ, หรือจัด Format ตัวเลข/เบอร์โทรศัพท์ได้อย่างง่ายดาย</p></div>
 
         <div class="react-lab">
           <div class="react-bar">
-            <span class="react-title">🧪 Lab 5.1 — ฟอร์ม controlled + แสดงสด</span>
+            <span class="react-title">🧪 Lab 5.1 — แบบฟอร์มลงทะเบียนแบบ Controlled Form</span>
             <span class="react-mode">JSX</span>
             <button class="btn btn-sm btn-primary react-run">▶ รัน</button>
             <button class="btn btn-sm btn-ghost react-reset">↺ รีเซ็ต</button>
             <button class="btn btn-sm btn-ghost react-solution">💡 ดูเฉลย</button>
           </div>
-          <p class="react-task"><b>โจทย์:</b> ① พิมพ์ในช่องแล้วดูข้อความแสดงสดด้านล่าง (state เดียวกัน) ② เพิ่ม state <code>upper</code> (checkbox) ที่สลับให้ข้อความแสดงผลเป็นตัวพิมพ์ใหญ่ ③ ปุ่ม "ล้าง" เคลียร์ข้อความ</p>
+          <p class="react-task"><b>โจทย์:</b> ① ทดลองกรอกฟอร์มแล้วสังเกต State อัปเดตสดในกล่อง JSON ด้านล่าง ② เพิ่มช่องเลือกตำแหน่ง (Select) ③ ปิดปุ่มส่ง (disable) หากผู้ใช้ยังไม่ได้ติ๊กยอมรับเงื่อนไข</p>
           <div class="react-body">
-            <div class="react-editor"><textarea class="react-code" spellcheck="false">function LiveText() {
-  const [text, setText] = useState("");
+            <div class="react-editor"><textarea class="react-code" spellcheck="false">function RegisterForm() {
+  const [form, setForm] = useState({
+    username: "",
+    role: "frontend",
+    agree: false
+  });
+
+  const handleSubmit = (e) =&gt; {
+    e.preventDefault();
+    alert("ลงทะเบียนสำเร็จ: " + form.username + " (" + form.role + ")");
+  };
 
   return (
-    &lt;div style={{ fontFamily: "sans-serif" }}&gt;
-      &lt;input
-        value={text}
-        onChange={(e) =&gt; setText(e.target.value)}
-        placeholder="พิมพ์อะไรก็ได้..."
-        style={{ padding: 8, width: "100%", boxSizing: "border-box" }}
-      /&gt;
-      &lt;p&gt;คุณพิมพ์: &lt;strong&gt;{text}&lt;/strong&gt;&lt;/p&gt;
+    &lt;div style={{ fontFamily: "sans-serif", padding: 16 }}&gt;
+      &lt;form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 10, maxWidth: 300 }}&gt;
+        &lt;input
+          placeholder="ชื่อผู้ใช้"
+          value={form.username}
+          onChange={(e) =&gt; setForm({ ...form, username: e.target.value })}
+          style={{ padding: 8, borderRadius: 6, border: "1px solid #cbd5e1" }}
+        /&gt;
+        &lt;select
+          value={form.role}
+          onChange={(e) =&gt; setForm({ ...form, role: e.target.value })}
+          style={{ padding: 8, borderRadius: 6, border: "1px solid #cbd5e1" }}
+        &gt;
+          &lt;option value="frontend"&gt;Frontend Developer&lt;/option&gt;
+          &lt;option value="backend"&gt;Backend Developer&lt;/option&gt;
+          &lt;option value="fullstack"&gt;Full-Stack MERN&lt;/option&gt;
+        &lt;/select&gt;
+        &lt;label style={{ fontSize: 13, color: "#475569" }}&gt;
+          &lt;input
+            type="checkbox"
+            checked={form.agree}
+            onChange={(e) =&gt; setForm({ ...form, agree: e.target.checked })}
+          /&gt;
+          ฉันยอมรับข้อตกลงและเงื่อนไข
+        &lt;/label&gt;
+        &lt;button
+          type="submit"
+          disabled={!form.agree || !form.username.trim()}
+          style={{ padding: 8, background: (!form.agree || !form.username.trim()) ? "#94a3b8" : "#0891b2", color: "#fff", border: "none", borderRadius: 6, cursor: "pointer" }}
+        &gt;
+          สมัครสมาชิก
+        &lt;/button&gt;
+      &lt;/form&gt;
+      &lt;pre style={{ background: "#f8fafc", padding: 8, borderRadius: 6, fontSize: 12, marginTop: 12, border: "1px solid #e2e8f0" }}&gt;
+State: {JSON.stringify(form, null, 2)}
+      &lt;/pre&gt;
     &lt;/div&gt;
   );
 }
 
-render(&lt;LiveText /&gt;);
+render(&lt;RegisterForm /&gt;);
 </textarea></div>
             <div class="react-preview"></div>
           </div>
-          <script type="text/plain" class="react-solution-src">function LiveText() {
-  const [text, setText] = useState("");
-  const [upper, setUpper] = useState(false);
+          <script type="text/plain" class="react-solution-src">function RegisterForm() {
+  const [form, setForm] = useState({
+    username: "",
+    role: "fullstack",
+    agree: true
+  });
 
-  const shown = upper ? text.toUpperCase() : text;
+  const handleSubmit = (e) =&gt; {
+    e.preventDefault();
+    alert("ลงทะเบียนสำเร็จ: " + form.username + " (" + form.role + ")");
+  };
 
   return (
-    &lt;div style={{ fontFamily: "sans-serif" }}&gt;
-      &lt;input
-        value={text}
-        onChange={(e) =&gt; setText(e.target.value)}
-        placeholder="พิมพ์อะไรก็ได้..."
-        style={{ padding: 8, width: "100%", boxSizing: "border-box" }}
-      /&gt;
-      &lt;label&gt;
-        &lt;input type="checkbox" checked={upper} onChange={(e) =&gt; setUpper(e.target.checked)} /&gt;
-        ตัวพิมพ์ใหญ่
-      &lt;/label&gt;
-      &lt;p&gt;คุณพิมพ์: &lt;strong&gt;{shown || "(ว่าง)"}&lt;/strong&gt;&lt;/p&gt;
-      &lt;button onClick={() =&gt; setText("")}&gt;ล้าง&lt;/button&gt;
+    &lt;div style={{ fontFamily: "sans-serif", padding: 16 }}&gt;
+      &lt;form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 10, maxWidth: 320 }}&gt;
+        &lt;input
+          placeholder="ชื่อผู้ใช้"
+          value={form.username}
+          onChange={(e) =&gt; setForm({ ...form, username: e.target.value })}
+          style={{ padding: 8, borderRadius: 6, border: "1px solid #cbd5e1" }}
+        /&gt;
+        &lt;select
+          value={form.role}
+          onChange={(e) =&gt; setForm({ ...form, role: e.target.value })}
+          style={{ padding: 8, borderRadius: 6, border: "1px solid #cbd5e1" }}
+        &gt;
+          &lt;option value="frontend"&gt;Frontend Developer (React)&lt;/option&gt;
+          &lt;option value="backend"&gt;Backend Developer (Node.js)&lt;/option&gt;
+          &lt;option value="fullstack"&gt;Full-Stack MERN Stack&lt;/option&gt;
+        &lt;/select&gt;
+        &lt;label style={{ fontSize: 13, color: "#475569" }}&gt;
+          &lt;input
+            type="checkbox"
+            checked={form.agree}
+            onChange={(e) =&gt; setForm({ ...form, agree: e.target.checked })}
+          /&gt;
+          ฉันยอมรับข้อตกลงและเงื่อนไข
+        &lt;/label&gt;
+        &lt;button
+          type="submit"
+          disabled={!form.agree || !form.username.trim()}
+          style={{ padding: 8, background: (!form.agree || !form.username.trim()) ? "#94a3b8" : "#0891b2", color: "#fff", border: "none", borderRadius: 6, cursor: "pointer", fontWeight: "bold" }}
+        &gt;
+          สมัครสมาชิก 🚀
+        &lt;/button&gt;
+      &lt;/form&gt;
+      &lt;pre style={{ background: "#f8fafc", padding: 8, borderRadius: 6, fontSize: 12, marginTop: 12, border: "1px solid #e2e8f0" }}&gt;
+State: {JSON.stringify(form, null, 2)}
+      &lt;/pre&gt;
     &lt;/div&gt;
   );
 }
 
-render(&lt;LiveText /&gt;);
+render(&lt;RegisterForm /&gt;);
 </script>
         </div>
 
@@ -575,10 +986,15 @@ render(&lt;LiveText /&gt;);
           <script type="application/json" class="cp-data">
           [
             {
-              "q": "controlled input ใน React คืออะไร?",
-              "options": ["input ที่ล็อกไม่ให้พิมพ์", "input ที่ค่าถูกควบคุมโดย state (value + onChange) ทำให้ state = สิ่งที่เห็นเสมอ", "input ที่ submit อัตโนมัติ", "input แบบ read-only"],
+              "q": "ทำไมใน event handler ของฟอร์ม (`onSubmit`) จึงมักเรียก `e.preventDefault()`?",
+              "options": [
+                "เพื่อลบข้อมูลในฟอร์มทิ้ง",
+                "เพื่อป้องกันไม่ให้เบราว์เซอร์ทำพฤติกรรมเริ่มต้นคือการ Reload หน้าเว็บใหม่ ทำให้ React จัดการส่งข้อมูลผ่าน JavaScript ได้อย่างราบรื่น",
+                "เพื่อบังคับให้ผู้ใช้กรอกข้อมูลให้ครบ",
+                "เพื่อปิดการทำงานของ CSS"
+              ],
               "answer": 1,
-              "explain": "controlled input ผูก value กับ state และอัปเดต state ผ่าน onChange — แหล่งความจริงเดียว ติดตาม/validate ง่าย"
+              "explain": "ฟอร์มใน HTML มีพฤติกรรมดั้งเดิมคือจะ reload หน้าใหม่เมื่อ submit — `e.preventDefault()` จะระงับพฤติกรรมนี้เพื่อให้เรายิง API แบบ SPA ได้"
             }
           ]
           </script>
@@ -589,89 +1005,187 @@ render(&lt;LiveText /&gt;);
       <section class="lesson" id="l6">
         <div class="lesson-head">
           <span class="lesson-num">6</span>
-          <h2>useEffect และ render list</h2>
-          <span class="tag">ปานกลาง</span>
+          <h2>Lifting State Up, Conditional Rendering และ Lists</h2>
+          <span class="tag">การจัดการโครงสร้าง UI</span>
         </div>
 
-        <p><strong>useEffect</strong> คือที่สำหรับ "ผลข้างเคียง" — งานที่ควรทำ<em>หลัง</em> render เช่น ดึงข้อมูล, ตั้ง timer, สมัครรับ event ภายนอก</p>
+        <h3>1. Lifting State Up (การยก State ขึ้นไปไว้ที่พ่อร่วม)</h3>
+        <p>เมื่อมี Component ลูก 2 ตัวที่ต้องแชร์หรือซิงค์ข้อมูลเดียวกัน (เช่น กล่องค้นหากับตารางแสดงผล) เราจะไม่เก็บ State แยกกันในลูก แต่จะ <strong>ยก State ขึ้นไปไว้ที่ Parent Component ร่วมกัน</strong> แล้วส่งค่า State และ Setter Function ลงมาให้ลูกทั้งสองผ่าน Props</p>
 
         <div class="code-block">
-          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
-<pre><code data-lang="js">useEffect(() =&gt; {
-  // ทำหลัง render
-  console.log("render เสร็จ, count =", count);
-}, [count]);   // dependency: รันใหม่เฉพาะเมื่อ count เปลี่ยน
-               // [] = รันครั้งเดียวตอน mount, ไม่มี array = รันทุก render</code></pre>
-        </div>
+          <div class="code-bar"><span class="code-lang">jsx</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="jsx">function ParentApp() {
+  const [searchTerm, setSearchTerm] = useState("");
 
-        <h3>render list ด้วย .map() + key</h3>
-        <div class="code-block">
-          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
-<pre><code data-lang="js">function TodoList({ items }) {
   return (
-    &lt;ul&gt;
-      {items.map((item) =&gt; (
-        &lt;li key={item.id}&gt;{item.text}&lt;/li&gt;   // key ต้อง unique และคงที่
-      ))}
-    &lt;/ul&gt;
+    &lt;div&gt;
+      {/* ลูกคนที่ 1: รับ setter เพื่ออัปเดตคำค้นหา */}
+      &lt;SearchBar value={searchTerm} onChange={setSearchTerm} /&gt;
+      {/* ลูกคนที่ 2: รับค่า searchTerm ไปกรองข้อมูล */}
+      &lt;ProductList filterText={searchTerm} /&gt;
+    &lt;/div&gt;
   );
 }</code></pre>
         </div>
 
-        <div class="callout tip"><span class="c-icon">💡</span><p><strong>กฎของ hooks:</strong> เรียก <code>useState</code>/<code>useEffect</code> ที่<strong>ระดับบนสุด</strong>ของ component เท่านั้น — ห้ามใส่ใน if/ลูป/ฟังก์ชันซ้อน เพราะ React อาศัยลำดับการเรียกที่คงที่</p></div>
+        <h3>2. รูปแบบ Conditional Rendering (การแสดงผลตามเงื่อนไข)</h3>
+        <ul>
+          <li><strong>Ternary Operator (<code>condition ? &lt;A /&gt; : &lt;B /&gt;</code>)</strong>: ใช้เมื่อต้องการสลับระหว่าง 2 การแสดงผล (เช่น ล็อกอินแล้ว vs ยังไม่ล็อกอิน)</li>
+          <li><strong>Short-circuit AND (<code>condition &amp;&amp; &lt;A /&gt;</code>)</strong>: ใช้เมื่อต้องการแสดงเฉพาะกรณีที่เงื่อนไขเป็น <code>true</code> (ระวัง: หากเงื่อนไขเป็นตัวเลข <code>0</code> ควรเขียน <code>count &gt; 0 &amp;&amp; ...</code> เพื่อป้องกันเลข 0 โผล่บนจอ)</li>
+          <li><strong>Early Return (<code>if (loading) return &lt;Spinner /&gt;;</code>)</strong>: ใช้สำหรับสลับหน้าจอใหญ่เมื่อกำลังโหลดหรือเกิดข้อผิดพลาด</li>
+        </ul>
+
+        <h3>3. การเรนเดอร์ List ด้วย <code>.map()</code> และกติกาของ <code>key</code></h3>
+        <p>เวลาแปลง Array ของข้อมูลเป็น List ของ JSX Elements เราใช้ <code>.map()</code> และ <strong>ต้องระบุ <code>key</code> ที่ Unique และคงที่เสมอ</strong> (เช่น <code>item.id</code>):</p>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p><strong>ทำไม key ถึงสำคัญมาก?</strong> เพราะ <code>key</code> ช่วยให้ <strong>Diffing Algorithm</strong> ของ React จดจำได้ว่ารายการไหนคือรายการเดิม รายการไหนเพิ่มขึ้นมา หรือรายการไหนถูกย้ายตำแหน่ง ทำให้ React สามารถอัปเดต DOM ได้ถูกต้อง แม่นยำ และรักษา State ภายในของแต่ละแถวไว้ได้</p></div>
 
         <div class="react-lab">
           <div class="react-bar">
-            <span class="react-title">🧪 Lab 6.1 — นาฬิกาด้วย useEffect</span>
+            <span class="react-title">🧪 Lab 6.1 — ระบบแท็บและฟิลเตอร์ค้นหาสินค้า</span>
             <span class="react-mode">JSX</span>
             <button class="btn btn-sm btn-primary react-run">▶ รัน</button>
             <button class="btn btn-sm btn-ghost react-reset">↺ รีเซ็ต</button>
             <button class="btn btn-sm btn-ghost react-solution">💡 ดูเฉลย</button>
           </div>
-          <p class="react-task"><b>โจทย์:</b> ① รันดูนาฬิกาที่เดินได้ (useEffect ตั้ง setInterval อัปเดต state ทุกวินาที) ② สำคัญ: ใน useEffect ให้ <code>return () =&gt; clearInterval(id)</code> เพื่อ "cleanup" กัน memory leak ③ เพิ่มปุ่ม หยุด/เดิน</p>
+          <p class="react-task"><b>โจทย์:</b> ① พิมพ์ค้นหาในช่อง ค้นหาแบบเรียลไทม์ (Conditional Filter) ② คลิกสลับหมวดหมู่สินค้า ③ สังเกตการใช้ <code>.map()</code> และการแสดงข้อความเมื่อไม่พบสินค้า</p>
           <div class="react-body">
-            <div class="react-editor"><textarea class="react-code" spellcheck="false">function Clock() {
-  const [now, setNow] = useState(new Date());
+            <div class="react-editor"><textarea class="react-code" spellcheck="false">const PRODUCTS = [
+  { id: 1, name: "MacBook Air M3", category: "laptop", price: 39900 },
+  { id: 2, name: "Dell XPS 13", category: "laptop", price: 42900 },
+  { id: 3, name: "Keychron K2", category: "accessory", price: 3890 },
+  { id: 4, name: "Logitech MX Master 3S", category: "accessory", price: 3590 },
+  { id: 5, name: "iPad Pro 11", category: "tablet", price: 32900 }
+];
 
-  useEffect(() =&gt; {
-    const id = setInterval(() =&gt; setNow(new Date()), 1000);
-    return () =&gt; clearInterval(id);   // cleanup
-  }, []);
+function Store() {
+  const [category, setCategory] = useState("all");
+  const [search, setSearch] = useState("");
 
-  return (
-    &lt;div style={{ fontFamily: "monospace", fontSize: 28, textAlign: "center" }}&gt;
-      🕐 {now.toLocaleTimeString("th-TH")}
-    &lt;/div&gt;
-  );
-}
-
-render(&lt;Clock /&gt;);
-</textarea></div>
-            <div class="react-preview"></div>
-          </div>
-          <script type="text/plain" class="react-solution-src">function Clock() {
-  const [now, setNow] = useState(new Date());
-  const [running, setRunning] = useState(true);
-
-  useEffect(() =&gt; {
-    if (!running) return;
-    const id = setInterval(() =&gt; setNow(new Date()), 1000);
-    return () =&gt; clearInterval(id);
-  }, [running]);
+  const filtered = PRODUCTS.filter((item) =&gt; {
+    const matchCat = category === "all" || item.category === category;
+    const matchSearch = item.name.toLowerCase().includes(search.toLowerCase());
+    return matchCat &amp;&amp; matchSearch;
+  });
 
   return (
-    &lt;div style={{ fontFamily: "monospace", fontSize: 28, textAlign: "center" }}&gt;
-      🕐 {now.toLocaleTimeString("th-TH")}
+    &lt;div style={{ fontFamily: "sans-serif", padding: 16 }}&gt;
+      &lt;div style={{ display: "flex", gap: 6, marginBottom: 10 }}&gt;
+        &lt;input
+          placeholder="🔍 ค้นหาสินค้า..."
+          value={search}
+          onChange={(e) =&gt; setSearch(e.target.value)}
+          style={{ padding: "6px 10px", flex: 1, borderRadius: 6, border: "1px solid #cbd5e1" }}
+        /&gt;
+      &lt;/div&gt;
+
+      &lt;div style={{ display: "flex", gap: 6, marginBottom: 12 }}&gt;
+        {["all", "laptop", "accessory", "tablet"].map((cat) =&gt; (
+          &lt;button
+            key={cat}
+            onClick={() =&gt; setCategory(cat)}
+            style={{
+              padding: "4px 10px",
+              borderRadius: 6,
+              border: "none",
+              cursor: "pointer",
+              background: category === cat ? "#0891b2" : "#e2e8f0",
+              color: category === cat ? "#fff" : "#334155",
+              fontSize: 12
+            }}
+          &gt;
+            {cat.toUpperCase()}
+          &lt;/button&gt;
+        ))}
+      &lt;/div&gt;
+
       &lt;div&gt;
-        &lt;button onClick={() =&gt; setRunning((r) =&gt; !r)}&gt;
-          {running ? "หยุด" : "เดิน"}
-        &lt;/button&gt;
+        {filtered.length === 0 ? (
+          &lt;p style={{ color: "#94a3b8" }}&gt;ไม่พบสินค้าที่ตรงกับเงื่อนไข&lt;/p&gt;
+        ) : (
+          filtered.map((item) =&gt; (
+            &lt;div key={item.id} style={{ display: "flex", justifyContent: "space-between", padding: 10, borderBottom: "1px solid #f1f5f9" }}&gt;
+              &lt;span&gt;{item.name}&lt;/span&gt;
+              &lt;strong style={{ color: "#0891b2" }}&gt;{item.price.toLocaleString()} ฿&lt;/strong&gt;
+            &lt;/div&gt;
+          ))
+        )}
       &lt;/div&gt;
     &lt;/div&gt;
   );
 }
 
-render(&lt;Clock /&gt;);
+render(&lt;Store /&gt;);
+</textarea></div>
+            <div class="react-preview"></div>
+          </div>
+          <script type="text/plain" class="react-solution-src">const PRODUCTS = [
+  { id: 1, name: "MacBook Air M3", category: "laptop", price: 39900 },
+  { id: 2, name: "Dell XPS 13", category: "laptop", price: 42900 },
+  { id: 3, name: "Keychron K2 Pro", category: "accessory", price: 4190 },
+  { id: 4, name: "Logitech MX Master 3S", category: "accessory", price: 3590 },
+  { id: 5, name: "iPad Pro M4 11\"", category: "tablet", price: 39900 }
+];
+
+function Store() {
+  const [category, setCategory] = useState("all");
+  const [search, setSearch] = useState("");
+
+  const filtered = PRODUCTS.filter((item) =&gt; {
+    const matchCat = category === "all" || item.category === category;
+    const matchSearch = item.name.toLowerCase().includes(search.toLowerCase());
+    return matchCat &amp;&amp; matchSearch;
+  });
+
+  return (
+    &lt;div style={{ fontFamily: "sans-serif", padding: 16, background: "#fff", borderRadius: 8 }}&gt;
+      &lt;div style={{ display: "flex", gap: 6, marginBottom: 10 }}&gt;
+        &lt;input
+          placeholder="🔍 พิมพ์ชื่อสินค้าเพื่อค้นหาทันที..."
+          value={search}
+          onChange={(e) =&gt; setSearch(e.target.value)}
+          style={{ padding: "6px 10px", flex: 1, borderRadius: 6, border: "1px solid #cbd5e1" }}
+        /&gt;
+      &lt;/div&gt;
+
+      &lt;div style={{ display: "flex", gap: 6, marginBottom: 12 }}&gt;
+        {["all", "laptop", "accessory", "tablet"].map((cat) =&gt; (
+          &lt;button
+            key={cat}
+            onClick={() =&gt; setCategory(cat)}
+            style={{
+              padding: "5px 12px",
+              borderRadius: 6,
+              border: "none",
+              cursor: "pointer",
+              background: category === cat ? "#0891b2" : "#e2e8f0",
+              color: category === cat ? "#fff" : "#334155",
+              fontSize: 12,
+              fontWeight: category === cat ? "bold" : "normal"
+            }}
+          &gt;
+            {cat === "all" ? "ทั้งหมด" : cat.toUpperCase()}
+          &lt;/button&gt;
+        ))}
+      &lt;/div&gt;
+
+      &lt;div style={{ border: "1px solid #f1f5f9", borderRadius: 6 }}&gt;
+        {filtered.length === 0 ? (
+          &lt;p style={{ color: "#94a3b8", padding: 12, margin: 0, textAlign: "center" }}&gt;🔍 ไม่พบสินค้าที่ตรงกับการค้นหา&lt;/p&gt;
+        ) : (
+          filtered.map((item) =&gt; (
+            &lt;div key={item.id} style={{ display: "flex", justifyContent: "space-between", padding: "10px 14px", borderBottom: "1px solid #f8fafc" }}&gt;
+              &lt;span style={{ color: "#1e293b" }}&gt;{item.name}&lt;/span&gt;
+              &lt;strong style={{ color: "#0891b2" }}&gt;{item.price.toLocaleString()} บาท&lt;/strong&gt;
+            &lt;/div&gt;
+          ))
+        )}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+
+render(&lt;Store /&gt;);
 </script>
         </div>
 
@@ -680,16 +1194,15 @@ render(&lt;Clock /&gt;);
           <script type="application/json" class="cp-data">
           [
             {
-              "q": "useEffect ที่มี dependency array เป็น [] จะรันเมื่อไร?",
-              "options": ["ทุกครั้งที่ render", "ครั้งเดียวตอน component mount", "ไม่รันเลย", "ทุก 1 วินาที"],
+              "q": "Lifting State Up คือแนวคิดอะไร?",
+              "options": [
+                "การส่ง State ไปบันทึกลง Database ทันที",
+                "การย้าย State ขึ้นไปไว้ที่ Parent ร่วม เพื่อให้ Component ลูกหลายตัวสามารถแชร์และซิงค์ข้อมูลชุดเดียวกันได้",
+                "การยกเลิกการใช้ State แล้วหันมาใช้ DOM",
+                "การย้าย State ไปไว้ในไฟล์ CSS"
+              ],
               "answer": 1,
-              "explain": "[] = \"ไม่มีอะไรให้คอยดู\" → รันครั้งเดียวหลัง mount เหมาะกับงานตั้งต้นอย่างดึงข้อมูล/ตั้ง timer"
-            },
-            {
-              "q": "ทำไมใน useEffect ที่ตั้ง setInterval ต้อง return cleanup function?",
-              "options": ["เพื่อกัน memory leak / timer ซ้อนกันเมื่อ component unmount หรือ re-render", "บังคับโดย React", "เพื่อให้เร็วขึ้น", "ไม่จำเป็น"],
-              "answer": 0,
-              "explain": "ถ้าไม่ clear interval มันจะยังทำงานอยู่แม้ component หายไป → timer ซ้อนกันรั่วเรื่อย cleanup จะถูกเรียกก่อน unmount/ก่อนรัน effect ใหม่"
+              "explain": "เมื่อ Component พี่น้องต้องใช้ข้อมูลเดียวกัน ทางแก้ตามหลัก React คือยก State ไปไว้ที่ Common Parent แล้วส่งลงมาผ่าน Props"
             }
           ]
           </script>
@@ -700,99 +1213,157 @@ render(&lt;Clock /&gt;);
       <section class="lesson" id="l7">
         <div class="lesson-head">
           <span class="lesson-num">7</span>
-          <h2>ยก state ขึ้น + render ตามเงื่อนไข</h2>
-          <span class="tag">ปานกลาง</span>
+          <h2>useEffect — ผลกระทบข้างเคียงและ Lifecycle</h2>
+          <span class="tag">สำคัญมาก • React Hook</span>
         </div>
 
-        <p>เมื่อสอง component ต้องแชร์ข้อมูลเดียวกัน ให้<strong>ยก state ขึ้นไปไว้ที่พ่อร่วม</strong> แล้วส่งลงลูกผ่าน props — นี่เรียกว่า "lifting state up" ทำให้แหล่งความจริงมีที่เดียว</p>
+        <p><strong>Side Effect</strong> คือการกระทำใด ๆ ที่อยู่นอกเหนือจากการคำนวณ Pure UI ทั่วไป เช่น การดึงข้อมูลจาก API Backend (HTTP Request), การตั้งเวลา (<code>setInterval</code>/<code>setTimeout</code>), การเปลี่ยน <code>document.title</code>, หรือการสมัคร Event Listener ภายนอก</p>
+
+        <h3>1. จังหวะการทำงานของ useEffect</h3>
+        <p>React ถูกออกแบบให้ฟังก์ชัน Component เรนเดอร์ UI ให้เสร็จเร็วที่สุด <strong>useEffect จะถูกสั่งให้รันหลัง Browser Paints หน้าจอเสร็จเรียบร้อยแล้วเสมอ</strong> เพื่อไม่ให้งานหนัก ๆ บล็อกการแสดงผลหน้าเว็บของผู้ใช้</p>
+
+        <h3>2. Dependency Array 3 รูปแบบ (หัวใจของ useEffect)</h3>
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th>รูปแบบไวยากรณ์</th><th>พฤติกรรมการทำงาน</th><th>กรณีการใช้งานที่เหมาะสม</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><code>useEffect(fn);</code><br><em>(ไม่ใส่ Array)</em></td>
+              <td>รัน <strong>ทุกครั้งหลัง Render เสร็จ</strong> (ทั้ง initial render และ re-render ทุกรอบ)</td>
+              <td>การเก็บ Log หรือตรวจจับการ Render ทั่วไป (ระวัง infinite loop หากข้างในมี setState)</td>
+            </tr>
+            <tr>
+              <td><code>useEffect(fn, []);</code><br><em>(Empty Array)</em></td>
+              <td>รัน <strong>ครั้งเดียวเท่านั้น</strong> หลัง Component ปรากฏบนจอ (Mount)</td>
+              <td>การยิง <strong>Fetch API</strong> ครั้งแรกตอนเปิดหน้า, การเริ่มต้น WebSocket หรือ Global Event Listener</td>
+            </tr>
+            <tr>
+              <td><code>useEffect(fn, [dep1, dep2]);</code><br><em>(มี Dependencies)</em></td>
+              <td>รันครั้งแรกตอน Mount และ <strong>รันซ้ำเฉพาะเมื่อค่า <code>dep1</code> หรือ <code>dep2</code> เปลี่ยนแปลง</strong></td>
+              <td>การค้นหาข้อมูลใหม่เมื่อคำค้นหา (keyword) หรือรหัสสินค้า (id) เปลี่ยนแปลง</td>
+            </tr>
+          </tbody>
+        </table></div>
+
+        <div class="callout tip"><span class="c-icon">💡</span><p><strong>สูตรช่วยจำ Dependency Array สำหรับมือใหม่:</strong><br>
+        • <strong>ไม่มี <code>[ ]</code></strong> = <em>"ทำทุกรอบหลังวาดหน้าจอเสร็จ"</em> (ข้อควรระวัง: อย่าเรียก <code>setState</code> ข้างในเด็ดขาด เพราะจะเกิดลูป Render ไม่รู้จบ Infinite Loop)<br>
+        • <strong>ใส่ <code>[]</code> ว่างเปล่า</strong> = <em>"กล่องว่างเปล่า = ไม่มีตัวแปรใดต้องคอยดู = รันรอบเดียวจบตอนเปิดหน้าเว็บ (Mount)"</em> เหมาะกับการยิง API ดึงข้อมูลครั้งแรก<br>
+        • <strong>ใส่ <code>[keyword]</code></strong> = <em>"คอยจับตาดูตัวแปร keyword นะ ถ้ารอบไหน keyword เปลี่ยน ค่อยรัน effect นี้ซ้ำอีกรอบ"</em></p></div>
+
+        <h3>3. Cleanup Function (การป้องกัน Memory Leak)</h3>
+        <p>เมื่อ Effect มีการสร้างการสมัครรับข้อมูล (Subscription), WebSockets หรือ Timer เราต้องส่ง <strong>Cleanup Function</strong> คืนกลับไป เพื่อให้ React ล้างทรัพยากรก่อนที่ Component จะถูกถอดออกจากจอ (Unmount) หรือก่อนจะรัน Effect รอบใหม่:</p>
 
         <div class="code-block">
-          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
-<pre><code data-lang="js">function Parent() {
-  const [tab, setTab] = useState("home");   // state อยู่ที่นี่
-  return (
-    &lt;div&gt;
-      &lt;Tabs tab={tab} setTab={setTab} /&gt;     {/* ลูกทั้งคู่ได้ค่า+setter เดียวกัน */}
-      &lt;Panel tab={tab} /&gt;
-    &lt;/div&gt;
-  );
-}</code></pre>
+          <div class="code-bar"><span class="code-lang">jsx</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="jsx">useEffect(() =&gt; {
+  // 1. Setup Side Effect
+  const timerId = setInterval(() =&gt; {
+    console.log("นับเวลา...");
+  }, 1000);
+
+  // 2. Cleanup Function: คืนฟังก์ชันเพื่อเคลียร์ตอน unmount
+  return () =&gt; {
+    clearInterval(timerId);
+    console.log("ล้าง Timer เรียบร้อย ป้องกัน Memory Leak!");
+  };
+}, []);</code></pre>
         </div>
 
-        <h3>render ตามเงื่อนไข</h3>
-        <div class="code-block">
-          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
-<pre><code data-lang="js">{isLoading &amp;&amp; &lt;p&gt;กำลังโหลด...&lt;/p&gt;}            {/* แสดงเมื่อ true */}
-{count &gt; 0 ? &lt;span&gt;มีของ&lt;/span&gt; : &lt;span&gt;ว่าง&lt;/span&gt;}  {/* ternary */}
-{items.length === 0 &amp;&amp; &lt;em&gt;ยังไม่มีรายการ&lt;/em&gt;}</code></pre>
-        </div>
+        <div class="callout tip"><span class="c-icon">💡</span><p><strong>กฎเหล็กของ React Hooks (Rules of Hooks):</strong><br>
+        1. เรียก Hooks ที่ <strong>ระดับบนสุด (Top Level)</strong> ของ Component เท่านั้น — ห้ามใส่ใน <code>if</code>, <code>for</code> หรือ nested function<br>
+        2. เรียก Hooks จาก React Function Component หรือ Custom Hooks เท่านั้น</p></div>
 
         <div class="react-lab">
           <div class="react-bar">
-            <span class="react-title">🧪 Lab 7.1 — แท็บที่แชร์ state</span>
+            <span class="react-title">🧪 Lab 7.1 — นาฬิกาจับเวลาและ Cleanup Function ใน useEffect</span>
             <span class="react-mode">JSX</span>
             <button class="btn btn-sm btn-primary react-run">▶ รัน</button>
             <button class="btn btn-sm btn-ghost react-reset">↺ รีเซ็ต</button>
             <button class="btn btn-sm btn-ghost react-solution">💡 ดูเฉลย</button>
           </div>
-          <p class="react-task"><b>โจทย์:</b> ① state <code>tab</code> อยู่ที่ <code>App</code> ส่งให้ปุ่มและเนื้อหา ② คลิกปุ่มเปลี่ยน tab → เนื้อหาเปลี่ยน (conditional render) ③ ปุ่มที่เลือกอยู่ให้ไฮไลต์สีต่าง</p>
+          <p class="react-task"><b>โจทย์:</b> ① รันดูตัวนับเวลาที่อัปเดตทุกวินาที ② สังเกตการใส่ <code>return () =&gt; clearInterval(id)</code> เพื่อ cleanup ③ เพิ่มปุ่ม หยุด/เดินต่อ โดยใส่ state <code>isRunning</code> ใน dependency</p>
           <div class="react-body">
-            <div class="react-editor"><textarea class="react-code" spellcheck="false">function App() {
-  const [tab, setTab] = useState("home");
+            <div class="react-editor"><textarea class="react-code" spellcheck="false">function Timer() {
+  const [seconds, setSeconds] = useState(0);
+  const [isRunning, setIsRunning] = useState(true);
+
+  useEffect(() =&gt; {
+    if (!isRunning) return;
+
+    const intervalId = setInterval(() =&gt; {
+      setSeconds((s) =&gt; s + 1);
+    }, 1000);
+
+    // Cleanup: ถูกเรียกเมื่อ isRunning เปลี่ยน หรือตอน component unmount
+    return () =&gt; {
+      clearInterval(intervalId);
+    };
+  }, [isRunning]);
 
   return (
-    &lt;div style={{ fontFamily: "sans-serif" }}&gt;
-      &lt;div&gt;
-        {["home", "about", "contact"].map((t) =&gt; (
-          &lt;button
-            key={t}
-            onClick={() =&gt; setTab(t)}
-            style={{ background: tab === t ? "#0891b2" : "#eee", color: tab === t ? "#fff" : "#000", padding: "6px 14px", border: "none", borderRadius: 6, marginRight: 4 }}
-          &gt;
-            {t}
-          &lt;/button&gt;
-        ))}
-      &lt;/div&gt;
-      &lt;div style={{ padding: 12 }}&gt;
-        {tab === "home" &amp;&amp; &lt;p&gt;🏠 ยินดีต้อนรับสู่หน้าแรก&lt;/p&gt;}
-        {tab === "about" &amp;&amp; &lt;p&gt;ℹ️ เกี่ยวกับเรา&lt;/p&gt;}
-        {tab === "contact" &amp;&amp; &lt;p&gt;📞 ติดต่อเรา&lt;/p&gt;}
+    &lt;div style={{ fontFamily: "monospace", textAlign: "center", padding: 20, background: "#0f172a", color: "#38bdf8", borderRadius: 10 }}&gt;
+      &lt;div style={{ fontSize: 40, fontWeight: "bold" }}&gt;⏱ {seconds}s&lt;/div&gt;
+      &lt;div style={{ marginTop: 12 }}&gt;
+        &lt;button
+          onClick={() =&gt; setIsRunning(!isRunning)}
+          style={{ padding: "6px 16px", borderRadius: 6, border: "none", background: isRunning ? "#f43f5e" : "#10b981", color: "#fff", cursor: "pointer", fontWeight: "bold" }}
+        &gt;
+          {isRunning ? "พักเวลา ⏸" : "เริ่มต่อ ▶"}
+        &lt;/button&gt;
+        &lt;button
+          onClick={() =&gt; setSeconds(0)}
+          style={{ marginLeft: 8, padding: "6px 14px", borderRadius: 6, border: "1px solid #475569", background: "transparent", color: "#cbd5e1", cursor: "pointer" }}
+        &gt;
+          รีเซ็ต ↺
+        &lt;/button&gt;
       &lt;/div&gt;
     &lt;/div&gt;
   );
 }
 
-render(&lt;App /&gt;);
+render(&lt;Timer /&gt;);
 </textarea></div>
             <div class="react-preview"></div>
           </div>
-          <script type="text/plain" class="react-solution-src">function App() {
-  const [tab, setTab] = useState("home");
-  const tabs = ["home", "about", "contact"];
+          <script type="text/plain" class="react-solution-src">function Timer() {
+  const [seconds, setSeconds] = useState(0);
+  const [isRunning, setIsRunning] = useState(true);
+
+  useEffect(() =&gt; {
+    if (!isRunning) return;
+
+    const intervalId = setInterval(() =&gt; {
+      setSeconds((s) =&gt; s + 1);
+    }, 1000);
+
+    return () =&gt; {
+      clearInterval(intervalId);
+    };
+  }, [isRunning]);
 
   return (
-    &lt;div style={{ fontFamily: "sans-serif" }}&gt;
-      &lt;div&gt;
-        {tabs.map((t) =&gt; (
-          &lt;button
-            key={t}
-            onClick={() =&gt; setTab(t)}
-            style={{ background: tab === t ? "#0891b2" : "#eee", color: tab === t ? "#fff" : "#000", padding: "6px 14px", border: "none", borderRadius: 6, marginRight: 4, cursor: "pointer" }}
-          &gt;
-            {t}
-          &lt;/button&gt;
-        ))}
+    &lt;div style={{ fontFamily: "monospace", textAlign: "center", padding: 20, background: "#0f172a", color: "#38bdf8", borderRadius: 10 }}&gt;
+      &lt;div style={{ fontSize: 44, fontWeight: "bold", letterSpacing: 2 }}&gt;
+        ⏱ {String(Math.floor(seconds / 60)).padStart(2, '0')}:{String(seconds % 60).padStart(2, '0')}
       &lt;/div&gt;
-      &lt;div style={{ padding: 12, border: "1px solid #eee", borderRadius: 8, marginTop: 8 }}&gt;
-        {tab === "home" &amp;&amp; &lt;p&gt;🏠 ยินดีต้อนรับสู่หน้าแรก&lt;/p&gt;}
-        {tab === "about" &amp;&amp; &lt;p&gt;ℹ️ เราคือทีมเล็ก ๆ ที่รักการสอน&lt;/p&gt;}
-        {tab === "contact" &amp;&amp; &lt;p&gt;📞 อีเมล: hi@learnweb.dev&lt;/p&gt;}
+      &lt;div style={{ marginTop: 14 }}&gt;
+        &lt;button
+          onClick={() =&gt; setIsRunning(!isRunning)}
+          style={{ padding: "8px 18px", borderRadius: 6, border: "none", background: isRunning ? "#f43f5e" : "#10b981", color: "#fff", cursor: "pointer", fontWeight: "bold" }}
+        &gt;
+          {isRunning ? "พักเวลา ⏸" : "เริ่มต่อ ▶"}
+        &lt;/button&gt;
+        &lt;button
+          onClick={() =&gt; { setIsRunning(false); setSeconds(0); }}
+          style={{ marginLeft: 8, padding: "8px 14px", borderRadius: 6, border: "1px solid #475569", background: "transparent", color: "#cbd5e1", cursor: "pointer" }}
+        &gt;
+          รีเซ็ต ↺
+        &lt;/button&gt;
       &lt;/div&gt;
     &lt;/div&gt;
   );
 }
 
-render(&lt;App /&gt;);
+render(&lt;Timer /&gt;);
 </script>
         </div>
 
@@ -801,10 +1372,26 @@ render(&lt;App /&gt;);
           <script type="application/json" class="cp-data">
           [
             {
-              "q": "เมื่อสอง component ลูกต้องใช้/แก้ข้อมูลเดียวกัน ควรทำอย่างไร?",
-              "options": ["เก็บ state ซ้ำในทั้งสองลูก", "ยก state ขึ้นไปไว้ที่พ่อร่วม แล้วส่งลงลูกผ่าน props (lifting state up)", "ใช้ตัวแปร global", "เก็บใน localStorage"],
+              "q": "useEffect ที่ใส่ dependency array เป็น `[]` (Empty Array) จะรันเมื่อไร?",
+              "options": [
+                "รันทุกครั้งที่พิมพ์ในช่อง input",
+                "รันครั้งเดียวเท่านั้นหลัง component แสดงผลขึ้นบนหน้าจอครั้งแรก (Mount)",
+                "ไม่รันเลยตลอดการทำงาน",
+                "รันทุก 1 วินาที"
+              ],
               "answer": 1,
-              "explain": "lifting state up = แหล่งความจริงเดียวที่พ่อ — ลูกได้ค่า+setter ผ่าน props ทำให้ sync กันเสมอ"
+              "explain": "`[]` บอกว่าไม่มีตัวแปรใดต้องคอยจับตาดู Effect จึงทำงานรอบเดียวตอน Mount เหมาะกับการยิง API เริ่มต้นหรือตั้ง Event Listener"
+            },
+            {
+              "q": "ทำไมเราจึงต้อง return Cleanup Function ใน useEffect ที่มีการตั้ง setInterval?",
+              "options": [
+                "เพื่อป้องกันปัญหา Memory Leak และไม่ให้ Timer ทำงานค้างอยู่เมื่อผู้ใช้เปลี่ยนหน้าหรือ Component ถูกถอดออก",
+                "เพื่อให้ตัวเลขในหน้านับเร็วขึ้น 2 เท่า",
+                "บังคับโดยไวยากรณ์ภาษา JSX",
+                "เพื่อส่งข้อมูลกลับไปที่เซิร์ฟเวอร์"
+              ],
+              "answer": 0,
+              "explain": "หากไม่ clearInterval เมื่อ Component หายไป ตัวนับเวลาจะยังคงรันอยู่ใน Memory เบื้องหลัง ทำให้เครื่องช้าลงและเกิดบั๊กข้อมูลรั่วไหล"
             }
           ]
           </script>
@@ -815,158 +1402,746 @@ render(&lt;App /&gt;);
       <section class="lesson" id="l8">
         <div class="lesson-head">
           <span class="lesson-num">8</span>
-          <h2>fetch ข้อมูลใน React — ต่อเข้ากับ API</h2>
-          <span class="tag">ระดับกลาง • บทส่งท้าย</span>
+          <h2>การจัดการ State ส่วนกลาง (Context API &amp; useContext)</h2>
+          <span class="tag">ระดับกลาง • การจัดการข้อมูลส่วนกลาง</span>
         </div>
 
-        <p>นี่คือจุดที่ React (frontend) จับมือกับ Node/API (backend บทที่แล้ว) — component ดึงข้อมูลจากเซิร์ฟเวอร์ด้วย <code>fetch</code> ใน <code>useEffect</code> แล้วเก็บลง state เพื่อ render</p>
+        <h3>1. ปัญหา Prop Drilling คืออะไร?</h3>
+        <p>เมื่อแอปพลิเคชันเริ่มมีขนาดใหญ่ ข้อมูลสำคัญอย่าง <strong>ข้อมูลผู้ใช้ที่ล็อกอิน (User Auth)</strong> หรือ <strong>การตั้งค่าธีม (Theme: Light/Dark)</strong> มักถูกใช้งานโดย Component หลานหรือเหลนที่อยู่ลึกมากใน UI Tree</p>
+        <p>หากใช้ Props ธรรมดา เราต้องส่งข้อมูลผ่าน Component ตัวกลางเป็นทอด ๆ แม้ว่าตัวกลางเหล่านั้นจะไม่ได้ต้องการใช้ค่านั้นเลย เราเรียกปัญหานี้ว่า <strong>Prop Drilling Problem</strong> ซึ่งทำให้โค้ดยาวและดูแลรักษายาก</p>
 
         <div class="code-block">
-          <div class="code-bar"><span class="code-lang">js</span><button class="copy-btn">คัดลอก</button></div>
-<pre><code data-lang="js">function Users() {
-  const [users, setUsers] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+          <div class="code-bar"><span class="code-lang">ascii</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code>[ Prop Drilling: ส่งผ่านทีละชั้น ]         [ React Context: วาร์ปตรงข้ามชั้น ]
+        &lt;App theme="dark"&gt;                         &lt;ThemeContext.Provider value="dark"&gt;
+             │                                              │
+        &lt;PageLayout&gt;                                   &lt;PageLayout&gt;
+             │                                              │
+        &lt;Sidebar&gt;                                      &lt;Sidebar&gt;
+             │                                              │
+        &lt;ThemeToggle theme="dark"/&gt;                    &lt;ThemeToggle /&gt; (useContext ตรงถึง Provider)</code></pre>
+        </div>
 
-  useEffect(() =&gt; {
-    fetch("https://jsonplaceholder.typicode.com/users")
-      .then((res) =&gt; res.json())
-      .then((data) =&gt; { setUsers(data); setLoading(false); })
-      .catch((err) =&gt; { setError(err.message); setLoading(false); });
-  }, []);
+        <h3>2. 3 ขั้นตอนการใช้งาน Context API</h3>
+        <p>React Context เปรียบเสมือน <em>สถานีกระจายสัญญาณวิทยุส่วนกลาง</em> ที่เปิดให้ใครก็ตามที่ต้องการรับคลื่นสามารถจูนเข้ามารับข้อมูลได้โดยตรง:</p>
 
-  if (loading) return &lt;p&gt;กำลังโหลด...&lt;/p&gt;;
-  if (error) return &lt;p&gt;⚠️ {error}&lt;/p&gt;;
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">jsx</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="jsx">import { createContext, useContext, useState } from 'react';
 
-  return &lt;ul&gt;{users.map((u) =&gt; &lt;li key={u.id}&gt;{u.name}&lt;/li&gt;)}&lt;/ul&gt;;
+// ขั้นตอนที่ 1: สร้าง Context (คลื่นสัญญาณ)
+const ThemeContext = createContext("light");
+
+// ขั้นตอนที่ 2: สร้าง Provider เพื่อกระจายสัญญาณครอบ Component Tree
+function App() {
+  const [theme, setTheme] = useState("light");
+
+  const toggleTheme = () =&gt; {
+    setTheme((prev) =&gt; (prev === "light" ? "dark" : "light"));
+  };
+
+  return (
+    &lt;ThemeContext.Provider value={{ theme, toggleTheme }}&gt;
+      &lt;MainPage /&gt;
+    &lt;/ThemeContext.Provider&gt;
+  );
+}
+
+// ขั้นตอนที่ 3: ดึงค่ามาใช้ใน Component ลูกตัวใดก็ได้ด้วย useContext
+function ThemeButton() {
+  const { theme, toggleTheme } = useContext(ThemeContext);
+
+  return (
+    &lt;button onClick={toggleTheme}&gt;
+      ธีมปัจจุบัน: {theme === "light" ? "☀️ สว่าง" : "🌙 มืด"} (คลิกเพื่อสลับ)
+    &lt;/button&gt;
+  );
 }</code></pre>
         </div>
 
-        <p>สังเกต 3 state: <code>loading</code> / <code>error</code> / <code>data</code> — นี่คือ pattern มาตรฐานของทุกการดึงข้อมูล (ในแอปจริงมักห่อเป็น custom hook <code>useFetch</code> ใช้ซ้ำ)</p>
-
-        <div class="callout info"><span class="c-icon"></span><p><strong>ภาพรวม full-stack ครบวงจรแล้ว:</strong> React ดึงข้อมูล ←(fetch/JSON)→ Node/Express ←(SQL)→ Database — คุณเข้าใจทุกชั้นของ stack นี้แล้ว ตั้งแต่บิตแรกจนถึงแอปที่คุยกับเซิร์ฟเวอร์จริง!</p></div>
+        <div class="callout tip"><span class="c-icon">💡</span><p><strong>Use Cases ยอดนิยมของ Context API ในแอปพลิเคชันจริง:</strong><br>
+        1. <strong>AuthContext</strong>: เก็บข้อมูล User Session, Token และฟังก์ชัน <code>login()</code>, <code>logout()</code><br>
+        2. <strong>ThemeContext</strong>: จัดการโหมดสีสว่าง/มืด ทั่วทั้งเว็บไซต์<br>
+        3. <strong>CartContext</strong>: เก็บรายการสินค้าในตะกร้าช้อปปิ้งของร้านค้าออนไลน์</p></div>
 
         <div class="react-lab">
           <div class="react-bar">
-            <span class="react-title">🧪 Lab 8.1 — ดึงข้อมูลจริงจาก API</span>
+            <span class="react-title">🧪 Lab 8.1 — ระบบ Theme Switcher ด้วย Context API</span>
             <span class="react-mode">JSX</span>
             <button class="btn btn-sm btn-primary react-run">▶ รัน</button>
             <button class="btn btn-sm btn-ghost react-reset">↺ รีเซ็ต</button>
             <button class="btn btn-sm btn-ghost react-solution">💡 ดูเฉลย</button>
           </div>
-          <p class="react-task"><b>โจทย์:</b> ① รันดู component ดึงรายชื่อผู้ใช้จาก API จริง (jsonplaceholder) พร้อมแสดง loading ② เพิ่มแสดงอีเมลและเมืองของแต่ละคน ③ (ท้าทาย) เพิ่มปุ่ม "รีเฟรช" ที่ดึงใหม่ (hint: ใช้ state <code>tick</code> ใส่ใน dependency)</p>
+          <p class="react-task"><b>โจทย์:</b> ① สร้าง <code>ThemeContext</code> ② Component <code>Header</code> และ <code>ContentArea</code> ดึงค่า <code>theme</code> ผ่าน <code>useContext()</code> โดยไม่มีการส่ง props ผ่าน <code>Layout</code> เลย ③ คลิกปุ่มสลับธีมแล้วดูผลการเปลี่ยนแปลง</p>
           <div class="react-body">
-            <div class="react-editor"><textarea class="react-code" spellcheck="false">function Users() {
-  const [users, setUsers] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+            <div class="react-editor"><textarea class="react-code" spellcheck="false">const ThemeContext = createContext();
 
-  useEffect(() =&gt; {
-    setLoading(true);
-    fetch("https://jsonplaceholder.typicode.com/users?_limit=5")
-      .then((r) =&gt; r.json())
-      .then((data) =&gt; { setUsers(data); setLoading(false); })
-      .catch((e) =&gt; { setError(e.message); setLoading(false); });
-  }, []);
-
-  if (loading) return &lt;p&gt;⏳ กำลังโหลด...&lt;/p&gt;;
-  if (error) return &lt;p&gt;⚠️ โหลดไม่สำเร็จ: {error}&lt;/p&gt;;
-
+function Header() {
+  const { theme, toggleTheme } = useContext(ThemeContext);
   return (
-    &lt;ul style={{ fontFamily: "sans-serif" }}&gt;
-      {users.map((u) =&gt; (
-        &lt;li key={u.id}&gt;{u.name}&lt;/li&gt;
-      ))}
-    &lt;/ul&gt;
-  );
-}
-
-render(&lt;Users /&gt;);
-</textarea></div>
-            <div class="react-preview"></div>
-          </div>
-          <p class="react-hint">💡 Lab นี้ต้องต่ออินเทอร์เน็ต (ดึง API จริง) — ถ้าเน็ตหลุด component จะแสดงข้อความ error อย่างสุภาพ ซึ่งก็คือการฝึก error handling นั่นเอง</p>
-          <script type="text/plain" class="react-solution-src">function Users() {
-  const [users, setUsers] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [tick, setTick] = useState(0);
-
-  useEffect(() =&gt; {
-    setLoading(true);
-    fetch("https://jsonplaceholder.typicode.com/users?_limit=5")
-      .then((r) =&gt; r.json())
-      .then((data) =&gt; { setUsers(data); setLoading(false); })
-      .catch((e) =&gt; { setError(e.message); setLoading(false); });
-  }, [tick]);
-
-  if (loading) return &lt;p&gt;⏳ กำลังโหลด...&lt;/p&gt;;
-  if (error) return &lt;p&gt;⚠️ โหลดไม่สำเร็จ: {error}&lt;/p&gt;;
-
-  return (
-    &lt;div style={{ fontFamily: "sans-serif" }}&gt;
-      &lt;button onClick={() =&gt; setTick((t) =&gt; t + 1)}&gt;🔄 รีเฟรช&lt;/button&gt;
-      &lt;ul&gt;
-        {users.map((u) =&gt; (
-          &lt;li key={u.id}&gt;
-            &lt;strong&gt;{u.name}&lt;/strong&gt; — {u.email} ({u.address?.city})
-          &lt;/li&gt;
-        ))}
-      &lt;/ul&gt;
+    &lt;div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: 10, borderBottom: "1px solid #cbd5e1" }}&gt;
+      &lt;strong&gt;⚛️ LearnWeb App&lt;/strong&gt;
+      &lt;button onClick={toggleTheme} style={{ padding: "4px 10px", borderRadius: 6, cursor: "pointer" }}&gt;
+        {theme === "light" ? "🌙 เปลี่ยนเป็นโหมดมืด" : "☀️ เปลี่ยนเป็นโหมดสว่าง"}
+      &lt;/button&gt;
     &lt;/div&gt;
   );
 }
 
-render(&lt;Users /&gt;);
+function ContentArea() {
+  const { theme } = useContext(ThemeContext);
+  return (
+    &lt;div style={{ padding: "16px 0" }}&gt;
+      &lt;h3 style={{ margin: "0 0 6px" }}&gt;หน้าเนื้อหาหลัก&lt;/h3&gt;
+      &lt;p style={{ margin: 0, fontSize: 14 }}&gt;
+        Component นี้ดึงธีมตรงจาก Context API โดยไม่ต้องผ่าน Props Drilling!
+      &lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+function Layout() {
+  // สังเกตว่า Layout ไม่ได้รับ props theme ใด ๆ เลย
+  return (
+    &lt;div&gt;
+      &lt;Header /&gt;
+      &lt;ContentArea /&gt;
+    &lt;/div&gt;
+  );
+}
+
+function App() {
+  const [theme, setTheme] = useState("light");
+  const toggleTheme = () =&gt; setTheme((t) =&gt; (t === "light" ? "dark" : "light"));
+
+  const isDark = theme === "dark";
+  const styles = {
+    background: isDark ? "#0f172a" : "#f8fafc",
+    color: isDark ? "#f8fafc" : "#0f172a",
+    padding: 16,
+    borderRadius: 10,
+    fontFamily: "sans-serif",
+    transition: "all 0.2s"
+  };
+
+  return (
+    &lt;ThemeContext.Provider value={{ theme, toggleTheme }}&gt;
+      &lt;div style={styles}&gt;
+        &lt;Layout /&gt;
+      &lt;/div&gt;
+    &lt;/ThemeContext.Provider&gt;
+  );
+}
+
+render(&lt;App /&gt;);
+</textarea></div>
+            <div class="react-preview"></div>
+          </div>
+          <script type="text/plain" class="react-solution-src">const ThemeContext = createContext();
+
+function Header() {
+  const { theme, toggleTheme } = useContext(ThemeContext);
+  return (
+    &lt;div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: 10, borderBottom: `1px solid ${theme === "dark" ? "#334155" : "#cbd5e1"}` }}&gt;
+      &lt;strong&gt;⚛️ LearnWeb React Context&lt;/strong&gt;
+      &lt;button
+        onClick={toggleTheme}
+        style={{ padding: "6px 12px", borderRadius: 6, cursor: "pointer", background: theme === "dark" ? "#38bdf8" : "#0891b2", color: "#fff", border: "none", fontWeight: "bold" }}
+      &gt;
+        {theme === "light" ? "🌙 เปลี่ยนเป็นโหมดมืด" : "☀️ เปลี่ยนเป็นโหมดสว่าง"}
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+function ContentArea() {
+  const { theme } = useContext(ThemeContext);
+  return (
+    &lt;div style={{ padding: "16px 0" }}&gt;
+      &lt;h3 style={{ margin: "0 0 8px" }}&gt;หน้าเนื้อหาหลัก (ธีม: {theme})&lt;/h3&gt;
+      &lt;p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, opacity: 0.9 }}&gt;
+        Context API ช่วยแก้ปัญหา Prop Drilling อย่างสมบูรณ์แบบ ทำให้ Component ในระดับลึกเข้าถึง State ส่วนกลางได้ทันที
+      &lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+function Layout() {
+  return (
+    &lt;div&gt;
+      &lt;Header /&gt;
+      &lt;ContentArea /&gt;
+    &lt;/div&gt;
+  );
+}
+
+function App() {
+  const [theme, setTheme] = useState("light");
+  const toggleTheme = () =&gt; setTheme((t) =&gt; (t === "light" ? "dark" : "light"));
+
+  const isDark = theme === "dark";
+  const styles = {
+    background: isDark ? "#0f172a" : "#ffffff",
+    color: isDark ? "#f8fafc" : "#0f172a",
+    padding: 18,
+    borderRadius: 10,
+    fontFamily: "sans-serif",
+    border: `1px solid ${isDark ? "#1e293b" : "#e2e8f0"}`,
+    transition: "all 0.2s"
+  };
+
+  return (
+    &lt;ThemeContext.Provider value={{ theme, toggleTheme }}&gt;
+      &lt;div style={styles}&gt;
+        &lt;Layout /&gt;
+      &lt;/div&gt;
+    &lt;/ThemeContext.Provider&gt;
+  );
+}
+
+render(&lt;App /&gt;);
 </script>
         </div>
 
-        <h3>โครงสร้างโปรเจกต์ React จริง</h3>
-        <p>ในโลกจริงคุณจะไม่เขียน React ในเบราว์เซอร์ แต่ใช้เครื่องมืออย่าง <strong>Vite</strong> สร้างโปรเจกต์:</p>
-        <div class="code-block">
-          <div class="code-bar"><span class="code-lang">terminal</span><button class="copy-btn">คัดลอก</button></div>
-<pre><code>npm create vite@latest my-app -- --template react
-cd my-app
-npm install
-npm run dev          # เปิด dev server ที่ localhost:5173
-
-# โครงสร้าง
-my-app/src/
-├── components/      # component ย่อย
-├── App.jsx          # component หลัก
-└── main.jsx         # จุดเริ่ม: createRoot(...).render(&lt;App/&gt;)</code></pre>
-        </div>
-
         <div class="checkpoint">
-          <div class="cp-title">✅ Checkpoint — บทส่งท้ายหลักสูตร React</div>
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 8</div>
           <script type="application/json" class="cp-data">
           [
             {
-              "q": "การดึงข้อมูลจาก API ใน React มักทำใน hook ใด?",
-              "options": ["useState", "useEffect (ตอน mount)", "useRef", " useMemo"],
+              "q": "ปัญหา Prop Drilling ใน React หมายถึงอะไร?",
+              "options": [
+                "การที่ Props เสียหายระหว่างส่งข้อมูล",
+                "การต้องส่ง Props ลึกลงไปหลาย ๆ ชั้นผ่าน Component ทางผ่านที่ไม่จำเป็นต้องใช้ข้อมูลนั้น เพื่อให้ไปถึงลูกที่ต้องการใช้จริง",
+                "การตั้งชื่อ Props ซ้ำกัน",
+                "การลืมใส่ default props"
+              ],
               "answer": 1,
-              "explain": "useEffect([]) รันครั้งเดียวหลัง mount — เหมาะดึงข้อมูล แล้ว setState เพื่อ render ผลลัพธ์"
+              "explain": "Prop Drilling เกิดเมื่อส่ง Props ผ่านคอมโพเนนต์ชั้นกลางที่ไม่ได้ใช้งาน ทำให้โค้ดซับซ้อน React จึงมี Context API มาช่วยให้ดึงค่าตรงได้"
             },
             {
-              "q": "ทำไมการดึงข้อมูลจึงควรมี state loading และ error?",
-              "options": ["เพื่อบังคับโดย React", "เพื่อให้ UX ดี: แสดงสถานะระหว่างรอ และจัดการกรณีล้มเหลวอย่างสุภาพ แทนหน้าว่าง/พัง", "เพื่อให้เร็วขึ้น", "ไม่จำเป็น"],
+              "q": "3 ขั้นตอนหลักในการใช้งาน React Context คือข้อใด?",
+              "options": [
+                "1) `createContext()` → 2) `<Context.Provider value={...}>` → 3) `useContext(...)`",
+                "1) `useState()` → 2) `useEffect()` → 3) `useRef()`",
+                "1) `import React` → 2) `export default` → 3) `npm start`",
+                "1) `fetch()` → 2) `.then()` → 3) `.catch()`"
+              ],
+              "answer": 0,
+              "explain": "เริ่มจากสร้าง Context ด้วย `createContext()`, ใช้ `<Provider>` ครอบเพื่อแชร์ข้อมูล, และใช้ hook `useContext()` เพื่อเรียกใช้งานในคอมโพเนนต์ลูก"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 9 ================= -->
+      <section class="lesson" id="l9">
+        <div class="lesson-head">
+          <span class="lesson-num">9</span>
+          <h2>React Router — ระบบเส้นทางและการสลับหน้าแบบ SPA</h2>
+          <span class="tag">ระดับกลาง • Routing</span>
+        </div>
+
+        <p>ในเว็บไซต์แบบดั้งเดิม (Multi-Page Application: MPA) เมื่อผู้ใช้กดลิงก์ เบราว์เซอร์จะต้องส่งคำขอไปโหลดไฟล์ HTML ใหม่ทั้งหน้า ทำให้หน้าจอกระพริบและโหลดช้า</p>
+        <p>ใน <strong>Single Page Application (SPA)</strong> ด้วย <strong>React Router (<code>react-router-dom</code>)</strong> เราโหลด JavaScript ตั้งต้นเพียงครั้งเดียว จากนั้น React Router จะดักจับ URL แล้วสลับ Component ที่แสดงบนหน้าจอทันทีโดย <strong>ไม่ต้อง Reload เบราว์เซอร์</strong> ทำให้การใช้งานรวดเร็วและลื่นไหลเหมือนแอปพลิเคชันบนมือถือ</p>
+
+        <div class="callout info"><span class="c-icon">🎭</span><p><strong>เปรียบเทียบ SPA vs MPA ให้เห็นภาพชัดเจน:</strong><br>
+        • <strong>MPA (เว็บดั้งเดิม)</strong>: เหมือนการเปลี่ยนฉากละครเวทีโดยการ<em>ทุบตึกโรงละครทิ้งแล้วสร้างใหม่ทุกฉาก</em> (หน้าจอกระพริบขาว เสียเวลาโหลดใหม่ทุกครั้ง)<br>
+        • <strong>SPA (React Router)</strong>: เหมือนโรงละครที่มีโครงสร้างเดิม (Navbar/Sidebar อยู่กับที่) แล้ว<em>เปลี่ยนเฉพาะนักแสดงและฉากบนเวทีตรงกลาง</em> (เร็ว ลื่นไหล ไม่สะดุด)</p></div>
+
+        <h3>1. เครื่องมือหลักของ Modern React Router v6.4+</h3>
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th>เครื่องมือ / Component</th><th>หน้าที่และการใช้งาน</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><code>createBrowserRouter</code> &amp; <code>&lt;RouterProvider /&gt;</code></td>
+              <td>ใช้ประกาศโครงสร้างเส้นทาง (Route Tree) และผูก Router เข้ากับ Root ของแอปพลิเคชัน</td>
+            </tr>
+            <tr>
+              <td><code>&lt;Link to="/path"&gt;</code></td>
+              <td>ใช้สร้างลิงก์สำหรับนำทางผู้ใช้ข้ามหน้า โดยไม่ทำให้เบราว์เซอร์ Refresh (ใช้แทนแท็ก <code>&lt;a&gt;</code>)</td>
+            </tr>
+            <tr>
+              <td><code>useNavigate()</code></td>
+              <td>Hook สำหรับสั่งเปลี่ยนหน้าด้วยคำสั่งโค้ด (เช่น เมื่อล็อกอินสำเร็จ ให้เด้งไป <code>navigate('/dashboard')</code>)</td>
+            </tr>
+            <tr>
+              <td><code>useParams()</code> (Dynamic Routing)</td>
+              <td>ใช้ดึงค่าพารามิเตอร์จาก URL เช่น เส้นทาง <code>/products/:productId</code> ดึงค่าด้วย <code>const { productId } = useParams();</code></td>
+            </tr>
+            <tr>
+              <td><code>&lt;Outlet /&gt;</code> (Nested Routes)</td>
+              <td>ตำแหน่งแสดงผลสำหรับ Component ลูก ภายใน Main Layout (เช่น มี Navbar/Footer คงที่ แล้วเปลี่ยนเฉพาะเนื้อหาตรงกลาง)</td>
+            </tr>
+            <tr>
+              <td><code>errorElement</code></td>
+              <td>Component ที่กำหนดให้แสดงเมื่อเกิดข้อผิดพลาด หรือเมื่อผู้ใช้เข้า URL ที่ไม่มีอยู่จริง (<strong>404 Page Not Found</strong>)</td>
+            </tr>
+          </tbody>
+        </table></div>
+
+        <h3>2. ตัวอย่างโครงสร้างการเขียน Route จริงใน React</h3>
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">jsx</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="jsx">import { createBrowserRouter, RouterProvider, Link, Outlet, useParams } from 'react-router-dom';
+
+// 1. Root Layout: มี Navbar คงที่ และมี Outlet สำหรับใส่เนื้อหาย่อย
+function RootLayout() {
+  return (
+    &lt;div&gt;
+      &lt;nav&gt;
+        &lt;Link to="/"&gt;หน้าแรก&lt;/Link&gt; | &lt;Link to="/products"&gt;สินค้า&lt;/Link&gt;
+      &lt;/nav&gt;
+      &lt;main&gt;&lt;Outlet /&gt;&lt;/main&gt;
+    &lt;/div&gt;
+  );
+}
+
+// 2. Dynamic Route Component
+function ProductDetail() {
+  const { productId } = useParams();
+  return &lt;h2&gt;รายละเอียดสินค้ารหัส: {productId}&lt;/h2&gt;;
+}
+
+// 3. ประกาศ Router Tree
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: &lt;RootLayout /&gt;,
+    errorElement: &lt;NotFoundPage /&gt;, // หน้า 404
+    children: [
+      { index: true, element: &lt;HomePage /&gt; },
+      { path: "products", element: &lt;ProductsPage /&gt; },
+      { path: "products/:productId", element: &lt;ProductDetail /&gt; }, // Dynamic Param
+    ],
+  },
+]);
+
+function App() {
+  return &lt;RouterProvider router={router} /&gt;;
+}</code></pre>
+        </div>
+
+        <div class="react-lab">
+          <div class="react-bar">
+            <span class="react-title">🧪 Lab 9.1 — จำลองระบบ SPA Router, Dynamic Param &amp; Outlet</span>
+            <span class="react-mode">JSX</span>
+            <button class="btn btn-sm btn-primary react-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost react-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost react-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="react-task"><b>โจทย์:</b> ① คลิกเปลี่ยนหน้าระหว่าง "หน้าแรก", "รายการสินค้า", "รายละเอียดสินค้า" ② สังเกตว่า Navbar ด้านบนคงที่ (Layout) และเนื้อหาด้านล่างเปลี่ยนทันทีโดยไม่โหลดหน้าใหม่ ③ รองรับการส่งพารามิเตอร์ <code>id</code></p>
+          <div class="react-body">
+            <div class="react-editor"><textarea class="react-code" spellcheck="false">function RouterSimulator() {
+  const [currentPath, setCurrentPath] = useState("/");
+  const [selectedId, setSelectedId] = useState(null);
+
+  const navigate = (path, id = null) =&gt; {
+    setCurrentPath(path);
+    setSelectedId(id);
+  };
+
+  return (
+    &lt;div style={{ fontFamily: "sans-serif", border: "1px solid #cbd5e1", borderRadius: 8, overflow: "hidden" }}&gt;
+      {/* 1. Navbar Layout */}
+      &lt;div style={{ background: "#0f172a", color: "#fff", padding: "10px 16px", display: "flex", gap: 12, alignItems: "center" }}&gt;
+        &lt;span style={{ fontWeight: "bold", color: "#38bdf8" }}&gt;⚡ SPA Router&lt;/span&gt;
+        &lt;button onClick={() =&gt; navigate("/")} style={{ background: currentPath === "/" ? "#334155" : "none", color: "#fff", border: "none", padding: "4px 8px", borderRadius: 4, cursor: "pointer" }}&gt;
+          หน้าแรก
+        &lt;/button&gt;
+        &lt;button onClick={() =&gt; navigate("/products")} style={{ background: currentPath === "/products" ? "#334155" : "none", color: "#fff", border: "none", padding: "4px 8px", borderRadius: 4, cursor: "pointer" }}&gt;
+          สินค้า
+        &lt;/button&gt;
+      &lt;/div&gt;
+
+      {/* 2. Outlet / Dynamic Content Area */}
+      &lt;div style={{ padding: 16, background: "#fff" }}&gt;
+        {currentPath === "/" &amp;&amp; (
+          &lt;div&gt;
+            &lt;h3 style={{ margin: 0 }}&gt;🏠 ยินดีต้อนรับสู่หน้าแรก&lt;/h3&gt;
+            &lt;p style={{ color: "#64748b" }}&gt;ระบบ SPA สลับหน้าได้ทันที ไม่ต้องรีโหลดเบราว์เซอร์&lt;/p&gt;
+          &lt;/div&gt;
+        )}
+
+        {currentPath === "/products" &amp;&amp; (
+          &lt;div&gt;
+            &lt;h3 style={{ margin: "0 0 10px" }}&gt;📦 รายการสินค้า&lt;/h3&gt;
+            &lt;ul style={{ paddingLeft: 20 }}&gt;
+              &lt;li&gt;&lt;a href="#view" onClick={(e) =&gt; { e.preventDefault(); navigate("/products/:id", 101); }}&gt;ดูสินค้า #101: MacBook Pro&lt;/a&gt;&lt;/li&gt;
+              &lt;li&gt;&lt;a href="#view" onClick={(e) =&gt; { e.preventDefault(); navigate("/products/:id", 102); }}&gt;ดูสินค้า #102: Mechanical Keyboard&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+          &lt;/div&gt;
+        )}
+
+        {currentPath === "/products/:id" &amp;&amp; (
+          &lt;div style={{ background: "#f0fdf4", border: "1px solid #bbf7d0", padding: 12, borderRadius: 6 }}&gt;
+            &lt;h4 style={{ margin: 0, color: "#166534" }}&gt;🔍 แสดงรายละเอียดสินค้า (useParams)&lt;/h4&gt;
+            &lt;p style={{ margin: "6px 0 0", color: "#14532d" }}&gt;รหัสสินค้าปัจจุบัน (ID): &lt;strong&gt;{selectedId}&lt;/strong&gt;&lt;/p&gt;
+            &lt;button onClick={() =&gt; navigate("/products")} style={{ marginTop: 8, padding: "4px 10px", borderRadius: 4, border: "1px solid #166534", background: "#fff", cursor: "pointer" }}&gt;
+              ← กลับไปหน้ารวมสินค้า
+            &lt;/button&gt;
+          &lt;/div&gt;
+        )}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+
+render(&lt;RouterSimulator /&gt;);
+</textarea></div>
+            <div class="react-preview"></div>
+          </div>
+          <script type="text/plain" class="react-solution-src">function RouterSimulator() {
+  const [currentPath, setCurrentPath] = useState("/");
+  const [selectedId, setSelectedId] = useState(null);
+
+  const navigate = (path, id = null) =&gt; {
+    setCurrentPath(path);
+    setSelectedId(id);
+  };
+
+  return (
+    &lt;div style={{ fontFamily: "sans-serif", border: "1px solid #cbd5e1", borderRadius: 8, overflow: "hidden" }}&gt;
+      &lt;div style={{ background: "#0f172a", color: "#fff", padding: "10px 16px", display: "flex", gap: 12, alignItems: "center" }}&gt;
+        &lt;span style={{ fontWeight: "bold", color: "#38bdf8" }}&gt;⚡ SPA Router&lt;/span&gt;
+        &lt;button onClick={() =&gt; navigate("/")} style={{ background: currentPath === "/" ? "#334155" : "none", color: "#fff", border: "none", padding: "4px 8px", borderRadius: 4, cursor: "pointer" }}&gt;
+          หน้าแรก
+        &lt;/button&gt;
+        &lt;button onClick={() =&gt; navigate("/products")} style={{ background: currentPath === "/products" ? "#334155" : "none", color: "#fff", border: "none", padding: "4px 8px", borderRadius: 4, cursor: "pointer" }}&gt;
+          สินค้า
+        &lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div style={{ padding: 16, background: "#fff" }}&gt;
+        {currentPath === "/" &amp;&amp; (
+          &lt;div&gt;
+            &lt;h3 style={{ margin: "0 0 6px", color: "#0f172a" }}&gt;🏠 ยินดีต้อนรับสู่หน้าแรก&lt;/h3&gt;
+            &lt;p style={{ color: "#64748b", margin: 0 }}&gt;ระบบ Single Page Application (SPA) สลับหน้าได้รวดเร็วทันทีโดยไม่ต้องโหลดเบราว์เซอร์ใหม่&lt;/p&gt;
+          &lt;/div&gt;
+        )}
+
+        {currentPath === "/products" &amp;&amp; (
+          &lt;div&gt;
+            &lt;h3 style={{ margin: "0 0 10px", color: "#0f172a" }}&gt;📦 แคตตาล็อกสินค้า&lt;/h3&gt;
+            &lt;div style={{ display: "flex", flexDirection: "column", gap: 6 }}&gt;
+              &lt;button onClick={() =&gt; navigate("/products/:id", "macbook-m3")} style={{ textAlign: "left", padding: "8px 12px", border: "1px solid #e2e8f0", borderRadius: 6, background: "#f8fafc", cursor: "pointer" }}&gt;
+                💻 MacBook Air M3 →
+              &lt;/button&gt;
+              &lt;button onClick={() =&gt; navigate("/products/:id", "keychron-k2")} style={{ textAlign: "left", padding: "8px 12px", border: "1px solid #e2e8f0", borderRadius: 6, background: "#f8fafc", cursor: "pointer" }}&gt;
+                ⌨️ Keychron K2 Mechanical Keyboard →
+              &lt;/button&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        )}
+
+        {currentPath === "/products/:id" &amp;&amp; (
+          &lt;div style={{ background: "#f0fdf4", border: "1px solid #bbf7d0", padding: 14, borderRadius: 6 }}&gt;
+            &lt;h4 style={{ margin: 0, color: "#166534" }}&gt;🔍 Dynamic Route Params (`useParams`)&lt;/h4&gt;
+            &lt;p style={{ margin: "8px 0", color: "#14532d" }}&gt;URL Parameter (productId): &lt;code style={{ background: "#dcfce7", padding: "2px 6px", borderRadius: 4 }}&gt;{selectedId}&lt;/code&gt;&lt;/p&gt;
+            &lt;button onClick={() =&gt; navigate("/products")} style={{ marginTop: 8, padding: "6px 12px", borderRadius: 4, border: "1px solid #166534", background: "#fff", color: "#166534", cursor: "pointer", fontWeight: "bold" }}&gt;
+              ← กลับไปหน้ารวมสินค้า
+            &lt;/button&gt;
+          &lt;/div&gt;
+        )}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+
+render(&lt;RouterSimulator /&gt;);
+</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 9</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "ทำไมใน React Router เราจึงควรใช้ `<Link to=\"...\">` แทนแท็ก `<a href=\"...\">`?",
+              "options": [
+                "เพราะ `<Link>` ป้องกันไม่ให้เบราว์เซอร์ Reload หน้าเว็บใหม่ทั้งหน้า ทำให้เปลี่ยนหน้าได้แบบ SPA",
+                "เพราะแท็ก `<a>` ใช้งานไม่ได้ใน JSX",
+                "เพราะ `<Link>` เชื่อมต่อฐานข้อมูลได้เร็วขึ้น",
+                "เพราะเป็นข้อบังคับของ CSS"
+              ],
+              "answer": 0,
+              "explain": "`<Link>` จะดักจับการคลิกและอัปเดต History API ในบราวเซอร์เพื่อเปลี่ยน Component แบบ Client-Side โดยไม่ต้องโหลด HTML ใหม่ทั้งหน้า"
+            },
+            {
+              "q": "หากประกาศ Route เป็น `/users/:userId` เราจะใช้ Hook ใดในคอมโพเนนต์ลูกเพื่อดึงค่า `userId` จาก URL?",
+              "options": [
+                "useContext()",
+                "useParams()",
+                "useNavigate()",
+                "useLocation()"
+              ],
               "answer": 1,
-              "explain": "pattern loading/data/error ครอบคลุมทุกสถานะของการโหลด — ผู้ใช้รู้ว่าเกิดอะไรขึ้น และแอปไม่พังเมื่อเน็ตหลุด"
+              "explain": "`useParams()` จะคืน Object ที่เก็บค่า Dynamic Parameters ตามชื่อที่เราตั้งไว้หลังเครื่องหมายโคลอน `:`"
+            }
+          ]
+          </script>
+        </div>
+      </section>
+
+      <!-- ================= บทที่ 10 ================= -->
+      <section class="lesson" id="l10">
+        <div class="lesson-head">
+          <span class="lesson-num">10</span>
+          <h2>API Integration, เชื่อมต่อ MERN Stack และก้าวต่อไป</h2>
+          <span class="tag">MERN Stack • ปฏิบัติการจริง</span>
+        </div>
+
+        <p>นี่คือจุดที่ <strong>React (Client / Front End)</strong> ทำงานร่วมกับ <strong>Node.js / Express (Server / Backend)</strong> และ <strong>MongoDB (Database)</strong> อย่างสมบูรณ์แบบ — โดย React จะส่ง HTTP Request (เช่น <code>fetch</code> หรือ <code>axios</code>) ไปยัง API Endpoint เพื่อรับข้อมูล JSON มาเก็บใน State แล้วแสดงผล</p>
+
+        <h3>1. Pattern มาตรฐาน 3 สถานะในการดึงข้อมูล (Loading, Error, Data)</h3>
+        <p>การดึงข้อมูลจากเครือข่ายเป็นงาน Asynchronous เราต้องออกแบบ UX ให้รองรับ 3 สถานะเสมอ:</p>
+
+        <div class="code-block">
+          <div class="code-bar"><span class="code-lang">jsx</span><button class="copy-btn">คัดลอก</button></div>
+<pre><code data-lang="jsx">function UserList() {
+  const [users, setUsers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() =&gt; {
+    // ฟังก์ชัน Asynchronous ภายใน useEffect
+    const fetchUsers = async () =&gt; {
+      try {
+        setLoading(true);
+        setError(null);
+        const response = await fetch("https://jsonplaceholder.typicode.com/users");
+        if (!response.ok) throw new Error("ไม่สามารถดึงข้อมูลได้ (HTTP " + response.status + ")");
+        const data = await response.json();
+        setUsers(data);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchUsers();
+  }, []); // [] = ดึงครั้งเดียวตอนเริ่มต้น
+
+  // 1. สถานะกำลังโหลด
+  if (loading) return &lt;p&gt;⏳ กำลังโหลดข้อมูลจากเซิร์ฟเวอร์...&lt;/p&gt;;
+
+  // 2. สถานะเกิดข้อผิดพลาด
+  if (error) return &lt;p style={{ color: "red" }}&gt;⚠️ เกิดข้อผิดพลาด: {error}&lt;/p&gt;;
+
+  // 3. สถานะข้อมูลพร้อมแสดงผล
+  return (
+    &lt;ul&gt;
+      {users.map((user) =&gt; (
+        &lt;li key={user.id}&gt;{user.name} ({user.email})&lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}</code></pre>
+        </div>
+
+        <h3>2. ภาพรวมสถาปัตยกรรม Full-Stack MERN สมบูรณ์</h3>
+        <div class="table-wrap"><table class="content-table">
+          <thead><tr><th>ชั้น (Layer)</th><th>เทคโนโลยี</th><th>หน้าที่หลักในโปรเจกต์จริง</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Front End</strong></td><td>React + Vite + Tailwind</td><td>สร้าง UI ที่ตอบสนองทันที, จัดการ State, Navigation ด้วย React Router</td></tr>
+            <tr><td><strong>API Gateway</strong></td><td>Express.js (Node.js)</td><td>สร้าง RESTful API หรือ GraphQL, ตรวจสอบ JWT Auth, ประมวลผลลอจิก</td></tr>
+            <tr><td><strong>Database</strong></td><td>MongoDB + Mongoose</td><td>จัดเก็บข้อมูลแบบ NoSQL Document ที่มีความยืดหยุ่นสูง</td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="react-lab">
+          <div class="react-bar">
+            <span class="react-title">🧪 Lab 10.1 — ดึงข้อมูลจริงจาก API พร้อม Loading, Search &amp; Refresh</span>
+            <span class="react-mode">JSX</span>
+            <button class="btn btn-sm btn-primary react-run">▶ รัน</button>
+            <button class="btn btn-sm btn-ghost react-reset">↺ รีเซ็ต</button>
+            <button class="btn btn-sm btn-ghost react-solution">💡 ดูเฉลย</button>
+          </div>
+          <p class="react-task"><b>โจทย์:</b> ① รันดู Component ยิง <code>fetch</code> ไปที่ Live API จริง ② ดูการแสดงผล 3 สถานะ (Loading ➔ Data / Error) ③ กดปุ่มรีเฟรชเพื่อจำลองการดึงข้อมูลรอบใหม่</p>
+          <div class="react-body">
+            <div class="react-editor"><textarea class="react-code" spellcheck="false">function UserDirectory() {
+  const [users, setUsers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [reloadToken, setReloadToken] = useState(0);
+
+  useEffect(() =&gt; {
+    setLoading(true);
+    fetch("https://jsonplaceholder.typicode.com/users?_limit=4")
+      .then((res) =&gt; {
+        if (!res.ok) throw new Error("ดึงข้อมูลไม่สำเร็จ");
+        return res.json();
+      })
+      .then((data) =&gt; {
+        setUsers(data);
+        setLoading(false);
+      })
+      .catch((err) =&gt; {
+        setError(err.message);
+        setLoading(false);
+      });
+  }, [reloadToken]);
+
+  return (
+    &lt;div style={{ fontFamily: "sans-serif", padding: 16 }}&gt;
+      &lt;div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}&gt;
+        &lt;h3 style={{ margin: 0, color: "#0f172a" }}&gt;👥 รายชื่อผู้ใช้จาก Backend API&lt;/h3&gt;
+        &lt;button
+          onClick={() =&gt; setReloadToken((t) =&gt; t + 1)}
+          style={{ padding: "6px 12px", background: "#0891b2", color: "#fff", border: "none", borderRadius: 6, cursor: "pointer" }}
+        &gt;
+          🔄 รีเฟรช
+        &lt;/button&gt;
+      &lt;/div&gt;
+
+      {loading &amp;&amp; &lt;p style={{ color: "#0891b2" }}&gt;⏳ กำลังโหลดข้อมูล...&lt;/p&gt;}
+      {error &amp;&amp; &lt;p style={{ color: "#dc2626" }}&gt;⚠️ เกิดข้อผิดพลาด: {error}&lt;/p&gt;}
+
+      {!loading &amp;&amp; !error &amp;&amp; (
+        &lt;div style={{ display: "grid", gap: 8 }}&gt;
+          {users.map((u) =&gt; (
+            &lt;div key={u.id} style={{ padding: 10, background: "#f8fafc", borderRadius: 6, border: "1px solid #e2e8f0" }}&gt;
+              &lt;strong style={{ color: "#0f172a" }}&gt;{u.name}&lt;/strong&gt;
+              &lt;div style={{ fontSize: 13, color: "#64748b" }}&gt;📧 {u.email} | 🏢 {u.company?.name}&lt;/div&gt;
+            &lt;/div&gt;
+          ))}
+        &lt;/div&gt;
+      )}
+    &lt;/div&gt;
+  );
+}
+
+render(&lt;UserDirectory /&gt;);
+</textarea></div>
+            <div class="react-preview"></div>
+          </div>
+          <script type="text/plain" class="react-solution-src">function UserDirectory() {
+  const [users, setUsers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [reloadToken, setReloadToken] = useState(0);
+
+  useEffect(() =&gt; {
+    setLoading(true);
+    fetch("https://jsonplaceholder.typicode.com/users?_limit=5")
+      .then((res) =&gt; {
+        if (!res.ok) throw new Error("ดึงข้อมูลไม่สำเร็จ");
+        return res.json();
+      })
+      .then((data) =&gt; {
+        setUsers(data);
+        setLoading(false);
+      })
+      .catch((err) =&gt; {
+        setError(err.message);
+        setLoading(false);
+      });
+  }, [reloadToken]);
+
+  return (
+    &lt;div style={{ fontFamily: "sans-serif", padding: 16, background: "#fff", borderRadius: 8 }}&gt;
+      &lt;div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}&gt;
+        &lt;h3 style={{ margin: 0, color: "#0f172a" }}&gt;👥 รายชื่อผู้ใช้จาก Backend API ({users.length})&lt;/h3&gt;
+        &lt;button
+          onClick={() =&gt; setReloadToken((t) =&gt; t + 1)}
+          style={{ padding: "6px 14px", background: "#0891b2", color: "#fff", border: "none", borderRadius: 6, cursor: "pointer", fontWeight: "bold" }}
+        &gt;
+          🔄 รีเฟรชข้อมูล
+        &lt;/button&gt;
+      &lt;/div&gt;
+
+      {loading &amp;&amp; &lt;p style={{ color: "#0891b2", fontWeight: "bold" }}&gt;⏳ กำลังเชื่อมต่อ API และดึงข้อมูล...&lt;/p&gt;}
+      {error &amp;&amp; &lt;p style={{ color: "#dc2626" }}&gt;⚠️ เกิดข้อผิดพลาดในการโหลด: {error}&lt;/p&gt;}
+
+      {!loading &amp;&amp; !error &amp;&amp; (
+        &lt;div style={{ display: "grid", gap: 8 }}&gt;
+          {users.map((u) =&gt; (
+            &lt;div key={u.id} style={{ padding: "10px 14px", background: "#f8fafc", borderRadius: 6, border: "1px solid #e2e8f0" }}&gt;
+              &lt;strong style={{ color: "#0f172a", fontSize: 15 }}&gt;{u.name}&lt;/strong&gt;
+              &lt;div style={{ fontSize: 13, color: "#475569", marginTop: 2 }}&gt;
+                📧 {u.email} | 📍 {u.address?.city} | 🏢 {u.company?.name}
+              &lt;/div&gt;
+            &lt;/div&gt;
+          ))}
+        &lt;/div&gt;
+      )}
+    &lt;/div&gt;
+  );
+}
+
+render(&lt;UserDirectory /&gt;);
+</script>
+        </div>
+
+        <div class="checkpoint">
+          <div class="cp-title">✅ Checkpoint — ทดสอบความเข้าใจบทที่ 10 &amp; สรุปหลักสูตร</div>
+          <script type="application/json" class="cp-data">
+          [
+            {
+              "q": "ทำไมการเขียน Data Fetching ใน React จึงต้องจัดการ 3 สถานะ (Loading, Error, Data)?",
+              "options": [
+                "เพื่อมอบ User Experience (UX) ที่ดีเยี่ยม: ผู้ใช้รับรู้ว่าระบบกำลังทำงานเมื่อโหลด และแสดงข้อความสุภาพเมื่อเกิดปัญหาเน็ตหลุด แทนที่หน้าจอจะค้างหรือพัง",
+                "เพราะ React ไม่อนุญาตให้เขียน State เดียว",
+                "เพื่อทำให้เซิร์ฟเวอร์ตอบสนองเร็วขึ้น 10 เท่า",
+                "ไม่จำเป็นต้องจัดการ เขียนเฉพาะส่วนที่สำเร็จก็เพียงพอ"
+              ],
+              "answer": 0,
+              "explain": "Pattern 3 สถานะครอบคลุมทุกความเป็นไปได้ของการสื่อสารข้ามเครือข่าย ช่วยให้ User Experience มีความเสถียรและเป็นมืออาชีพ"
+            },
+            {
+              "q": "เมื่อเรียนรู้ React พื้นฐานจนเข้าใจ Props, useState, useEffect, Context และ Router แล้ว ก้าวต่อไปสู่การเป็น Full-Stack Developer คืออะไร?",
+              "options": [
+                "ศึกษา TypeScript สำหรับความปลอดภัยของโค้ด, Tailwind CSS สำหรับจัดสไตล์รวดเร็ว, และ Next.js สำหรับ Full-Stack React Framework",
+                "หยุดเขียนโค้ดและกลับไปเขียน HTML ล้วน",
+                "ลบโปรเจกต์ทิ้งทั้งหมด",
+                "เปลี่ยนไปใช้ภาษาอื่นทันที"
+              ],
+              "answer": 0,
+              "explain": "React คือรากฐานสำคัญในการต่อยอดไปยัง Modern Stack เช่น TypeScript, Tailwind CSS, และ Next.js เพื่อสร้าง Full-Stack Web Application ระดับมืออาชีพ"
             }
           ]
           </script>
         </div>
 
-        <div class="callout info"><span class="c-icon">🏆</span><p><strong>ยินดีด้วย! คุณเรียนจบเส้นทาง full-stack แล้ว!</strong> 🎉 จากบิตแรกในเครื่องคอมพิวเตอร์ → หน้าเว็บ HTML/CSS/JS → ฐานข้อมูล SQL → เซิร์ฟเวอร์ Node → UI แบบ React — คุณเข้าใจและลงมือทำได้ครบทุกชั้น ขั้นตอนต่อไปคือสร้าง<strong>โปรเจกต์จริงของตัวเอง</strong>แล้วเอาขึ้นออนไลน์ — ไปที่ <a href="projects.html">Project Workshop</a> และ <a href="resources.html">แหล่งเรียนรู้ต่อ</a> ได้เลย!</p></div>
+        <div class="callout info"><span class="c-icon">🏆</span><p><strong>ยินดีด้วย! คุณเรียนจบหลักสูตร React Core &amp; MERN Stack (10 บท) ครบถ้วนแล้ว!</strong> 🎉 คุณเข้าใจตั้งแต่สถาปัตยกรรม MERN, React Mental Model, Virtual DOM Diffing, JSX, Props, useState, Events, Lifting State, useEffect Lifecycle, Context API ไปจนถึง React Router และการเชื่อมต่อ API จริง</p></div>
+
+        <h3>🚀 เส้นทางก้าวต่อไปสู่ Full-Stack Professional</h3>
+        <p>เมื่อพื้นฐาน React แน่นแล้ว นี่คือ 4 วิชาสำคัญที่แนะนำให้เรียนรู้ต่อเพื่อยกระดับสู่การทำงานจริงในระดับองค์กร:</p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 16px 0;">
+          <a href="ts-course.html" style="text-decoration: none; color: inherit; padding: 14px; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; border-left: 4px solid var(--ts); display: block;">
+            <strong style="color: var(--ts); display: block; margin-bottom: 4px;">📘 TypeScript + React →</strong>
+            <small style="color: #64748b;">เพิ่ม Type Safety ให้ Props, State และ Hook ป้องกันบั๊กตั้งแต่ตอนเขียน</small>
+          </a>
+          <a href="tailwind-course.html" style="text-decoration: none; color: inherit; padding: 14px; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; border-left: 4px solid var(--tailwind); display: block;">
+            <strong style="color: var(--tailwind); display: block; margin-bottom: 4px;">🎨 Tailwind CSS →</strong>
+            <small style="color: #64748b;">ตกแต่งหน้าตา UI แบบ Responsive อย่างรวดเร็วด้วย Utility Classes</small>
+          </a>
+          <a href="auth-course.html" style="text-decoration: none; color: inherit; padding: 14px; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; border-left: 4px solid var(--auth); display: block;">
+            <strong style="color: var(--auth); display: block; margin-bottom: 4px;">🔒 Auth &amp; Protected Routes →</strong>
+            <small style="color: #64748b;">ระบบล็อกอิน JWT, ป้องกันเส้นทางหน้าเว็บ และความปลอดภัย</small>
+          </a>
+          <a href="next-course.html" style="text-decoration: none; color: inherit; padding: 14px; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; border-left: 4px solid #111827; display: block;">
+            <strong style="color: #0f172a; display: block; margin-bottom: 4px;">▲ Next.js Full-Stack →</strong>
+            <small style="color: #64748b;">Server Components, Server Actions และระบบ Full-Stack React</small>
+          </a>
+        </div>
+
+        <p style="text-align: center; margin-top: 20px;">
+          <a class="btn btn-primary" href="projects.html" style="display: inline-block;">🛠️ ไปลงมือทำโปรเจกต์จริงที่ Project Workshop →</a>
+        </p>
       </section>
 
-            <div class="pager">
+      <!-- ========== Pager ========== -->
+      <div class="pager">
         <a href="node-course.html"><small>← ก่อนหน้า</small><b>Node.js</b></a>
         <a class="next" href="ts-course.html"><small>ถัดไป →</small><b>TypeScript</b></a>
       </div>
     </main>
   </div>
 
+  <!-- ========== Footer ========== -->
   <footer class="footer">
     <div class="container">
       <div class="footer-bottom">
